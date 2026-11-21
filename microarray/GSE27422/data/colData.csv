@@ -1,0 +1,16 @@
+sample_id,label,group,replicate,slide,title,partner_gsm
+GSM677940,CTRL_1,CTRL,1,slide_94_PBL_A1,Control peripheral blood leukocytes - Biological Replicate 1 - Technical Replicate 1,GSM677941
+GSM677942,CTRL_2,CTRL,2,slide_51_PBL_A2,Control peripheral blood leukocytes - Biological Replicate 2 - Technical Replicate 1,GSM677943
+GSM677944,CTRL_3,CTRL,3,slide_92_PBL_A3,Control peripheral blood leukocytes - Biological Replicate 3 - Technical Replicate 1,GSM677945
+GSM677946,CTRL_4,CTRL,4,slide_50_PBL_A4_II,Control peripheral blood leukocytes - Biological Replicate 4 - Technical Replicate 1,GSM677947
+GSM677948,CTX_D1_1,CTX_D1,1,slide_89_PBL_B1,Cyclophosphamide-treated peripheral blood leukocytes 1 day - Biological Replicate 1 - Technical Replicate 1,GSM677949
+GSM677950,CTX_D1_2,CTX_D1,2,slide_99_PBL_B2,Cyclophosphamide-treated peripheral blood leukocytes 1 day - Biological Replicate 2 - Technical Replicate 1,GSM677951
+GSM677952,CTX_D1_3,CTX_D1,3,slide_90_PBL_B3,Cyclophosphamide-treated peripheral blood leukocytes 1 day - Biological Replicate 3 - Technical Replicate 1,GSM677953
+GSM677954,CTX_D1_4,CTX_D1,4,slide_97_PBL_B4,Cyclophosphamide-treated peripheral blood leukocytes 1 day - Biological Replicate 4 - Technical Replicate 1,GSM677955
+GSM677956,CTX_D2_1,CTX_D2,1,slide_46_PBL_C1,Cyclophosphamide-treated peripheral blood leukocytes 2 days - Biological Replicate 1 - Technical Replicate 1,GSM677957
+GSM677958,CTX_D2_2,CTX_D2,2,slide_83_PBL_C2,Cyclophosphamide-treated peripheral blood leukocytes 2 days - Biological Replicate 2 - Technical Replicate 1,GSM677959
+GSM677960,CTX_D2_3,CTX_D2,3,slide_98_PBL_C3,Cyclophosphamide-treated peripheral blood leukocytes 2 days - Biological Replicate 3 - Technical Replicate 1,GSM677961
+GSM677962,CTX_D2_4,CTX_D2,4,slide_88_PBL_C4,Cyclophosphamide-treated peripheral blood leukocytes 2 days - Biological Replicate 4 - Technical Replicate 1,GSM677963
+GSM677964,CTX_D5_1,CTX_D5,1,slide_85_PBL_D1,Cyclophosphamide-treated peripheral blood leukocytes 5 days - Biological Replicate 1 - Technical Replicate 1,GSM677965
+GSM677966,CTX_D5_2,CTX_D5,2,slide_91_PBL_D3_II,Cyclophosphamide-treated peripheral blood leukocytes 5 days - Biological Replicate 2 - Technical Replicate 1,GSM677967
+GSM677968,CTX_D5_3,CTX_D5,3,slide_53_PBL_D4,Cyclophosphamide-treated peripheral blood leukocytes 5 days - Biological Replicate 3 - Technical Replicate 1,GSM677969
