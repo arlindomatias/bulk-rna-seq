@@ -8,11 +8,14 @@ of chemotherapy. Same layout and conventions as
 
 | Project | Dataset | Description |
 |---|---|---|
-| [`GSE27422/`](GSE27422) | [GSE27422](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE27422) | Peripheral blood leukocytes of DBA/2 mice, untreated vs 1, 2 and 5 days after cyclophosphamide; two-colour GenePix arrays (common reference), limma with duplicate spots, GSEA GO/KEGG, STRING. [Report](GSE27422/reports/report.html) |
+| [`GSE27422/`](GSE27422) | [GSE27422](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE27422) | Peripheral blood leukocytes of DBA/2 mice, untreated vs 1, 2 and 5 days after cyclophosphamide; two-colour GenePix arrays (common reference), limma with duplicate spots, GSEA GO/KEGG, STRING. [Report](https://arlindomatias.github.io/microarray/GSE27422/reports/report.html) |
 
 ```
 GEO .gpr (GSE27422) ──► prepare (RGList + annotation) ──► differential (limma) ──► enrichment ──► report
 ```
+
+The reports are built by the `report` rule of each Snakefile (`reports/report.html`) and published with
+GitHub Pages.
 
 ## Project layout
 
