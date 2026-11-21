@@ -1,0 +1,21 @@
+cluster,domain,auto_domain,overridden,n_spots,top_markers,Cortex,Hippocampus,Striatum,Thalamus,Hypothalamus,Fiber tracts,Ventricle/choroid plexus,Meninges
+0,Fiber tracts,Fiber tracts,False,419,"Plp1, Fth1, Mbp, Mobp, Trf, Cryab, Mal, Cnp",-0.75,-0.39,-0.2,-0.29,-0.19,2.22,0.63,0.95
+1,Fiber tracts,Fiber tracts,False,467,"Mbp, Mobp, Plp1, Plekhb1, Apoe, Fth1, Apod, Sparc",-0.72,-0.48,-0.11,-0.19,0.13,0.91,0.04,0.45
+2,Striatum,Striatum,False,788,"Ppp1r1b, Gpr88, Penk, Pde1b, Pde10a, Arpp21, Rasd2, Gng7",-0.17,1.25,3.0,-0.49,-0.24,0.16,0.09,-0.22
+3,Fiber tracts,Fiber tracts,False,619,"Fth1, Mbp, Plp1, Mobp, Scd2, Cst3, Rps29, Mt1",-0.18,0.24,-0.07,-0.14,-0.09,1.72,0.72,0.52
+4,Cortex,Cortex,False,441,"Lamp5, Camk2n1, Nrgn, Atp1a1, Rasgrf2, Enc1, Igfbp6, Cabp1",0.86,0.29,-0.2,-0.6,-0.39,-1.13,-0.15,-0.49
+5,Thalamus,Thalamus,False,1141,"Prkcd, Adarb1, Pcp4, Ptpn4, Tcf7l2, Ntng1, Atp2a2, Rora",-0.55,-0.81,-0.62,2.3,-0.39,0.12,-0.24,0.01
+6,Cortex,Cortex,False,561,"Nptxr, Olfm1, Slc30a3, Ccn3, Cpne6, Syn2, Ctxn1, Enc1",0.49,0.17,-0.03,-0.56,-0.01,-1.05,-0.39,-0.61
+7,Hippocampus,Hippocampus,False,542,"Cnih2, Wipf3, Hpca, Cabp7, Ddn, Gria1, Zbtb18, Ptk2b",0.31,2.03,-0.57,-0.27,-0.43,-0.53,-0.07,-0.26
+8,Fiber tracts,Fiber tracts,False,271,"Fth1, Mbp, Kif5a, Mobp, Slc1a2, Glul, Rapgef4, Plp1",0.21,0.01,-0.19,-0.34,-0.28,0.77,0.19,-0.02
+9,Low quality,Low quality,False,636,"mt-Co2, mt-Co3, mt-Atp6, mt-Nd2, mt-Nd4, mt-Cytb, mt-Co1, mt-Nd1",0.21,-0.09,-0.0,-0.34,0.06,-0.42,-0.07,0.26
+10,Hypothalamus,Hypothalamus,False,525,"Hap1, 6330403K07Rik, Ahi1, Zcchc12, Ly6h, Gaa, Scg2, Pnmal2",-0.58,0.22,0.35,-0.35,0.94,-0.59,-0.25,-0.34
+11,Cortex,Cortex,False,872,"Vxn, Ttc9b, Nptx1, Diras2, Efhd2, Tbr1, Ncald, Fxyd7",1.22,-0.09,-0.17,-0.61,-0.4,-0.21,-0.19,-0.5
+12,Cortex,Cortex,False,598,"1110008P14Rik, Dclk1, Vxn, Sorl1, Mpped1, Snap25, Serpini1, Mef2c",0.67,-0.35,-0.45,-0.58,-0.39,-0.64,-0.2,-0.51
+13,Hypothalamus,Hypothalamus,False,859,"Resp18, Nap1l5, Sparc, Impact, Tmem130, Ndn, Ahi1, Agt",-0.92,-0.41,-0.15,-0.14,1.75,0.09,-0.34,0.08
+14,Cortex,Cortex,False,495,"Camk2n1, Mef2c, Nrgn, Egr1, Stx1a, Snap25, Atp1a1, Nrsn1",1.48,-0.05,-0.37,-0.57,-0.46,-0.74,-0.25,-0.56
+15,Thalamus,Fiber tracts,True,219,"Pvalb, Gad1, Gpx1, Six3, Gad2, Pcp4l1, Lgi2, Cplx1",-1.03,-0.25,-0.6,-0.33,-0.08,0.49,-0.14,0.02
+16,Meninges,Meninges,False,199,"Ptgds, Igf2, Apoe, Atp1a2, Vtn, Apod, Igfbp2, Mgp",-0.22,-0.35,-0.18,-0.24,0.13,-0.27,0.1,4.22
+17,Ventricle/choroid plexus,Ventricle/choroid plexus,False,177,"Dbi, Pltp, Cd63, Ttr, Ftl1, Ecrg4, Clu, Gng5",-0.81,-0.47,0.05,-0.06,-0.19,0.29,4.35,0.97
+18,Thalamus,Thalamus,False,372,"Tcf7l2, Necab1, Slc17a6, Ntng1, Ccdc136, Rims3, Rab3c, Zic1",-0.44,-0.92,-0.71,1.95,-0.04,-0.25,-0.29,-0.21
+19,Hypothalamus,Hypothalamus,False,72,"Crym, Ly6h, Hpcal1, Ak5, Nptxr, Pcdh8, Atp2b4, Kcnc4",-0.26,-0.03,-0.44,-0.49,0.18,-1.29,-0.45,-0.42

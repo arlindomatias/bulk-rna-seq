@@ -1,0 +1,143 @@
+# ============================================================
+# Dataset configuration of the GSE325554 spatial transcriptomics project. Everything specific to this
+# dataset (samples, groups, QC cutoffs, clustering, region markers, signatures, spatial DE, niches) is here, so the
+# scripts in ../scripts/visium/ stay dataset-agnostic.
+# ============================================================
+
+dataset: GSE325554
+title: "Paclitaxel (PTX) vs vehicle (Ctrl), p16-3MR mouse brain (10x Visium)"
+seed: 123
+
+# Space Ranger outputs from GEO (GSE325554_RAW.tar, extracted), read from $DATA/<raw_dir>.
+# Files per sample: <GSM>_<sample>_{matrix.mtx,features.tsv,barcodes.tsv,tissue_positions_list.csv,
+# scalefactors_json.json,tissue_lowres_image.png}.gz
+input:
+  geo_accession: GSE325554
+  raw_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE325nnn/GSE325554/suppl/GSE325554_RAW.tar
+  raw_dir: GSE325554/GSE325554_RAW
+
+# Condition of each sample, from its name (first matching regex). GEO: Ctrl = vehicle, PTX = paclitaxel
+# (5 mg/kg/day, 2 cycles); brains collected 6 months after treatment. The series also has PTX + ABT263 (ABT)
+# and PTX + ganciclovir (GCV) sections: they are matched here only so that they can be excluded
+# (`exclude`), and no step uses them. Only chemotherapy (PTX) vs vehicle (Ctrl) is analysed.
+groups:
+  patterns:
+    Ctrl: "^Ctrl"
+    PTX: "^PTX"
+    ABT: "^ABT"
+    GCV: "^GCV"
+  exclude: [ABT, GCV]
+  order: [Ctrl, PTX]
+  reference: Ctrl
+  treatment: PTX
+  labels:
+    Ctrl: "Vehicle"
+    PTX: "Paclitaxel"
+  colors:
+    Ctrl: "#3399FF"
+    PTX: "#CC0000"
+
+# Spot QC (spots under the tissue only, as filtered by Space Ranger).
+qc:
+  min_counts: 200         # UMIs per spot (white matter spots have few UMIs: 500 would drop the fiber tracts)
+  min_genes: 150          # detected genes per spot
+  max_pct_mt: 30          # % mitochondrial UMIs (mt- genes)
+  min_spots_gene: 10      # a gene is kept when detected in >= this many spots (all sections together)
+
+# Normalization, highly variable genes, PCA, Harmony integration across sections, Leiden clustering.
+clustering:
+  target_sum: 10000
+  n_top_genes: 3000
+  n_pcs: 30
+  harmony: true           # correct the PCA for the section (each section is one mouse)
+  n_neighbors: 15
+  resolution: 0.8
+  n_markers: 50           # marker genes per cluster kept in results/cluster_markers.csv
+
+# Anatomical domains. Each cluster is labelled with the region whose marker score (mean of the spot scores,
+# standardized across spots) is highest in it. A cluster whose top 10 markers are mostly mitochondrial genes
+# (>= mt_marker_fraction) is labelled "Low quality" (damaged tissue at the section edges) and left out of
+# the DE. `override` fixes a cluster by hand ({"<cluster>": "<domain>"}) after looking at
+# plots/clusters_spatial.png and plots/domain_scores.png. Clusters with the same label form one domain.
+domains:
+  markers:
+    Cortex: [Satb2, Neurod6, Stx1a, Tbr1, Cux2, Rorb, Bcl11b, Foxp2]
+    Hippocampus: [Spink8, Fibcd1, Wfs1, Hpca, Prox1, C1ql2, Dsp]
+    Striatum: [Penk, Ppp1r1b, Rgs9, Gpr88, Tac1]
+    Thalamus: [Tcf7l2, Prkcd, Synpo2, Ntng1, Plekhg1, Slc17a6]
+    Hypothalamus: [Gal, Avp, Oxt, Pmch, Hcrt, Hap1]
+    Fiber tracts: [Mbp, Plp1, Mobp, Mal, Cnp]
+    Ventricle/choroid plexus: [Ttr, Kl, Folr1, Clic6, Foxj1, Ccdc153, Tmem212]
+    Meninges: [Ptgds, Dcn, Vtn, Igf2, Slc6a13]
+  mt_marker_fraction: 0.5
+  override:
+    "15": Thalamus      # Pvalb+/Gad1+/Six3+ band next to the thalamus: reticular thalamic nucleus
+
+# Spatial statistics (squidpy): Visium hexagonal grid neighbours within each section.
+spatial:
+  n_rings: 1
+  svg_genes: 3000         # genes tested for Moran's I (the highly variable genes)
+  svg_top: 12             # top spatially variable genes shown in the plots
+
+# Per-spot scores (scanpy score_genes). Cell types: marker genes; senescence: MSigDB gene sets from the
+# gene-set files downloaded by the `gene_sets` rule (name of the set in the GMT).
+signatures:
+  cell_types:
+    Neurons: [Snap25, Syt1, Rbfox3, Gap43]
+    Astrocytes: [Gfap, Aqp4, Aldh1l1, Slc1a3, Gja1]
+    Microglia: [Cx3cr1, P2ry12, Tmem119, C1qa, Hexb]
+    Oligodendrocytes: [Mbp, Plp1, Mog, Mobp]
+    OPC: [Pdgfra, Cspg4, Olig1]
+    Endothelial: [Cldn5, Flt1, Pecam1, Ly6c1]
+    Reactive astrocytes: [Serpina3n, C4b, Lcn2, Cd44, Vim]
+    Disease-associated microglia: [Cd68, Lyz2, Itgax, Clec7a, Trem2, Apoe]
+  gene_sets: [SAUL_SEN_MAYO, REACTOME_CELLULAR_SENESCENCE, HALLMARK_INFLAMMATORY_RESPONSE]
+  single_genes: [Cdkn2a, Cdkn1a, Gfap, C4b]   # shown on the tissue
+
+# Spot-level differential expression, PTX vs Ctrl, inside each anatomical domain (no pseudobulk): the spots
+# of a domain are compared between groups (Wilcoxon rank-sum on log-normalized expression). Spots of one
+# section are not independent replicates, so a gene is a DEG only when, besides padj/lfc/min_pct, the effect
+# is consistent across mice: the mean expression in the domain of every PTX section is above (up) or below
+# (down) that of every Ctrl section. A domain is tested when every section has >= min_spots spots in it.
+spatial_de:
+  min_spots: 20
+  min_pct: 0.10           # gene expressed in >= 10% of the domain spots of either group
+  padj: 0.05
+  lfc: 0.25               # log2 fold change of the spot means (spot-level effects are smaller than bulk)
+  require_consistent: true
+  # Genes left out of the test: mitochondrial and ribosomal protein genes, haemoglobins (blood content) and
+  # nuclear/technical transcripts that track tissue quality and permeabilization rather than biology.
+  exclude_genes: "^(mt-|Rp[sl][0-9]|Hb[ab]-|Malat1$|Gm42418$|Lars2$|Cdr1os$|AY036118$)"
+  equalize_depth: true    # downsample every section to the median UMIs per spot of the shallowest section
+  volcano_domain: "Hippocampus"
+
+# Spatial niches: for each spot, the mean cell-type scores (signatures.cell_types) of the spots within
+# n_rings rings of the Visium grid (the spot included) describe its microenvironment; niches are k-means
+# clusters of these profiles (all sections together). Niche frequencies are compared per section.
+niches:
+  n_rings: 2
+  n_niches: 8
+
+# Hotspots: local Getis-Ord Gi* of the signature scores on the spot graph of each section (n_rings rings).
+# A spot is a hotspot when its Gi* z-score is significant (BH FDR < fdr, one-sided, high values).
+hotspots:
+  signatures: [SAUL_SEN_MAYO, Reactive astrocytes, Disease-associated microglia, HALLMARK_INFLAMMATORY_RESPONSE]
+  n_rings: 1
+  fdr: 0.05
+
+# Gene-set enrichment: GSEA preranked (gseapy) of each domain (PTX vs Ctrl) on the spot-level Wilcoxon
+# statistic of spatial_de.
+# GMT files (mouse symbols) are downloaded once into cache/msigdb/.
+enrichment:
+  msigdb_url: https://data.broadinstitute.org/gsea-msigdb/msigdb/release
+  msigdb_release: 2024.1.Mm
+  collections:
+    hallmark: mh.all
+    go_bp: m5.go.bp
+    curated: m2.all        # source of the senescence sets in `signatures`
+  gsea_collections: [hallmark, go_bp]
+  min_size: 15
+  max_size: 500
+  permutations: 1000
+  fdr: 0.05
+  top_n_plot: 10

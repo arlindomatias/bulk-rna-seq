@@ -1,0 +1,289 @@
+# ============================================================
+# Spatial transcriptomics (10x Visium) of GSE325554: paclitaxel (PTX) vs vehicle (Ctrl), mouse brain.
+# Spot-level analysis with spatial information (no pseudobulk): QC, clustering into anatomical domains,
+# spatially variable genes, cell-type/senescence signatures, spatial niches, Getis-Ord hotspots, spot-level
+# DE inside each domain and GSEA. Scripts are shared in ../scripts/visium/; everything specific to the dataset
+# is in config.yaml. Raw Space Ranger files are read from $DATA/GSE325554/GSE325554_RAW.
+#
+# Requires Snakemake 9. Usage (from this folder):
+#   conda activate genomic-variants        # Snakemake 9
+#   snakemake -n --use-conda               # dry-run
+#   snakemake --use-conda --cores 4
+#
+# Environments: envs/spatial.yaml (pinned by envs/spatial.linux-64.pin.txt) and envs/report.yaml.
+# ============================================================
+
+configfile: "config.yaml"
+
+ENV = "envs/spatial.yaml"
+ENV_REPORT = "envs/report.yaml"
+S = "../scripts/visium"
+
+
+rule all:
+    input:
+        "results/qc_summary.csv",
+        "results/domain_annotation.csv",
+        "results/spatially_variable_genes.csv",
+        "results/signature_scores.csv",
+        "results/hotspots.csv",
+        "results/spatial_de.csv",
+        "results/gsea.csv",
+        "reports/report.html",
+
+
+# ------------------------------------------------------------
+# 01: Space Ranger outputs -> AnnData (Ctrl and PTX sections only)
+# ------------------------------------------------------------
+rule load:
+    output:
+        adata="data/adata_raw.h5ad",
+        samples="results/samples.csv",
+    conda: ENV
+    log: "logs/load.log"
+    script: f"{S}/01_load.py"
+
+# ------------------------------------------------------------
+# 02: spot and gene QC
+# ------------------------------------------------------------
+rule qc:
+    input:
+        adata=rules.load.output.adata,
+    output:
+        adata="data/adata_qc.h5ad",
+        summary="results/qc_summary.csv",
+        violin="plots/qc_violin.png",
+        spatial="plots/qc_spatial.png",
+    conda: ENV
+    log: "logs/qc.log"
+    script: f"{S}/02_qc.py"
+
+# ------------------------------------------------------------
+# 03: normalization, Harmony, Leiden clusters, anatomical domains
+# ------------------------------------------------------------
+rule cluster:
+    input:
+        adata=rules.qc.output.adata,
+    output:
+        adata="data/adata_clustered.h5ad",
+        markers="results/cluster_markers.csv",
+        annotation="results/domain_annotation.csv",
+        composition_table="results/domain_composition.csv",
+        spots="results/spots.csv",
+        umap="plots/umap.png",
+        domains_spatial="plots/domains_spatial.png",
+        clusters_spatial="plots/clusters_spatial.png",
+        domain_scores="plots/domain_scores.png",
+        markers_dotplot="plots/cluster_markers_dotplot.png",
+        composition="plots/domain_composition.png",
+    conda: ENV
+    log: "logs/cluster.log"
+    script: f"{S}/03_cluster.py"
+
+# ------------------------------------------------------------
+# MSigDB mouse gene sets (GMT), downloaded once into cache/msigdb/. Delete them to refresh.
+# ------------------------------------------------------------
+MSIG = config["enrichment"]
+GMT = {k: f"cache/msigdb/{v}.v{MSIG['msigdb_release']}.symbols.gmt" for k, v in MSIG["collections"].items()}
+
+rule gene_sets:
+    output:
+        list(GMT.values()),
+    params:
+        url=f"{MSIG['msigdb_url']}/{MSIG['msigdb_release']}",
+    log: "logs/gene_sets.log"
+    shell:
+        """
+        (for f in {output}; do
+             curl -fsS --retry 5 --retry-delay 20 -o $f.part {params.url}/$(basename $f) && mv $f.part $f
+         done
+         wc -l {output}) > {log} 2>&1
+        """
+
+# ------------------------------------------------------------
+# 04: Moran's I (spatially variable genes), neighbourhood enrichment
+# ------------------------------------------------------------
+rule spatial_stats:
+    input:
+        adata=rules.cluster.output.adata,
+    output:
+        svg="results/spatially_variable_genes.csv",
+        nhood_table="results/nhood_enrichment.csv",
+        svg_spatial="plots/svg_spatial.png",
+        svg_groups="plots/svg_moran_groups.png",
+        nhood="plots/nhood_enrichment.png",
+    conda: ENV
+    log: "logs/spatial_stats.log"
+    script: f"{S}/04_spatial_stats.py"
+
+# ------------------------------------------------------------
+# 05: per-spot cell-type and senescence scores
+# ------------------------------------------------------------
+rule signatures:
+    input:
+        adata=rules.cluster.output.adata,
+        gmt=list(GMT.values()),
+    output:
+        scores="results/signature_scores.csv",
+        diff="results/signature_differences.csv",
+        meta="results/signatures.csv",
+        spot_scores="data/spot_scores.csv",
+        cell_types="plots/cell_types_domains.png",
+        spatial="plots/signatures_spatial.png",
+        by_domain="plots/signatures_by_domain.png",
+    conda: ENV
+    log: "logs/signatures.log"
+    script: f"{S}/05_signatures.py"
+
+# ------------------------------------------------------------
+# 06: spot-level DE inside each domain (PTX vs Ctrl)
+# ------------------------------------------------------------
+rule spatial_de:
+    input:
+        adata=rules.cluster.output.adata,
+    output:
+        table="results/spatial_de.csv",
+        summary="results/spatial_de_summary.csv",
+        counts="plots/spatial_de_counts.png",
+        volcano="plots/spatial_de_volcano.png",
+        genes="plots/spatial_de_genes.png",
+    conda: ENV
+    log: "logs/spatial_de.log"
+    script: f"{S}/06_spatial_de.py"
+
+# ------------------------------------------------------------
+# 07: spatial niches and Getis-Ord Gi* hotspots
+# ------------------------------------------------------------
+rule niches_hotspots:
+    input:
+        adata=rules.cluster.output.adata,
+        spot_scores=rules.signatures.output.spot_scores,
+    output:
+        niches="results/niches.csv",
+        niche_freq="results/niche_frequencies.csv",
+        niche_nhood="results/niche_nhood_enrichment.csv",
+        hotspots="results/hotspots.csv",
+        spot_table="data/spot_niches_hotspots.csv",
+        niches_spatial="plots/niches_spatial.png",
+        profiles="plots/niche_profiles.png",
+        frequencies="plots/niche_frequencies.png",
+        nhood_groups="plots/niche_nhood_groups.png",
+        hotspots_spatial="plots/hotspots_spatial.png",
+        hotspot_fractions="plots/hotspot_fractions.png",
+    conda: ENV
+    log: "logs/niches_hotspots.log"
+    script: f"{S}/07_niches_hotspots.py"
+
+# ------------------------------------------------------------
+# 08: GSEA preranked per domain. Needs the GMT files (internet on the first run).
+# ------------------------------------------------------------
+rule enrichment:
+    input:
+        de=rules.spatial_de.output.table,
+        gmt=[GMT[c] for c in MSIG["gsea_collections"]],
+    output:
+        table="results/gsea.csv",
+        hallmark="plots/gsea_hallmark.png",
+        go="plots/gsea_go.png",
+    params:
+        collections=MSIG["gsea_collections"],
+    threads: 4
+    conda: ENV
+    log: "logs/enrichment.log"
+    script: f"{S}/08_enrichment.py"
+
+
+# ------------------------------------------------------------
+# Package versions of the analysis environment (appendix of the report)
+# ------------------------------------------------------------
+rule session_info:
+    input:
+        rules.enrichment.output.table,
+    output:
+        "reports/sessionInfo.txt",
+    conda: ENV
+    log: "logs/session_info.log"
+    shell:
+        """
+        (python -c "import scanpy; scanpy.logging.print_versions()" 2>/dev/null || true;
+         echo; echo "conda list ($CONDA_PREFIX):"; conda list -p "$CONDA_PREFIX") > {output} 2> {log}
+        """
+
+
+# ------------------------------------------------------------
+# Report: HTML summary of the whole analysis (plots/ + results/)
+# ------------------------------------------------------------
+rule report:
+    input:
+        tables=[rules.load.output.samples, rules.qc.output.summary, rules.cluster.output.annotation,
+                rules.cluster.output.composition_table, rules.spatial_stats.output.svg,
+                rules.spatial_stats.output.nhood_table, rules.signatures.output.scores,
+                rules.signatures.output.diff, rules.signatures.output.meta, rules.niches_hotspots.output.niches,
+                rules.niches_hotspots.output.niche_freq, rules.niches_hotspots.output.hotspots,
+                rules.spatial_de.output.table, rules.spatial_de.output.summary, rules.enrichment.output.table],
+        plots=[f for r in (rules.qc, rules.cluster, rules.spatial_stats, rules.signatures, rules.niches_hotspots,
+                           rules.spatial_de, rules.enrichment) for f in r.output if f.endswith(".png")],
+        session=rules.session_info.output[0],
+        config=["config.yaml"],
+        envs=["envs/spatial.yaml", "envs/report.yaml"],
+        scripts=[f"{S}/report.py", "../scripts/html_report.py"],
+        code=[f"{S}/{f}" for f in ("02_qc.py", "03_cluster.py", "04_spatial_stats.py", "05_signatures.py",
+                                   "06_spatial_de.py", "07_niches_hotspots.py", "08_enrichment.py")],
+    output:
+        html="reports/report.html",
+    params:
+        title=f"{config['dataset']}: spatial transcriptomics of the paclitaxel-treated mouse brain",
+        subtitle=config["title"],
+        design="""
+Coronal brain hemisections of p16-3MR mice treated with paclitaxel (**PTX**, 5 mg/kg/day, 2 cycles) or vehicle
+(**Ctrl**), collected 6 months after treatment (GEO [GSE325554](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE325554),
+10x Visium, Space Ranger 1.2.1). One section per mouse, **n = 2 per group**. The series also has PTX + ABT263
+and PTX + ganciclovir sections; they are **not** used: this analysis compares only chemotherapy and vehicle.
+""",
+        notes="""
+> **Spatial, not pseudobulk.** Every step keeps the spot positions: anatomical domains are found on the tissue,
+> genes are tested for spatial patterns, the microenvironment of each spot defines niches, hotspots are local
+> clusters of high scores, and PTX vs Ctrl is compared spot by spot inside each domain. The sections are cut
+> at different levels and angles, so whole sections are never compared directly.
+""",
+        pipeline="""
+1. **load**: reads the Space Ranger outputs of the Ctrl and PTX sections from `$DATA/GSE325554/GSE325554_RAW`.
+2. **qc**: spot and gene filters.
+3. **cluster**: normalization, highly variable genes, PCA + Harmony (section), Leiden clusters, UMAP and
+   anatomical domains from region markers.
+4. **spatial_stats**: Moran's I per section (spatially variable genes) and neighbourhood enrichment (squidpy).
+5. **gene_sets** / **signatures**: MSigDB mouse GMT files; cell-type, glial-reactivity and senescence scores.
+6. **niches_hotspots**: microenvironment niches and Getis-Ord Gi\* hotspots.
+7. **spatial_de**: spot-level DE inside each domain, with depth equalization and a consistency rule across mice.
+8. **enrichment**: GSEA preranked per domain (Hallmark, GO BP).
+9. **session_info** / **report**: package versions and this page.
+
+The scripts are in `../scripts/visium/`; dataset-specific values are in `config.yaml`.
+""",
+        interpretation="""
+- **What is robust**: the anatomical structure (domains, spatially variable genes, cell-type maps) is recovered
+  in every section, and the Harmony-corrected spots of the two groups mix within domains.
+- **Hippocampus**: consistent DEGs point to more glial (astrocyte, microglia/complement) and fewer
+  neuronal/synaptic transcripts in PTX, and GSEA ranks synapse/dendrite terms lower in PTX. Senescence (SenMayo)
+  and reactive-astrocyte **hotspots** inside the hippocampus are seen in the PTX sections and are rare or absent in
+  the controls, and the niche dominated by reactive astrocytes and disease-associated microglia is more frequent in
+  the PTX sections. Together this suggests localized glial reactivity/senescence 6 months after paclitaxel, the
+  hypothesis behind the senolytic arms of the study.
+- **Oxidative phosphorylation** is higher in PTX in most domains. Mitochondrial and ribosomal genes were left out
+  of the test, but nuclear OXPHOS genes also follow tissue and RNA quality, which differs between sections; read
+  this as possibly technical.
+- **Thalamus, hypothalamus, cortex**: many DEGs, but these domains contain different nuclei/areas in each section
+  (different cutting levels), so part of the differences is anatomical, not treatment-related.
+- **Limitations**: n = 2 mice per group; spots are not independent replicates (the consistency rule only requires
+  agreement in all four section pairs, it is not a formal mixed model); spots mix several cells; one control
+  section (Ctrl1) is much shallower. Treat all group differences as exploratory, to be validated (e.g. smFISH,
+  immunostaining or more animals).
+""",
+        links="""
+**Related analysis.** The same sections were also analysed as a hippocampus pseudobulk with DESeq2 in the
+bulk RNA-seq repository:
+[GSE325554 pseudobulk report](https://arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE325554/reports/report.html).
+""",
+    conda: ENV_REPORT
+    log: "logs/report.log"
+    script: f"{S}/report.py"

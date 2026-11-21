@@ -1,0 +1,5 @@
+sample,group,spots_in_tissue,spots_kept,median_umis,median_genes,median_pct_mt,median_pct_hb,spots_removed,genes_kept
+Ctrl1,Ctrl,2453,2353,7258,2957,12.29,0.0,100,18267
+Ctrl2,Ctrl,2700,2594,12272,4000,14.23,0.0,106,18267
+PTX1,PTX,2636,2589,15364,4724,12.85,0.0,47,18267
+PTX2,PTX,2770,2737,13308,4352,12.82,0.0,33,18267
