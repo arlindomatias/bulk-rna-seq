@@ -253,7 +253,7 @@ and PTX + ganciclovir sections; they are **not** used: this analysis compares on
    anatomical domains from region markers.
 4. **spatial_stats**: Moran's I per section (spatially variable genes) and neighbourhood enrichment (squidpy).
 5. **gene_sets** / **signatures**: MSigDB mouse GMT files; cell-type, glial-reactivity and senescence scores.
-6. **niches_hotspots**: microenvironment niches and Getis-Ord Gi\* hotspots.
+6. **niches_hotspots**: microenvironment niches and Getis-Ord Gi\\* hotspots.
 7. **spatial_de**: spot-level DE inside each domain, with depth equalization and a consistency rule across mice.
 8. **enrichment**: GSEA preranked per domain (Hallmark, GO BP).
 9. **session_info** / **report**: package versions and this page.
