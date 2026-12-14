@@ -1,0 +1,17 @@
+mt genes: 13  mt% by group: 11.9 8.5  t-test p 0.026 
+cor PC1 mt -0.71 
+ group : padj<.05 0  p<.01 294  KEGG sig 26 
+    pathway       NES         padj
+12 rno00190 -2.097110 1.464678e-04
+87 rno03010 -2.870795 2.430586e-19
+94 rno03040  1.960334 2.435757e-04
+ mito+group : padj<.05 0  p<.01 142  KEGG sig 54 
+    pathway      NES         padj
+12 rno00190 2.314380 3.253009e-07
+87 rno03010 2.692760 1.184946e-16
+94 rno03040 2.073062 3.252608e-06
+ PC1+group : padj<.05 1  p<.01 340  KEGG sig 37 
+    pathway       NES         padj
+12 rno00190 -1.575246 4.223174e-02
+87 rno03010 -2.133531 2.619335e-07
+94 rno03040  2.430676 1.509456e-09

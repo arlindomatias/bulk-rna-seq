@@ -1,0 +1,4 @@
+up 262 median within-group r: -0.3  frac r>0.5: 0.02  frac r< -0.5: 0.33 
+down 400 median within-group r: 0.48  frac r>0.5: 0.48  frac r< -0.5: 0.01 
+all 18767 median within-group r: 0  frac r>0.5: 0.1  frac r< -0.5: 0.09 
+down DEG most thal-correlated: Hcn4, Ccdc136, Srgap1, Plekhg1, Arhgap24, Tmem163, Zdhhc22, Ntng1, Dbndd1, Patj, Cacng5, Slc12a8, Plcb4, Medag, Ramp3, Ret, Sptssb, Cacna1g, Sema4g, Opn3, Gpr4, Lrtm2, Vav3, Ppm1j, Gpr153, Gm13629, Grid2ip, Rgs16, Zfhx3, Vwc2 

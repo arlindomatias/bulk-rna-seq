@@ -1,0 +1,10 @@
+gsm	geo_title	geo_characteristics	sample	sample_id	group	used_in_model	library_sum	detected_gt0
+GSM8279636	Rats hippocampus, DTXmodel1	tissue: hippocampus; treatment: DTX	DTXmodel1	DTXmodel1	DTX	True	531377.0	19295
+GSM8279637	Rats hippocampus, DTXmodel2	tissue: hippocampus; treatment: DTX	DTXmodel2	DTXmodel2	DTX	True	476329.0	19292
+GSM8279638	Rats hippocampus, DTXmodel3	tissue: hippocampus; treatment: DTX	DTXmodel3	DTXmodel3	DTX	True	484584.0	19663
+GSM8279639	Rats hippocampus, DTX-EDtreat1	tissue: hippocampus; treatment: DTX-ED	DTXtreat1			False	465641.0	19373
+GSM8279640	Rats hippocampus, DTX-EDtreat2	tissue: hippocampus; treatment: DTX-ED	DTXtreat2			False	467074.0	19662
+GSM8279641	Rats hippocampus, DTX-EDtreat3	tissue: hippocampus; treatment: DTX-ED	DTXtreat3			False	491971.0	19387
+GSM8279642	Rats hippocampus, NC1	tissue: hippocampus; treatment: saline	NC1	NC1	NC	True	475855.0	19158
+GSM8279643	Rats hippocampus, NC2	tissue: hippocampus; treatment: saline	NC2	NC2	NC	True	545845.0	19337
+GSM8279644	Rats hippocampus, NC3	tissue: hippocampus; treatment: saline	NC3	NC3	NC	True	461289.0	19492

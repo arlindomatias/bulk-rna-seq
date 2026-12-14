@@ -1,0 +1,27 @@
+gsm	geo_title	geo_characteristics	sample	sample_id	group	used_in_model	library_sum	detected_gt0
+GSM7531361	D1	strain: F344 strain; treatment: Dox; age: Young rats (6 months); Sex: male	D1	D1	DOX	True	14832022.0	23451
+GSM7531363	D2	strain: F344 strain; treatment: Dox; age: Young rats (6 months); Sex: male	D2	D2	DOX	True	15783856.0	23285
+GSM7531364	D5	strain: F344 strain; treatment: Dox; age: Young rats (6 months); Sex: male	D5	D5	DOX	True	14984721.0	23477
+GSM7531365	D7	strain: F344 strain; treatment: Dox; age: Young rats (6 months); Sex: male	D7	D7	DOX	True	16855036.0	23541
+GSM7531366	D9	strain: F344 strain; treatment: Dox; age: Young rats (6 months); Sex: male	D9	D9	DOX	True	15320325.0	23382
+GSM7531367	D10	strain: F344 strain; treatment: Dox; age: Young rats (6 months); Sex: male	D10	D10	DOX	True	16080976.0	23277
+GSM7531368	D13	strain: F344 strain; treatment: Dox; age: Young rats (6 months); Sex: male	D13	D13	DOX	True	15542139.0	23220
+GSM7531369	D14	strain: F344 strain; treatment: Dox; age: Young rats (6 months); Sex: male	D14	D14	DOX	True	16534242.0	23342
+GSM7531370	DA1	strain: F344 strain; treatment: Dox + ABT-263; age: Young rats (6 months); Sex: male	DA1			False	15583214.0	23386
+GSM7531371	DA2	strain: F344 strain; treatment: Dox + ABT-263; age: Young rats (6 months); Sex: male	DA2			False	15021100.0	23477
+GSM7531372	DA3	strain: F344 strain; treatment: Dox + ABT-263; age: Young rats (6 months); Sex: male	DA3			False	14324288.0	23626
+GSM7531373	DA4	strain: F344 strain; treatment: Dox + ABT-263; age: Young rats (6 months); Sex: male	DA4			False	16796182.0	23481
+GSM7531374	DA5	strain: F344 strain; treatment: Dox + ABT-263; age: Young rats (6 months); Sex: male	DA5			False	14279586.0	23524
+GSM7531375	DA6	strain: F344 strain; treatment: Dox + ABT-263; age: Young rats (6 months); Sex: male	DA6			False	14255791.0	23505
+GSM7531376	DA11	strain: F344 strain; treatment: Dox + ABT-263; age: Young rats (6 months); Sex: male	DA11			False	14326256.0	23465
+GSM7531377	DA12	strain: F344 strain; treatment: Dox + ABT-263; age: Young rats (6 months); Sex: male	DA12			False	14877903.0	23173
+GSM7531378	Vehicle1	strain: F344 strain; treatment: Vehicle; age: Young rats (6 months); Sex: male	V1	V1	VEH	True	18278145.0	23389
+GSM7531379	Vehicle2	strain: F344 strain; treatment: Vehicle; age: Young rats (6 months); Sex: male	V2	V2	VEH	True	16821913.0	23603
+GSM7531380	Vehicle3	strain: F344 strain; treatment: Vehicle; age: Young rats (6 months); Sex: male	V3	V3	VEH	True	17841967.0	23379
+GSM7531381	Vehicle4	strain: F344 strain; treatment: Vehicle; age: Young rats (6 months); Sex: male	V4	V4	VEH	True	16035876.0	23558
+GSM7531382	Vehicle5	strain: F344 strain; treatment: Vehicle; age: Young rats (6 months); Sex: male	V5	V5	VEH	True	15426031.0	23466
+GSM7531383	Vehicle6	strain: F344 strain; treatment: Vehicle; age: Young rats (6 months); Sex: male	V6	V6	VEH	True	15593598.0	23454
+GSM7531384	Vehicle9	strain: F344 strain; treatment: Vehicle; age: Young rats (6 months); Sex: male	V9	V9	VEH	True	20285401.0	23028
+GSM7531386	Vehicle10	strain: F344 strain; treatment: Vehicle; age: Young rats (6 months); Sex: male	V10	V10	VEH	True	15133248.0	22971
+GSM7531387	Vehicle11	strain: F344 strain; treatment: Vehicle; age: Young rats (6 months); Sex: male	V11	V11	VEH	True	15724288.0	23173
+GSM7531388	Vehicle12	strain: F344 strain; treatment: Vehicle; age: Young rats (6 months); Sex: male	V12	V12	VEH	True	17400100.0	23248

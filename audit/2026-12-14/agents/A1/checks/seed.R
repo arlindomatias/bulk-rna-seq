@@ -1,0 +1,5 @@
+set.seed(123); cat("head .Random.seed", .Random.seed[1:2], "\n")
+set.seed(.Random.seed); a <- runif(3)
+set.seed(999); set.seed(.Random.seed); b <- runif(3)
+set.seed(10403); c_ <- runif(3)
+print(rbind(a,b,c_))
