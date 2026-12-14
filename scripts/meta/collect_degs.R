@@ -54,6 +54,10 @@ collect_one <- function(gse, d) {
     stop(gse, ": DEG count (", n_up, "/", n_down, ") differs from de_summary.tsv (",
          sm$deg_up[1], "/", sm$deg_down[1], ")")
   }
+  if (!nrow(deg)) {   # ifelse() on zero rows returns logical(0), which bind_rows cannot combine
+    message(gse, ": no DEGs")
+    return(NULL)
+  }
 
   suppressPackageStartupMessages(library(d$orgdb, character.only = TRUE))
   orgdb <- get(d$orgdb)

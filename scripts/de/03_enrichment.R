@@ -25,9 +25,18 @@ dir_down <- paste0("Enriched_", ref_level)
 tt <- as.data.frame(read_csv(snakemake@input$top_table, show_col_types = FALSE))
 deg_rule <- deg_criterion(tt)
 sig_col <- deg_rule$col
-tt_filtered <- tt[!is.na(tt[[sig_col]]) & tt[[sig_col]] < deg_rule$cut &
-                    abs(tt$log2FoldChange) > cfg$de$lfc, ]
+tt_filtered <- tt[is_deg(tt, deg_rule), ]
 message("DEGs: ", nrow(tt_filtered), " (", sig_col, " < ", deg_rule$cut, ")")
+
+# Figures made by this step are optional (written only when there is something to plot), so they are not
+# rule outputs: delete the previous run's copies first, otherwise report.py would embed stale figures.
+own_plots <- c("dotplot_GO", "ridge", "cnet", "emaplot", "gsea", "ema_kegg", "dotplot_kegg", "cnet_kegg",
+               "ridge_kegg", "gsea_kegg", "rede_PPI", "reactome", "wikipathways", "enrichment_combined")
+stale <- c(file.path("plots", paste0(own_plots, ".png")),
+           list.files(file.path("plots", "pathview"), pattern = "\\.png$", full.names = TRUE))
+stale <- stale[file.exists(stale)]
+if (length(stale)) message("Removing ", length(stale), " figures of the previous run")
+unlink(stale)
 
 write_empty <- function(path, what) {
   write_csv(data.frame(), path)
@@ -49,10 +58,15 @@ message("Ranked genes: ", length(gene_list), " | in ", ecfg$orgdb, " (", gene_id
 n_gsea_plot <- ecfg$gsea_plot_top_n %||% 3   # pathways/terms in the single-set GSEA plots
 gsea_args <- list(minGSSize = ecfg$min_gs_size, maxGSSize = ecfg$max_gs_size,
                   pvalueCutoff = ecfg$pvalue_cutoff, pAdjustMethod = "BH", eps = 0,
-                  seed = TRUE)
+                  seed = FALSE)
+# seed = TRUE in DOSE re-seeds with a constant (set.seed(.Random.seed) uses the RNG-kind code), so the
+# config seed would have no effect: set it right before each GSEA call instead.
+gsea_seed <- cfg$seed %||% 123
+rank_lab <- paste0("Ranking statistic (", rank_stat_label, ")")
 
 ### 2. GSEA GO -----------------------------------------------------------------
 message("Performing GSEA (GO)")
+set.seed(gsea_seed)
 gse_GO_all <- do.call(gseGO, c(list(geneList = gene_list, ont = "ALL", keyType = gene_id_type,
                                     OrgDb = orgdb, verbose = FALSE), gsea_args))
 has_go <- !is.null(gse_GO_all) && nrow(gse_GO_all@result) > 0
@@ -96,7 +110,8 @@ if (has_go) {
     # The plot lists are built inside save_plot() (lazy argument), so a failing plot is logged, not fatal.
     save_plot("plots/ridge.png", wrap_plots(lapply(onts, function(o)
       ridgeplot(sub_ont(gse_GO_all, o), showCategory = 10, fill = "p.adjust",
-                core_enrichment = TRUE, label_format = 50, decreasing = TRUE) + ggtitle(o)), ncol = 1),
+                core_enrichment = TRUE, label_format = 50, decreasing = TRUE) +
+        labs(x = rank_lab) + ggtitle(o)), ncol = 1),
               width = 7, height = 4 * length(onts))
     # </figure>
 
@@ -106,7 +121,7 @@ if (has_go) {
                color_category = "#E5C494", size_category = 1, color_item = "#B3B3B3",
                size_item = 1, color_edge = "grey", size_edge = 0.5,
                node_label = "category", foldChange = fc_list,
-               hilight = "none", hilight_alpha = 0.3) + ggtitle(o)), ncol = 1),
+               hilight = "none", hilight_alpha = 0.3) + lfc_colour_scale() + ggtitle(o)), ncol = 1),
               width = 10, height = 6 * length(onts))
     # </figure>
 
@@ -163,6 +178,7 @@ message("KEGG annotation: ", n_distinct(kegg_link$term), " pathways, ",
         format(file.mtime(snakemake@input$kegg_link), "%Y-%m-%d"), ")")
 
 message("Performing GSEA (KEGG)")
+set.seed(gsea_seed)
 gse_kegg <- do.call(GSEA, c(list(geneList = gene_list_entrez, TERM2GENE = kegg_link,
                                  TERM2NAME = kegg_names, verbose = FALSE), gsea_args))
 has_kegg <- !is.null(gse_kegg) && nrow(gse_kegg@result) > 0
@@ -194,14 +210,15 @@ if (has_kegg) {
             cnetplot(gse_kegg, layout = igraph::layout_nicely, showCategory = 10,
                      color_category = "#E5C494", size_category = 1, size_item = 1,
                      color_edge = "grey", size_edge = 0.5, node_label = "category",
-                     foldChange = fc_entrez, hilight = "none", hilight_alpha = 0.3),
+                     foldChange = fc_entrez, hilight = "none", hilight_alpha = 0.3) +
+              lfc_colour_scale(),
             width = 9, height = 7)
   # </figure>
   # <figure name="ridge_kegg">
   save_plot("plots/ridge_kegg.png",
             ridgeplot(gse_kegg, showCategory = 10, fill = "p.adjust",
                       core_enrichment = TRUE, label_format = 30) +
-              labs(x = "Enrichment distribution"),
+              labs(x = rank_lab),
             width = 7, height = 5)
   # </figure>
   # <figure name="gsea_kegg">
@@ -277,9 +294,11 @@ if (length(hits) >= 2) {
   }, error = function(e) message("STRING network plot failed: ", conditionMessage(e)))
 
   # Cytoscape tables
+  # get_interactions() returns every interaction twice: keep one row per unordered pair.
   edges <- string_db$get_interactions(hits)
   edges$from <- mapped$SYMBOL[match(edges$from, mapped$STRING_id)]
   edges$to   <- mapped$SYMBOL[match(edges$to,   mapped$STRING_id)]
+  edges <- edges[!duplicated(paste(pmin(edges$from, edges$to), pmax(edges$from, edges$to))), ]
   write_csv(edges, out$edges)
   write_csv(mapped[, unique(c("SYMBOL", "gene_id", "log2FoldChange", "padj", sig_col))], out$nodes)
   message("Genes with at least one interaction: ",

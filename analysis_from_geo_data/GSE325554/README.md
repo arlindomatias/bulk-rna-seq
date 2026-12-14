@@ -76,7 +76,7 @@ PTX vs Ctrl, 11,632 genes tested (≥ 10 pseudobulk counts in ≥ 2 sections):
   Haemoglobin genes point to blood content, and *Tac2* to neighbouring tissue in the selection, rather than
   to a hippocampal response to paclitaxel. Fewer genes fall below p = 0.01 (52) than expected by chance
   (~116): power is very low.
-- **GSEA:** 362 GO terms (182 up / 180 down in PTX) and 44 KEGG pathways (18 / 26) at `padj < 0.05`.
+- **GSEA:** 327 GO terms (163 up / 164 down in PTX) and 46 KEGG pathways (17 / 29) at `padj < 0.05`.
   Higher in PTX: ribosome, oxidative phosphorylation, electron transport chain; lower: synapse and dendrite
   organization, FoxO signaling, dopaminergic synapse. Ribosome/OXPHOS genes also track sequencing depth, so
   the Ctrl1 difference may contribute.

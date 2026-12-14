@@ -176,7 +176,7 @@ GEO only has a normalized (non-integer) count table for this series, so DESeq2 c
 that share an Ensembl gene ID; `02_differential_expression_limma.R` fits limma-trend on log2(normalized + 1).
 Enrichment and report are the shared scripts (rat: `org.Rn.eg.db`, KEGG `rno`, STRING taxon 10116).
 Current result (DOX vs VEH, 14,569 genes tested): no gene at `padj < 0.05`, so the DEGs use the unadjusted
-`p < 0.01` (169 exploratory DEGs: 49 up, 120 down); GSEA finds 293 GO terms and 27 KEGG pathways.
+`p < 0.01` (169 exploratory DEGs: 49 up, 120 down); GSEA finds 333 GO terms and 27 KEGG pathways.
 
 ```bash
 cd analysis_from_geo_data/GSE236404
@@ -253,7 +253,7 @@ rat annotation):
   Edge and node tables are written for Cytoscape.
 
 Outputs go to `results/` (tables) and `plots/` (PCA, density, boxplot, dispersion, Cook's distance, volcano,
-MA plot, heatmap, FDR histogram, QQ plot, GO/KEGG dotplots, emaplots, cnetplots, ridgeplots, GSEA plots,
+MA plot, heatmap, p-value histogram, QQ plot, GO/KEGG dotplots, emaplots, cnetplots, ridgeplots, GSEA plots,
 pathview maps, PPI network, Reactome and WikiPathways enrichment).
 
 ## Requirements

@@ -42,7 +42,7 @@ sig_col <- deg_rule$col
 sig_cut <- deg_rule$cut
 if (sig_col == "pvalue") message("No gene with padj < ", padj_cut,
                                  ": DEGs use the unadjusted p-value < ", sig_cut, " (exploratory)")
-tt_filtered <- tt[!is.na(tt[[sig_col]]) & tt[[sig_col]] < sig_cut & abs(tt$log2FoldChange) > lfc_cut, ]
+tt_filtered <- tt[is_deg(tt, deg_rule), ]
 
 write_csv(tt, out$top_table)
 
@@ -196,14 +196,17 @@ pheatmap(hm_mat,
          height = min(4 + 0.13 * length(hm_genes), 14))
 # </figure>
 
-# <figure name="fdr_histogram">
-# FDR histogram
-histo <- ggplot(tt, aes(x = padj)) +
-  geom_histogram(binwidth = 0.05, fill = "skyblue", color = "black",
+# <figure name="pvalue_histogram">
+# Histogram of the raw (unadjusted) p-values: flat under the null, with a peak near 0 for true effects.
+histo <- ggplot(tt, aes(x = pvalue)) +
+  geom_histogram(binwidth = 0.025, fill = "skyblue", color = "black",
                  boundary = 0, na.rm = TRUE) +
-  labs(title = "FDR distribution", x = "padj", y = "Number of genes") +
+  geom_hline(yintercept = sum(!is.na(tt$pvalue)) * 0.025, linetype = "dashed") +
+  labs(title = "Distribution of unadjusted p-values",
+       subtitle = "Dashed line: expected count per bin if no gene were differentially expressed",
+       x = "p-value (unadjusted)", y = "Number of genes") +
   theme_classic()
-ggsave(out$fdr, plot = histo, width = 8, height = 5, units = "in", dpi = 300)
+ggsave(out$pvalue_hist, plot = histo, width = 8, height = 5, units = "in", dpi = 300)
 # </figure>
 
 # <figure name="boxplot">
@@ -233,23 +236,26 @@ dev.off()
 # </figure>
 
 # <figure name="MAplot">
-# MA plot (shrunken log2FC)
-ma_df <- as.data.frame(res_shr)
-ma_df <- ma_df[ma_df$baseMean > 0, ]
-ma_df$sig <- ifelse(is.na(ma_df[[sig_col]]) | ma_df[[sig_col]] >= sig_cut, "ns",
-                    ifelse(ma_df$log2FoldChange > 0, "Up", "Down"))
-ma_df$sig <- factor(ma_df$sig, levels = c("Up", "Down", "ns"))
+# MA plot (shrunken log2FC); colors = the DEG set (same rule as the DEG table and the volcano).
+ma_df <- tt[tt$baseMean > 0, ]
+deg_ma <- is_deg(ma_df, deg_rule)
+ma_df$sig <- factor(ifelse(!deg_ma, "ns", ifelse(ma_df$log2FoldChange > 0, "Up", "Down")),
+                    levels = c("Up", "Down", "ns"))
+ma_df <- ma_df[order(ma_df$sig != "ns"), ]   # DEGs drawn on top
+n_out <- sum(abs(ma_df$log2FoldChange_shrunk) > 3, na.rm = TRUE)
 
-p_ma <- ggplot(ma_df, aes(x = baseMean, y = log2FoldChange, color = sig)) +
+p_ma <- ggplot(ma_df, aes(x = baseMean, y = log2FoldChange_shrunk, color = sig)) +
   geom_point(size = 0.8, alpha = 0.6, na.rm = TRUE) +
   geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_hline(yintercept = c(-lfc_cut, lfc_cut), linetype = "dotted", colour = "grey40") +
   scale_x_log10() +
-  scale_color_manual(values = c("Up" = "#CC0000", "Down" = "#0066CC", "ns" = "grey70")) +
+  scale_y_continuous(limits = c(-3, 3), oob = scales::squish) +
+  scale_color_manual(values = c("Up" = "#CC0000", "Down" = "#3399FF", "ns" = "grey70"), drop = FALSE) +
   labs(x = "Mean of normalized counts (log10)",
        y = "log2 fold change (apeglm)",
        color = NULL,
-       title = "MA plot") +
-  coord_cartesian(ylim = c(-3, 3)) +
+       title = "MA plot",
+       caption = if (n_out) paste(n_out, "genes with |log2FC| > 3 drawn at the plot edge")) +
   theme_classic(base_size = 12)
 ggsave(out$ma, plot = p_ma, width = 6, height = 5, dpi = 300)
 # </figure>

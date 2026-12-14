@@ -1,7 +1,7 @@
 # Cisplatin and the mouse hippocampus: single-cell pseudobulk (GSE216146)
 
 Differential expression and functional enrichment of the public single-cell RNA-seq dataset **GSE216146**
-(NCBI GEO; Park et al. 2024, PMID 38446899): hippocampi of 9-week-old female C57BL/6J mice injected with
+(NCBI GEO; Kim et al. 2024, PMID 38446899): hippocampi of 9-week-old female C57BL/6J mice injected with
 cisplatin (**CIS**, chemobrain model) or PBS (**PBS**), collected on day 22 (10x Genomics, Cell Ranger 5.0.0,
 mm10), n = 3 per group. The study tested 40 Hz sensory stimulation (GENUS, 1 h a day for 21 days) in both
 groups; only the **unstimulated** groups are used here (cisplatin vs PBS).
@@ -67,10 +67,10 @@ UMIs per sample:
 - **723 DEGs** at `padj < 0.05` and `|log2FC| > 0.5` (413 up, 310 down in CIS); 1,329 genes at `padj < 0.05`.
   Top genes: *Vwf*, *Depp1*, *Sult1a1*, *Adm*, *Cxcl12*, *Itgad* up; *Hist1h1e*, *Cryab*, *Shtn1*, *Map1b*
   down.
-- **GSEA:** 1,528 GO terms (1,009 up / 519 down in CIS) and 133 KEGG pathways (115 / 18) at `padj < 0.05`.
+- **GSEA:** 1,637 GO terms (1,077 up / 560 down in CIS) and 129 KEGG pathways (113 / 16) at `padj < 0.05`.
   Higher in CIS: blood vessel development and angiogenesis, extracellular space, cytosolic ribosome, HIF-1
   signaling; lower: synaptic membrane, synapse organization, axon, glutamatergic synapse.
-- STRING: 667 of the DEGs mapped, 986 edges (score ≥ 700).
+- STRING: 667 of the DEGs mapped, 493 edges (score ≥ 700).
 
 Caveats: the pseudobulk mixes cell types in the proportions captured. Endothelial cells are a larger share of the
 cells in CIS (9.6–14.7% vs 5.4–9.4% in PBS), so part of the vascular signal is composition. *Vwf* (4.8-fold),

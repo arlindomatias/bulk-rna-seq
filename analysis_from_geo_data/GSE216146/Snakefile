@@ -18,6 +18,15 @@ import os
 
 configfile: "config.yaml"
 
+# Shared helper sourced by every DE script: an input, so editing it reruns the steps.
+COMMON = "../../scripts/de/00_common.R"
+
+
+def settings(*keys):
+    """Config sections a rule depends on. Passed as params, so editing them reruns the rule
+    (the scripts read snakemake@config, which Snakemake does not track)."""
+    return {k: config.get(k) for k in keys}
+
 ENV = "envs/rna-seq.yaml"
 ENV_REPORT = "envs/report.yaml"
 
@@ -41,6 +50,7 @@ RAW = os.path.join(os.environ["DATA"], config["input"]["raw_dir"])
 
 rule prepare:
     input:
+        common=COMMON,
         matrix=os.path.join(RAW, config["input"]["matrix_file"]),
         genes=os.path.join(RAW, config["input"]["genes_file"]),
         cells=os.path.join(RAW, config["input"]["cells_file"]),
@@ -52,6 +62,8 @@ rule prepare:
         summary="results/pseudobulk_summary.csv",
         composition="results/cell_composition.csv",
         composition_plot="plots/cell_composition.png",
+    params:
+        settings=settings("input", "geo", "samples", "groups", "exclude_samples", "covariates", "gene_id_type", "visium", "scrna", "seed"),
     conda:
         ENV
     log:
@@ -65,6 +77,7 @@ rule prepare:
 # ------------------------------------------------------------
 rule differential:
     input:
+        common=COMMON,
         dds="data/dds_raw.rds",
     output:
         dds="data/dds.rds",
@@ -76,13 +89,15 @@ rule differential:
         markers="plots/marker_genes.png",
         volcano="plots/volcano.png",
         heatmap="plots/heatmap.png",
-        fdr="plots/fdr_histogram.png",
+        pvalue_hist="plots/pvalue_histogram.png",
         boxplot="plots/boxplot.png",
         qqplot="plots/QQPlot.png",
         ma="plots/MAplot.png",
         dispersion="plots/dispersion_plot.png",
         density="plots/density_counts.png",
         cooks="plots/cooks_distance.png",
+    params:
+        settings=settings("input", "de", "filter", "plots", "groups", "covariates", "seed"),
     conda:
         ENV
     log:
@@ -125,6 +140,7 @@ rule kegg_annotation:
 # ------------------------------------------------------------
 rule enrichment:
     input:
+        common=COMMON,
         top_table="results/top_table.csv",
         kegg_link=rules.kegg_annotation.output.link,
         kegg_names=rules.kegg_annotation.output.names,
@@ -135,6 +151,8 @@ rule enrichment:
         edges="results/edges_PPI.csv",
         nodes="results/nodes_PPI.csv",
         session="reports/sessionInfo.txt",
+    params:
+        settings=settings("enrichment", "de", "groups", "gene_id_type", "seed"),
     conda:
         ENV
     log:
@@ -175,7 +193,7 @@ rule report:
         lfc=config["de"]["lfc"],
         design="""
 Hippocampi of female C57BL/6J mice (9 weeks old) injected with cisplatin (**CIS**, chemobrain model) or PBS
-(**PBS**), collected on day 22 (GEO GSE216146; Park et al. 2024, PMID 38446899; 10x Genomics single-cell
+(**PBS**), collected on day 22 (GEO GSE216146; Kim et al. 2024, PMID 38446899; 10x Genomics single-cell
 RNA-seq, Cell Ranger 5.0.0, mm10). The study tested 40 Hz sensory stimulation (GENUS, 1 h a day for 21 days):
 only the **unstimulated** groups are used here (PBS no stim vs cisplatin no stim, n = 3 + 3); the two
 stimulated groups are not used. Replicate 1 of each group (batch D20) holds the two hippocampi of one mouse,

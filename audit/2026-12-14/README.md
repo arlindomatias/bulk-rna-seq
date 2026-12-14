@@ -216,6 +216,11 @@ The audit listed seven scientific choices; the user decided them on 2026-12-14.
 
 Pushes happen at the end of each verified stage.
 
+**Progress:** stage 0 done (decisions recorded). Stage 1 done (2026-12-14): every DE `top_table.csv` and
+`de_summary.tsv` is identical to before; STRING edges are halved (AUD-06); GSEA term counts moved only because the
+config seed now really controls the permutations (e.g. GSE295281 GO 1,064 → 1,174; GSE216146 1,528 → 1,637),
+which itself illustrates the instability of preranked GSEA p-values near the cut-off (AUD-02).
+
 ## 7. Missing analyses worth doing
 
 Merged from `agents/A3a/missing_analyses.md` and `agents/A3b/missing_analyses.md` (both have implementation

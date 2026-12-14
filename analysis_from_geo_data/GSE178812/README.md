@@ -64,7 +64,7 @@ The R scripts are shared with `bulk_rna_seq_tximport` and live in [`../../script
 - **Quality control:** PCA (VST), normalized count density and boxplot, dispersion plot, Cook's distance
 <img width="500" alt="boxplot" src="https://github.com/user-attachments/assets/bb0a4e49-9cbf-48d2-8e07-2a539bd6287c" />
 
-- **Differential expression:** volcano plot, MA plot, heatmap, FDR histogram, QQ plot
+- **Differential expression:** volcano plot, MA plot, heatmap, p-value histogram, QQ plot
 <img width="500" alt="volcano" src="https://github.com/user-attachments/assets/52692b2d-18ab-4610-b139-f3e4234ab2da" />
 
 - **Functional enrichment:** GO and KEGG dotplots, enrichment maps, gene-concept networks, ridgeplots, GSEA plots

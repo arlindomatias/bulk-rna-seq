@@ -82,9 +82,9 @@ DOX vs VEH, 14,569 genes tested:
   `p < 0.01`** (and `|log2FC| > 0.5`): **169 exploratory DEGs** (49 up, 120 down in DOX). About 146 genes are
   expected below p = 0.01 by chance (294 observed without the fold-change cutoff), so many are false
   positives. Top genes: *Slc35d3*, *Hhatl*, *Fcrl2*, *Ttc23*, *Dcst1*, *Dbp*, *Gfap*, *Fn1*, *Col3a1*.
-- **STRING:** 163 of the 169 DEGs mapped, 42 with at least one interaction (84 edges); enriched terms are
+- **STRING:** 163 of the 169 DEGs mapped, 42 with at least one interaction (42 edges); enriched terms are
   mostly secreted / extracellular-region proteins and response to lipid.
-- **GSEA** (independent of the DEG cutoff): 293 GO terms (105 enriched in DOX, 188 in VEH) and 27 KEGG
+- **GSEA** (independent of the DEG cutoff): 333 GO terms (114 enriched in DOX, 219 in VEH) and 27 KEGG
   pathways (4 / 23) with `padj < 0.05`. Ribosome, oxidative phosphorylation and fatty-acid metabolism are lower
   in DOX; mRNA processing / splicing (spliceosome) are higher. Pathview maps: `rno03010` (ribosome),
   `rno05171` (coronavirus disease), `rno00190` (oxidative phosphorylation).

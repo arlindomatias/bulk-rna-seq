@@ -15,6 +15,15 @@
 
 configfile: "config.yaml"
 
+# Shared helper sourced by every DE script: an input, so editing it reruns the steps.
+COMMON = "../../scripts/de/00_common.R"
+
+
+def settings(*keys):
+    """Config sections a rule depends on. Passed as params, so editing them reruns the rule
+    (the scripts read snakemake@config, which Snakemake does not track)."""
+    return {k: config.get(k) for k in keys}
+
 ENV = "envs/rna-seq.yaml"
 ENV_REPORT = "envs/report.yaml"
 
@@ -35,10 +44,14 @@ rule all:
 # Downloads both files into data/ the first time.
 # ------------------------------------------------------------
 rule prepare:
+    input:
+        common=COMMON,
     output:
         counts="data/counts.csv",
         dds="data/dds_raw.rds",
         coldata="data/colData.csv",
+    params:
+        settings=settings("input", "geo", "samples", "groups", "exclude_samples", "covariates", "gene_id_type", "visium", "scrna", "seed"),
     conda:
         ENV
     log:
@@ -52,6 +65,7 @@ rule prepare:
 # ------------------------------------------------------------
 rule differential:
     input:
+        common=COMMON,
         dds="data/dds_raw.rds",
     output:
         dds="data/dds.rds",
@@ -63,13 +77,15 @@ rule differential:
         markers="plots/marker_genes.png",
         volcano="plots/volcano.png",
         heatmap="plots/heatmap.png",
-        fdr="plots/fdr_histogram.png",
+        pvalue_hist="plots/pvalue_histogram.png",
         boxplot="plots/boxplot.png",
         qqplot="plots/QQPlot.png",
         ma="plots/MAplot.png",
         dispersion="plots/dispersion_plot.png",
         density="plots/density_counts.png",
         cooks="plots/cooks_distance.png",
+    params:
+        settings=settings("input", "de", "filter", "plots", "groups", "covariates", "seed"),
     conda:
         ENV
     log:
@@ -112,6 +128,7 @@ rule kegg_annotation:
 # ------------------------------------------------------------
 rule enrichment:
     input:
+        common=COMMON,
         top_table="results/top_table.csv",
         kegg_link=rules.kegg_annotation.output.link,
         kegg_names=rules.kegg_annotation.output.names,
@@ -122,6 +139,8 @@ rule enrichment:
         edges="results/edges_PPI.csv",
         nodes="results/nodes_PPI.csv",
         session="reports/sessionInfo.txt",
+    params:
+        settings=settings("enrichment", "de", "groups", "gene_id_type", "seed"),
     conda:
         ENV
     log:

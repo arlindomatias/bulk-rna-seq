@@ -87,7 +87,7 @@ if limma:
                   "(the prior variance follows the mean-variance trend)")
 else:
     model_name, rank_stat = "DESeq2", "Wald statistic"
-    model_text = '`fitType = "local"`'
+    model_text = f'`fitType = "{cfg.get("de", {}).get("fit_type", "parametric")}"`'
 
 r.h2("Pipeline")
 r.md(prm.pipeline)
@@ -100,7 +100,8 @@ Shared settings:
   `pvalue < {cfg.get("de", {}).get("pvalue_fallback", 0.01):g}` is used instead (exploratory).
 * **GSEA:** genes ranked by the {rank_stat}; GO (BP, CC, MF) and KEGG (`{kegg_org}`) with clusterProfiler,
   Benjamini-Hochberg adjustment, fixed seed. Positive NES = enriched in {trt}.
-* **STRING:** v12.0, *{species}*, combined score ≥ 700, all tested genes as background.
+* **STRING:** v{ecfg.get("string_version")}, *{species}*, combined score ≥ {ecfg.get("string_score")}, all tested
+  genes as background.
 """)
 
 # ---------------------------------------------------------------- input
@@ -179,9 +180,11 @@ else:
     r.figure(f"{P}/MAplot.png", "MA plot: mean expression vs shrunken log2 fold change.", optional=True)
     r.figure(f"{P}/heatmap.png", "Top genes by FDR, scaled VST counts.", optional=True)
 r.h3("P-value diagnostics")
-r.md("A well-behaved test has a flat p-value histogram with a peak near zero, and a QQ plot that "
-     "follows the diagonal for most genes.")
-r.figure(f"{P}/fdr_histogram.png", "Histogram of p-values.", width="70%", optional=True)
+r.md("Under the null hypothesis unadjusted p-values are uniform: the histogram is flat at the dashed line, "
+     "and true effects add a peak near zero. A QQ plot that follows the diagonal for most genes and lifts "
+     "off at the end shows the same thing.")
+r.figure(f"{P}/pvalue_histogram.png", "Histogram of unadjusted p-values (dashed line: expected count per bin "
+         "under the null).", width="70%", optional=True)
 r.figure(f"{P}/QQPlot.png", "QQ plot of p-values.", width="60%", optional=True)
 
 r.h3("Top genes")
@@ -202,9 +205,11 @@ GSEA uses all tested genes, so it also catches pathways where many genes change 
 """)
 r.h3("GO")
 r.figure(f"{P}/dotplot_GO.png", "Top 10 GO terms per ontology and direction (activated: NES > 0, higher in the treated group; suppressed: NES < 0).", optional=True)
-r.figure(f"{P}/ridge.png", "Distribution of fold changes of the core genes of each term.", optional=True)
+r.figure(f"{P}/ridge.png", f"Distribution of the ranking statistic ({rank_stat}) of the core genes of each term.",
+         optional=True)
 r.figure(f"{P}/emaplot.png", "Enrichment map: terms that share genes are linked.", optional=True)
-r.figure(f"{P}/cnet.png", "Gene-concept network of the top terms.", optional=True)
+r.figure(f"{P}/cnet.png", f"Gene-concept network of the top terms; genes colored by log2 fold change "
+         f"(red = higher in {trt}, blue = lower).", optional=True)
 r.figure(f"{P}/gsea.png", f"Running enrichment score of the {n_gsea_plot} most significant GO terms.", optional=True)
 gsea_cols = [c for c in ["ONTOLOGY", "ID", "Description", "setSize", "NES", "p.adjust"] if c in go]
 
@@ -227,9 +232,11 @@ if len(kegg):
     r.md(f"**{len(kegg_sig):,} KEGG pathways** have `padj < 0.05` ({n_k_up} enriched in {trt}, "
          f"{len(kegg_sig) - n_k_up} in {ref}).")
 r.figure(f"{P}/dotplot_kegg.png", "Top KEGG pathways, split by direction.", optional=True)
-r.figure(f"{P}/ridge_kegg.png", "Fold-change distribution of the core genes per pathway.", optional=True)
+r.figure(f"{P}/ridge_kegg.png", f"Distribution of the ranking statistic ({rank_stat}) of the core genes per pathway.",
+         optional=True)
 r.figure(f"{P}/ema_kegg.png", "Enrichment map of KEGG pathways.", optional=True)
-r.figure(f"{P}/cnet_kegg.png", "Gene-concept network of the top KEGG pathways.", optional=True)
+r.figure(f"{P}/cnet_kegg.png", f"Gene-concept network of the top KEGG pathways; genes colored by log2 fold "
+         f"change (red = higher in {trt}, blue = lower).", optional=True)
 r.figure(f"{P}/gsea_kegg.png", f"Running enrichment score of the {n_gsea_plot} most significant KEGG pathways.", optional=True)
 if len(kegg_sig):
     r.table(top_by_direction(kegg_sig, [c for c in ["ID", "Description", "setSize", "NES", "p.adjust"] if c in kegg]),
@@ -249,7 +256,7 @@ r.h2("Protein-protein interactions (STRING)")
 linked = len(set(edges["from"]).union(edges["to"])) if len(edges) else 0
 r.md(f"""
 The {len(deg):,} DEGs{deg_kind} were mapped to STRING: **{len(nodes):,}** proteins were found, **{linked:,}** of them with at
-least one interaction (**{len(edges):,}** edges, score ≥ 700). Edge and node tables for Cytoscape are
+least one interaction (**{len(edges):,}** edges, score ≥ {ecfg.get("string_score")}). Edge and node tables for Cytoscape are
 `results/edges_PPI.csv` and `results/nodes_PPI.csv`.
 """)
 r.figure(f"{P}/rede_PPI.png", "STRING network of the DEGs (image from the STRING server).", width="85%", optional=True)

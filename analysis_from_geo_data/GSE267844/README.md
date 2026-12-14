@@ -63,7 +63,7 @@ DTX vs NC, 13,869 genes tested:
   therefore use the exploratory **unadjusted `p < 0.01`**: 65 genes (31 up, 34 down). Fewer genes fall below
   p = 0.01 (86) than expected by chance (~139), so these DEGs are essentially noise; the genes highlighted
   by the original study (*Dbh*, *Fgb*, *Muc6*, *Tnfrsf9*) are not reproduced.
-- **GSEA** is more consistent: 689 GO terms (71 up / 618 down in DTX) and 46 KEGG pathways (6 / 40) at
+- **GSEA** is more consistent: 702 GO terms (74 up / 628 down in DTX) and 42 KEGG pathways (6 / 36) at
   `padj < 0.05`. Lower in DTX: integrin signaling, focal adhesion, ECM–receptor interaction, cell
   motility/migration; higher: spliceosome / RNA splicing, proteasome, cell cycle.
 

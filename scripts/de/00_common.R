@@ -48,6 +48,19 @@ deg_criterion <- function(tt) {
   }
 }
 
+# TRUE for the DEGs of a results table (used by every DEG list, plot mask and STRING input).
+is_deg <- function(tt, rule = deg_criterion(tt)) {
+  !is.na(tt[[rule$col]]) & tt[[rule$col]] < rule$cut & abs(tt$log2FoldChange) > cfg$de$lfc
+}
+
+# Statistic used to rank genes for GSEA (the `stat` column of top_table.csv).
+rank_stat_label <- if (identical(cfg$de$method, "limma")) "moderated t statistic" else "Wald statistic"
+
+# log2 fold-change colour scale shared by the gene-level plots: red = higher in the treated group.
+lfc_colour_scale <- function(name = paste0("log2FC (", trt_level, " vs ", ref_level, ")")) {
+  scale_colour_gradient2(low = "#0066CC", mid = "grey90", high = "#CC0000", midpoint = 0, name = name)
+}
+
 # Readable gene label: symbol, or the Ensembl ID when there is no symbol.
 gene_label <- function(symbol, gene_id) {
   ifelse(is.na(symbol) | symbol == "", gene_id, symbol)
