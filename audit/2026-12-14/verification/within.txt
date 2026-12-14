@@ -1,0 +1,15 @@
+hippocampal score by group: 0.23 -0.19  t-test p 0.36 
+thalamic score by group:    -0.9 0.75  t-test p 0.00016 
+
+Within Saline only (n = 6), correlation with the THALAMIC score:
+  down     n= 400  median r =  0.62   frac r>0.5 = 0.61   frac r<-0.5 = 0.06
+  up       n= 260  median r = -0.43   frac r>0.5 = 0.03   frac r<-0.5 = 0.46
+  matched  n=2000  median r = -0.03   frac r>0.5 = 0.22   frac r<-0.5 = 0.22
+  down DEGs vs HIPPOCAMPAL score: median r = -0.54
+
+Within ACT only (n = 5), correlation with the THALAMIC score:
+  down     n= 400  median r =  0.39   frac r>0.5 = 0.42   frac r<-0.5 = 0.08
+  up       n= 260  median r = -0.15   frac r>0.5 = 0.13   frac r<-0.5 = 0.29
+  matched  n=2000  median r = -0.00   frac r>0.5 = 0.19   frac r<-0.5 = 0.19
+  down DEGs vs HIPPOCAMPAL score: median r = -0.08
+

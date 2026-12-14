@@ -17,7 +17,7 @@ independent re-runs of the critical checks (`verification/`).
 3. [Independent verification of critical findings](#3-independent-verification-of-critical-findings)
 4. [Consolidated findings](#4-consolidated-findings)
 5. [Conflicts and severity changes](#5-conflicts-and-severity-changes)
-6. [Decisions for the user](#6-decisions-for-the-user)
+6. [User decisions (2026-12-14)](#6-user-decisions-2026-12-14)
 7. [Missing analyses worth doing](#7-missing-analyses-worth-doing)
 8. [Figure panels](#8-figure-panels)
 9. [Remediation plan](#9-remediation-plan)
@@ -56,9 +56,10 @@ Each consolidated finding below (AUD-nn) lists the agent findings it merges; evi
 
 1. **The main DE results of three datasets are driven, entirely or largely, by tissue or sample-quality
    differences that line up with the groups, not (demonstrably) by the drug.**
-   - GSE295281 (AC-T): every saline sample carries more thalamic tissue than every AC-T sample. Within-group
-     variation of a thalamic marker score tracks 48% of the down DEGs. With the score as a covariate, 2,350 genes at
-     padj < 0.05 become 21 (AUD-01).
+   - GSE295281 (AC-T): the DE signal is a tissue-composition axis of the punch (thalamic vs hippocampal
+     markers). Even among saline animals the down DEGs co-vary with it, so they measure punch content. With the
+     score as a covariate, 2,350 genes at padj < 0.05 become 21. Whether the group shift along that axis comes
+     from dissection or from treatment-related tissue loss cannot be decided from these data (AUD-01).
    - GSE236404 (DOX, rat): the headline "ribosome and OXPHOS down" follows the mitochondrial read share. Its
      direction flips when that share is a covariate (AUD-03).
    - GSE178812 (DOX): the down DEGs and the ECM enrichment look like meningeal tissue present more in vehicle
@@ -104,6 +105,7 @@ The orchestrator re-ran the agents' check scripts in a separate folder (outputs 
 | Finding | Re-run | Result |
 |---|---|---|
 | AUD-01 (thalamic confound, GSE295281) | `A3a/checks/wg.R`, `thal.R` | Reproduced exactly. Score > 0 in all 6 saline, < 0 in all 5 AC-T. Down DEGs: median within-group r = 0.48 (48% with r > 0.5) vs 0.00 (10%) for all genes. Up DEGs: 33% with r < −0.5. `~ score + group`: padj < 0.05 2,350 → 21; 4 of 662 non-marker DEGs kept. |
+| AUD-01, follow-up (user: GEO says hippocampus; treated brains lose tissue) | `verification/within.R` | GEO extract protocol: "Hippocampal samples were collected from coronal slices using a 0.2mm tissue punch". Within saline only (n = 6): down DEGs median r = 0.62 with the thalamic score (61% > 0.5), up DEGs −0.43, expression-matched genes −0.03; down DEGs vs hippocampal score −0.54. Within AC-T (n = 5): 0.39 / −0.15 / 0.00. The axis exists without drug, so it is composition; its group shift may still be treatment-caused. (In `within.txt` the group means are printed in the order ACT, Saline.) |
 | AUD-02 (GSEA null level) | `A3a/checks/rob.R g178` | Reproduced for GSE178812: 21 significant KEGG sets observed vs relabelling median 18 (max 93, 39% of relabellings ≥ observed); camera/fry: 0 sets. |
 | AUD-03 (mito share, GSE236404) | `A3a/checks/mito.R` | Reproduced: ribosome NES −2.87 → +2.69, OXPHOS −2.10 → +2.31 with mt share as covariate. **Nuance added by the orchestrator:** with PC1 as covariate the direction stays negative (−2.13 / −1.58). The correct conclusion is "the direction is not robust to the choice of nuisance covariate", not "it reverses". |
 | AUD-04 (meta null) | `A3b/checks/null.py` | Reproduced: SE-stratified permutation 19.0 meta DEGs on average vs 29 observed (P(null ≥ obs) = 0.02: some real excess, but ~65% of the list expected by chance); HKSJ: 0 genes; 24 of 29 with one study ≥ 50% weight; without GSE295281 only 9 meta DEGs. |
@@ -117,7 +119,7 @@ The orchestrator re-ran the agents' check scripts in a separate folder (outputs 
 
 | ID | Projects | Finding | Recommendation | Sources |
 |---|---|---|---|---|
-| AUD-01 | bulk_rna_seq_tximport, meta_analysis | AC-T vs saline is confounded with the tissue punch: thalamic/diencephalic markers (Tcf7l2, Shox2, Gbx2, Prkcd, Lef1, Zic1, Irx3/5, Isl1) are higher in every saline sample. DEGs, GSEA and STRING largely track this score. The original paper's "neurodevelopment" genes are the same markers. Score and group are collinear, so a drug effect cannot be excluded, but these data cannot separate the two. | State the confound at the top of the report/README; region-marker QC; report the score-adjusted model as a sensitivity analysis; mention the punch dissection and the 5 of 6 AC-T samples (SCI-014). | SCI-001, SCI-012, SCI-014 |
+| AUD-01 | bulk_rna_seq_tximport, meta_analysis | **Interpretation confound of undetermined cause** (reclassified 2026-12-14, see section 6). The DE signal is dominated by a tissue-composition axis of the hippocampal punch: thalamic/diencephalic markers (Tcf7l2, Shox2, Gbx2, Prkcd, Lef1, Zic1, Irx3/5, Isl1) are higher in every saline sample. Within the saline group alone (no drug), the down DEGs co-vary with the thalamic score (median r = 0.62 vs −0.03 for expression-matched genes) and against the hippocampal score (r = −0.54), so the DEG list mostly measures what tissue the punch contains, not expression change inside hippocampal cells. Why AC-T samples sit lower on that axis is not determined by these data: dissection variability, or a treatment effect such as the brain-tissue loss the user observes in treated animals. The original paper's "neurodevelopment" genes are the same markers. | Region-marker QC; report the score-adjusted model (expression change within tissue) next to the main one; discuss both causes; mention the punch dissection and the analysed n (SCI-014). | SCI-001, SCI-012, SCI-014 |
 | AUD-02 | all 6 DE (shared `03_enrichment.R`, `report.py`) | Preranked GSEA (gene permutation) treats genes as independent. In GSE178812, GSE236404, GSE267844 and GSE325554 the number of significant sets equals what random sample labels give; camera finds 0 sets in all six. GSE295281 and GSE216146 exceed the null, but see AUD-01/AUD-15. | Add a correlation-aware set test (camera/fry; sample-label permutation where n allows) and present preranked GSEA as descriptive; withdraw pathway claims for the four null datasets. | SCI-002 |
 | AUD-03 | GSE236404, meta_analysis | PC1 = mitochondrial transcript share (VEH 11.9% vs DOX 8.5%). The headline "ribosome and OXPHOS down in DOX" depends on the nuisance covariate: it flips with mt share, stays with PC1, and both sets are at null level by AUD-02. No gene passes FDR in any model. | Withdraw the direction claim; show PCA coloured by mt share; record mt share as a QC variable. | SCI-003, DAT-003 |
 | AUD-04 | meta_analysis | The 29 meta DEGs are mostly not cross-study agreement: 22 have k = 2, 28 include GSE295281, 24 are dominated by one study, 21 fail leave-one-out, and ~19 are expected under a gene-matching null. Several are AUD-01 thalamic markers (Shox2, Prkg2, Gabrq). The report's "small but consistent changes that no single study detected" is unsupported. | Present concordance first; require k ≥ 3 and a replication condition; add the permutation FDR and the maximum study weight; rerun without GSE295281 and with marker-adjusted estimates. | SCI-101, SCI-012 |
@@ -198,18 +200,21 @@ The orchestrator re-ran the agents' check scripts in a separate folder (outputs 
 | PolyG in Read 2 | A4b hand-off | A3a/A3b: no material effect on Salmon; documentation and label issue only. |
 | Duplicates merged | — | COD-002 = DAT-002 = VIS-005; COD-004 = VIS-004; COD-001 = REP-001 (+ VIS-013 = REP-004); COD-006 = DAT-001; COD-007 = DAT-005; COD-019 = VIS-019; VIS-025 = VIS-108 = REP-013 (part). |
 
-## 6. Decisions for the user
+## 6. User decisions (2026-12-14)
 
-These are scientific choices, not bugs; the audit recommends but does not decide.
+The audit listed seven scientific choices; the user decided them on 2026-12-14.
 
-1. **Exploratory p < 0.01 fallback** (decision 2026-11-19): keep as "candidate genes" but stop feeding them to
-   STRING, heatmaps and the meta overlap as DEGs? (AUD-24)
-2. **DEG definition**: keep the post-hoc |log2FC| cut, or test with `lfcThreshold` / filter on shrunk LFC? (AUD-23)
-3. **GSE295281**: report the thalamic-score-adjusted model next to the main one; decide on SRR33247678 (probable XO). (AUD-01, AUD-31)
-4. **GSE325554**: keep in the meta-analysis (flagged) or exclude as non-interpretable? (AUD-28)
-5. **Meta-analysis**: written inclusion criteria, adding GSE216146, k ≥ 3 + replication requirement, HKSJ-based reporting. (AUD-04, AUD-12, AUD-32)
-6. **Rat datasets**: reprocess GSE236404/GSE267844 from SRA with the existing Salmon pipeline instead of FPKM / normalized tables? (AUD-25)
-7. **raw_reads_processing**: refresh the recorded env state, or document `--rerun-triggers mtime` as mandatory. (AUD-17)
+| # | Topic | Decision | Findings |
+|---|---|---|---|
+| 1 | DEG criterion | **One rule for every analysis: padj < 0.05 and \|log2FC\| > 0.5.** The exploratory p < 0.01 fallback (decision 2026-11-19) is removed: a dataset with no gene at FDR < 0.05 has 0 DEGs, its report says so and shows only the ranked table; STRING, DEG heatmaps and the meta DEG overlap are skipped for it. The meta-analysis still uses every tested gene. | AUD-24 |
+| 2 | Effect size used for the cut | DESeq2 projects: the apeglm-shrunken log2FC (already computed). limma projects: the limma logFC. The cut is documented as a magnitude filter, not a tested hypothesis. | AUD-23 |
+| 3 | GSE295281 | **SRR33247678 (probable XO female) is excluded** from the DE analysis (5 saline vs 5 AC-T). Counts stay those of the existing Salmon/tximport quantification (no reprocessing; the authors' matrix is not used). The tissue-composition axis gets a marker-QC rule, a score-adjusted sensitivity model and report text discussing both causes (dissection vs treatment-related tissue loss). | AUD-01, AUD-31 |
+| 4 | GSE325554 | Stays in the meta-analysis, flagged, by the inclusion criteria below; leave-one-dataset-out is reported. | AUD-28 |
+| 5 | Meta-analysis | **Inclusion criteria:** rodent; systemic chemotherapy vs vehicle (intervention/rescue arms are out of scope: the aim is the effect of chemotherapy alone); hippocampus or a hippocampal subregion; gene-level data; n ≥ 2 per group; time after treatment recorded as a moderator. GSE216146 (CIS vs PBS) enters. **Primary analysis:** genes in ≥ 3 datasets, Knapp-Hartung p-value; "replicated" = same sign and nominal p < 0.05 in ≥ 2 studies; permutation FDR; a concordance section before any pooled result. | AUD-04, AUD-12, AUD-13, AUD-32 |
+| 6 | Rat datasets / reads | **No reprocessing from reads now.** Only count tables already available (repository or `$DATA`) are used. `$DATA` holds no raw counts for the rat datasets, so GSE236404/GSE267844 stay on limma-trend with their limitation stated. | AUD-25 |
+| 7 | raw_reads_processing state | The env files changed only by a `name:` line and a translated comment (commit bc3547e): refresh the provenance with `snakemake --cleanup-metadata` on the affected outputs (no mtime change, so downstream projects do not rerun), checked by dry-runs before and after. | AUD-17 |
+
+Pushes happen at the end of each verified stage.
 
 ## 7. Missing analyses worth doing
 
@@ -225,7 +230,7 @@ sketches following the repository conventions). Effort: S ≤ 1 day, M 2–4 day
 | 5 | Meta permutation null + replication filter (partial conjunction, k ≥ 3) | Gives the list a real false-replication rate (AUD-04) | S | meta |
 | 6 | **Per-cell-type pseudobulk in GSE216146** (endothelial, microglia, oligodendrocyte, astrocyte, OPC) + composition test (propeller) | Only dataset that can separate composition from cell-intrinsic change; matches the paper's oligodendrocyte claim | S–M | GSE216146 |
 | 7 | **Pre-specified signatures**: senescence (SenMayo), DAM/homeostatic microglia, reactive astrocytes, oligodendrocyte/myelin, neurogenesis, interferon | Two source studies are senolytic studies (GSE236404 ABT-263, GSE325554 p16-3MR); few tests, real power, cross-species | S–M | all + meta |
-| 8 | **Rescue analysis of the dropped arms** (ABT-263 in GSE236404, MitoQ in GSE178812, edaravone in GSE267844, ABT/GCV in GSE325554, GENUS 2×2 in GSE216146) | The central claim of every source study; data already downloaded; mind the shared-control anti-correlation artefact | M | GEO projects |
+| 8 | ~~Rescue analysis of the dropped arms~~ | **Out of scope (user decision 2026-12-14):** the aim is the effect of chemotherapy alone, so intervention arms are not analysed | — | — |
 | 9 | Pathway-level meta-analysis on one common gene-set collection (save all sets, not only significant ones) | More robust than gene-level pooling; replaces planned step 5 (GSEA on meta z) | M | meta |
 | 10 | Cell-type deconvolution of the bulk datasets with GSE216146 as reference | Separates composition from expression across studies | M | all bulk |
 | 11 | Comparison with each original study's claims (small table of authors' genes/pathways) | Lets readers tell replication from contradiction (AUD-27) | S–M | all DE |
@@ -234,12 +239,12 @@ sketches following the repository conventions). Effort: S ≤ 1 day, M 2–4 day
 | 14 | TF/pathway activity (decoupleR: CollecTRI, PROGENy) | Compact, directional, comparable across species | M | where signal exists |
 | 15 | Moderator view by drug class (anthracycline / taxane / platinum), descriptive | Doxorubicin-containing subset (GSE295281, GSE178812, GSE236404) may be more homogeneous | S | meta |
 | 16 | Rank-based meta (RRA / RankProd) as scale-free sensitivity | Robust to the DESeq2/limma scale mismatch (AUD-30) | S | meta |
-| 17 | Reprocess GSE236404, GSE267844 (and GSE178812, to recover Septin/March genes) from SRA | Removes the FPKM/limma compromise; uniform annotation | L | rat + GSE178812 |
+| 17 | ~~Reprocess GSE236404, GSE267844, GSE178812 from SRA~~ | **Deferred (user decision 2026-12-14):** no reprocessing from reads for now; only existing count tables are used | L | — |
 
 Not recommended: region-specific Visium pseudobulk (n = 2; covered by the spatial repository) and a sex-aware
 model (sex is fully confounded with regimen: the only female bulk dataset is AC-T).
 
-**Recommended order:** 1 → 2 → 3 (they decide what is interpretable), then 4 → 5, then the biology: 6, 7, 8.
+**Recommended order:** 1 → 2 → 3 (they decide what is interpretable), then 4 → 5, then the biology: 6, 7.
 
 ## 8. Figure panels
 
@@ -267,18 +272,20 @@ over the 8 reports), collapse secondary figures, caption template naming contras
 
 ## 9. Remediation plan
 
-One verified commit per stage, following the repository rule (rerun, compare before/after, rebuild reports).
-Stages 1–2 change no method; stage 3 changes what the reports claim.
+One verified commit (and push) per stage, following the repository rule (rerun, compare before/after, rebuild
+reports). Updated with the user decisions of section 6. Stage 1 changes no DEG number; stage 2 applies the new
+DEG rule and the sample exclusion; stage 4 changes what the reports claim.
 
 | Stage | Content | Findings |
 |---|---|---|
-| 1. Correctness fixes in shared scripts | unlink optional plots + declare enrichment figures; deduplicate STRING edges; raw p-value histogram; MA mask; cnet gradient; ridge labels; GSEA seed from config; `collect_degs` empty-set guard; config sections as `params` and `00_common.R` as input; fix the GSE216146 citation. Rerun the 6 DE projects + meta; record before/after. | AUD-05–11, 20, 21, 26 |
-| 2. Data fixes | Excel-date symbols; alias mapping before enrichment; meta key reconciliation; GSE236404 duplicate rows | AUD-18, 19; DAT-008, DAT-011 |
-| 3. Interpretation gates | `marker_qc` rule; camera/fry set tests; sensitivity runs (thalamic, mt, meningeal, XO); limitations section and caveats in reports/READMEs/CLAUDE.md | AUD-01–03, 14–16, 24, 27, 28, 31 |
-| 4. Meta-analysis revision | concordance first; permutation FDR; k ≥ 3 + replication; HKSJ reported; directional overlap; limma SE from t; inclusion criteria; add GSE216146; design table | AUD-04, 12, 13, 29, 30, 32 |
-| 5. Figures and reports | panels F1–F7, P1–P4; captions; report size | AUD-33–41, 45 |
-| 6. Reproducibility | env pins; download rules with checksums; raw env state; annotation dates in reports; untrack logs with personal paths | AUD-17, 22, 42, 43; REP-010 |
-| 7. New analyses | section 7, in the recommended order | — |
+| 1. Correctness fixes in shared scripts | unlink optional plots + declare enrichment figures; deduplicate STRING edges; raw p-value histogram; MA mask; cnet gradient; ridge labels; GSEA seed from config; `collect_degs` empty-set guard; config sections as `params` and `00_common.R` as input; fix the GSE216146 citation; refresh raw_reads_processing provenance (`--cleanup-metadata`). Rerun the 6 DE projects + meta; record before/after. | AUD-05–11, 17, 20, 21, 26 |
+| 2. Unified DEG rule + exclusion | padj < 0.05 and \|log2FC\| > 0.5 everywhere (apeglm LFC for DESeq2, limma logFC), fallback removed; SRR33247678 excluded; reports and docs say "no gene at FDR < 0.05" where that is the result | AUD-23, 24, 31 |
+| 3. Data fixes | Excel-date symbols; alias mapping before enrichment; meta key reconciliation; GSE236404 duplicate rows | AUD-18, 19; DAT-008, DAT-011 |
+| 4. Interpretation gates | `marker_qc` rule; camera/fry set tests; sensitivity runs (thalamic score, mt share, meningeal score); limitations section and caveats in reports/READMEs/CLAUDE.md; comparison with the original studies | AUD-01–03, 14–16, 27, 28 |
+| 5. Meta-analysis revision | inclusion criteria (section 6) and GSE216146; concordance first; permutation FDR; k ≥ 3 + replication; HKSJ primary; directional overlap; limma SE from t; design table; leave-one-dataset-out | AUD-04, 12, 13, 29, 30, 32 |
+| 6. Figures and reports | panels F1–F7, P1–P4; captions; report size | AUD-33–41, 45 |
+| 7. Reproducibility | env pins; download rules with checksums; annotation dates in reports; untrack logs with personal paths | AUD-22, 42, 43; REP-010 |
+| 8. New analyses | section 7, in the recommended order | — |
 
 ## 10. Checks that found no problem
 
@@ -312,7 +319,7 @@ Stages 1–2 change no method; stage 3 changes what the reports claim.
 | A4a | `agents/A4a/findings.md`, `panels.md` |
 | A4b | `agents/A4b/findings.md`, `panels.md` |
 | A5 | `agents/A5/findings.md`, `report_vs_tables.md` |
-| Orchestrator | `verification/*.txt` (re-runs of `wg.R`, `thal.R`, `mito.R`, `rob.R g178`, `null.py`) |
+| Orchestrator | `verification/*.txt` (re-runs of `wg.R`, `thal.R`, `mito.R`, `rob.R g178`, `null.py`) and `verification/within.R` + `within.txt` (within-group composition test, AUD-01 follow-up) |
 
 Check scripts are in `agents/<agent>/checks/`; paths were made relative to the repository root, and some
 scripts expect to be run from a specific project folder (see the header of each agent's findings).
