@@ -53,6 +53,7 @@ rule prepare:
         symbol_updates="results/symbol_updates.csv",
     params:
         settings=settings("input", "geo", "samples", "groups", "exclude_samples", "covariates", "gene_id_type", "visium", "scrna", "seed"),
+        orgdb=config["enrichment"]["orgdb"],
     conda:
         ENV
     log:
@@ -86,7 +87,7 @@ rule differential:
         density="plots/density_counts.png",
         cooks="plots/cooks_distance.png",
     params:
-        settings=settings("input", "de", "filter", "plots", "groups", "covariates", "seed"),
+        settings=settings("input", "de", "filter", "plots", "groups", "covariates", "seed", "title"),
     conda:
         ENV
     log:
@@ -151,6 +152,57 @@ rule enrichment:
 
 
 # ------------------------------------------------------------
+# 04: sample composition QC (marker scores, mitochondrial fraction, PCs) - audit 2026-12-14
+# ------------------------------------------------------------
+rule sample_qc:
+    input:
+        common=COMMON,
+        expression="results/normalized_counts.csv",
+        raw="data/dds_raw.rds",
+        coldata="data/colData.csv",
+    output:
+        qc="results/sample_qc.tsv",
+        tests="results/marker_tests.tsv",
+        plot="plots/marker_scores.png",
+    params:
+        settings=settings("qc", "groups", "samples", "de"),
+    conda:
+        ENV
+    log:
+        "logs/sample_qc.log",
+    script:
+        "../../scripts/de/04_sample_qc.R"
+
+
+# ------------------------------------------------------------
+# 05: correlation-aware gene-set tests (camera) and sensitivity models - audit 2026-12-14
+# ------------------------------------------------------------
+rule robustness:
+    input:
+        common=COMMON,
+        raw="data/dds_raw.rds",
+        qc=rules.sample_qc.output.qc,
+        top_table="results/top_table.csv",
+        kegg_link=rules.kegg_annotation.output.link,
+        kegg_names=rules.kegg_annotation.output.names,
+    output:
+        camera_kegg="results/camera_KEGG.csv",
+        camera_go="results/camera_GO_BP.csv",
+        sensitivity="results/sensitivity.tsv",
+        sensitivity_camera="results/sensitivity_camera_KEGG.csv",
+        sensitivity_genes="results/sensitivity_genes.csv",
+    params:
+        settings=settings("de", "filter", "groups", "covariates", "enrichment", "sensitivity", "gene_id_type",
+                          "seed"),
+    conda:
+        ENV
+    log:
+        "logs/robustness.log",
+    script:
+        "../../scripts/de/05_robustness.R"
+
+
+# ------------------------------------------------------------
 # Report: HTML summary of the whole analysis (plots/ + results/)
 # ------------------------------------------------------------
 rule report:
@@ -164,13 +216,32 @@ rule report:
         edges=rules.enrichment.output.edges,
         nodes=rules.enrichment.output.nodes,
         session=rules.enrichment.output.session,
+        marker_tests=rules.sample_qc.output.tests,
+        marker_plot=rules.sample_qc.output.plot,
+        camera_kegg=rules.robustness.output.camera_kegg,
+        camera_go=rules.robustness.output.camera_go,
+        sensitivity=rules.robustness.output.sensitivity,
+        sensitivity_camera=rules.robustness.output.sensitivity_camera,
         config=["config.yaml"],
         envs=["envs/report.yaml", "envs/rna-seq.yaml"],
         scripts=["../../scripts/de/report.py", "../../scripts/html_report.py"],
-        code=["../../scripts/de/02_differential_expression_and_qc.R", "../../scripts/de/03_enrichment.R"],
+        code=["../../scripts/de/02_differential_expression_and_qc.R", "../../scripts/de/03_enrichment.R", "../../scripts/de/04_sample_qc.R", "../../scripts/de/05_robustness.R"],
     output:
         html="reports/report.html",
     params:
+        limitations="""
+- **Very small design.** Three vehicle (saline sham) and three doxorubicin-treated male mice (single 10 mg/kg injection); the doxorubicin + MitoQ arm is not used. With n = 3 per group, power is low: only large effects can reach FDR significance and "no change" is not supported for the other genes.
+- **Meningeal content differs between groups (audit AUD-14).** The "Sample composition QC" shows that a meningeal marker score separates the vehicle from the doxorubicin samples. Many of the down-regulated genes (e.g. collagens, *Fmod*, *Ogn*, *Slc22a6*, *Slc6a13*, *Aldh1a2*) are meningeal/leptomeningeal markers, and the extracellular-matrix and vascular enrichments follow them. The vehicle samples probably carry more meninges, so these terms should not be read as hippocampal biology. A genuine drug effect on meningeal or vascular cells cannot be excluded either; the data cannot separate dissection from biology.
+- **rRNA-derived features.** The two strongest changes are rRNA-derived features (*Rn45s*, *Mir6236*) that separate the groups completely. This points to a library-processing difference aligned with the group, and these features should be treated as technical until shown otherwise.
+- **Choroid plexus.** Choroid-plexus genes vary strongly between individual samples but are not group-aligned in the marker score. They add variance rather than bias.
+- **Sensitivity analysis.** The "Sensitivity analyses" section refits the model with the meningeal score as a covariate. With 3 + 3 samples there are very few residual degrees of freedom, and the score is close to collinear with group, so the adjusted model is unstable: it keeps none of the main DEGs and calls many others, which cannot be read as a corrected result. It only shows that the DEG list depends on the meningeal axis.
+- **Gene-set results are descriptive.** Preranked GSEA gives about as many significant sets under random sample labels as with the real labels in this dataset (label-permutation check of the audit, audit/2026-12-14, finding AUD-02), and the "Correlation-aware gene-set tests" section (camera) finds no set with either correlation setting. The GO/KEGG/STRING terms (including the synaptic terms) are therefore not evidence of a pathway-level treatment effect.
+- **Data handling.** The deposited count table is an Excel file in which some gene symbols had been converted to dates; most were restored and a few ambiguous rows were dropped (see `symbol_updates.csv`). Outdated symbols were updated through unique aliases only.
+- **What the data can support:** a small set of strongly changed genes, mostly of non-neuronal (meningeal/rRNA) character, in a pilot-sized experiment. **What they cannot support:** pathway-level statements on synaptic function or the extracellular matrix in the hippocampus.
+""",
+        original_study="""
+The source study is Cavalier et al. 2021 (Exp Gerontol, PMID 34147619): young male C57BL/6J mice received a single dose of doxorubicin (10 mg/kg) or sham injection, with or without MitoQ, and hippocampi were collected at 5 months of age. With n = 3 per group the authors reported 31 up-regulated and 72 down-regulated transcripts for doxorubicin vs sham (p < 0.005 and FDR < 0.2; STAR + DESeq2), enrichment for synaptic transmission and neurotransmitter function, similarity to brain-aging signatures and partial prevention by MitoQ. Our re-analysis starts from the same GEO count table but applies a stricter rule (padj < 0.05 and a shrunken log2FC filter), so it yields fewer DEGs; the authors' threshold allowed a much higher expected false-discovery proportion. The direction of the synaptic terms is not robust here: preranked GSEA is at null level in this dataset and the correlation-aware test does not support them. The strongest down-regulated genes in our results are meningeal/extracellular-matrix and rRNA-derived features, which are not the synaptic genes emphasised by the authors. Differences are expected from the relaxed FDR, the different gene-set method, and the group-aligned tissue and library-processing differences that the original paper did not assess.
+""",
         title=f"{config['dataset']}: differential expression and enrichment",
         subtitle=config["title"],
         reference=config["groups"]["reference"],
@@ -189,7 +260,9 @@ Hippocampus of young C57BL/6J mice treated with doxorubicin (**CHEM**) or vehicl
 2. **differential**: filtering, DESeq2 fit, apeglm-shrunken log2FC and the QC/DE plots.
 3. **kegg_annotation**: downloads the KEGG gene–pathway table once into `cache/kegg/`.
 4. **enrichment**: GSEA (GO, KEGG), pathview maps, STRING network and enrichment.
-5. **report**: this page.
+5. **sample_qc**: tissue and contamination marker scores, mitochondrial fraction and PCs per sample.
+6. **robustness**: correlation-aware gene-set tests (`limma::camera`) and sensitivity models.
+7. **report**: this page.
 
 The scripts are shared with `bulk_rna_seq_tximport` (`../../scripts/de/`); dataset-specific values are in
 `config.yaml`.

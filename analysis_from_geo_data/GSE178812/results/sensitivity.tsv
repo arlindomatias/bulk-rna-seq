@@ -1,0 +1,3 @@
+model	description	design	samples	genes_tested	padj_below_cutoff	deg_up	deg_down	main_degs_kept	main_degs	spearman_stat_vs_main	camera_kegg_fdr05	camera_kegg_fdr05_cor0.01
+main	Model of the DE step	~group	6	15138	123	5	37	42	42	0.9999999999999998	0	0
+meningeal_score	Meningeal marker score as a covariate (audit AUD-14)	~score_meninges + group	6	15138	200	169	8	0	42	0.10693597867864349	0	0

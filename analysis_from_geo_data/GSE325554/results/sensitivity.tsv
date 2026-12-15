@@ -1,0 +1,2 @@
+model	description	design	samples	genes_tested	padj_below_cutoff	deg_up	deg_down	main_degs_kept	main_degs	spearman_stat_vs_main	camera_kegg_fdr05	camera_kegg_fdr05_cor0.01
+main	Model of the DE step	~group	4	11632	4	3	1	4	4	1	0	11

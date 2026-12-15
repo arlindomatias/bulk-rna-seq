@@ -129,6 +129,8 @@ if (length(orphan)) {
   new_key <- sym_key$key[match(gene_map$SYMBOL[orphan], sym_key$SYMBOL)]
   clash <- mapply(function(ds, k) k %in% gene_map$key[gene_map$dataset == ds],
                   gene_map$dataset[orphan], new_key)
+  pair <- paste(gene_map$dataset[orphan], new_key)
+  clash <- clash | pair %in% pair[duplicated(pair)]   # two genes of one dataset re-keyed to the same key
   gene_map$key[orphan[!clash]] <- new_key[!clash]
   gene_map$map_status[orphan[!clash]] <- "ortholog_1to1_symbol"
   message("Ortholog keys absent from the mouse datasets, re-keyed by symbol: ", sum(!clash),

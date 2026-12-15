@@ -59,6 +59,23 @@ def sig(df, col="p.adjust"):
 
 
 go_sig, kegg_sig = sig(go), sig(kegg)
+
+
+def read_input(name, **kw):
+    """Optional input of the report rule (absent in older Snakefiles)."""
+    path = getattr(inp, name, None)
+    if not path:
+        return pd.DataFrame()
+    try:
+        return pd.read_csv(path, **kw)
+    except (pd.errors.EmptyDataError, FileNotFoundError):
+        return pd.DataFrame()
+
+
+marker_tests = read_input("marker_tests", sep="\t")
+cam_kegg, cam_go = read_input("camera_kegg"), read_input("camera_go")
+sens = read_input("sensitivity", sep="\t")
+sens_cam = read_input("sensitivity_camera")
 string_sig = sig(string, "fdr")
 groups = coldata["group"].value_counts() if "group" in coldata else pd.Series(dtype=int)
 
@@ -152,13 +169,53 @@ else:
     r.figure(f"{P}/dispersion_plot.png", "DESeq2 dispersion estimates and fitted trend.", width="70%", optional=True)
     r.figure(f"{P}/cooks_distance.png", "Cook's distance per sample (outlier counts).", optional=True)
 
+r.h3("Sample composition QC")
+r.md("""
+A difference between groups in which tissue the samples contain appears as differential expression. Each
+sample is scored for marker sets of the regions next to the hippocampus and of common contaminants (mean
+z-score of the log expression of the set's genes; sets in `qc.marker_sets` of `config.yaml`), and the scores
+are compared between groups with a Welch t test. The mitochondrial read fraction, PCs and cell-type fractions
+of the same samples are in `results/sample_qc.tsv`.
+""")
+r.figure(f"{P}/marker_scores.png", "Marker scores per sample and group (* = BH-adjusted p < 0.05 with at least 3 "
+         "genes; † = the two groups do not overlap, which with few samples also happens by chance).",
+         optional=True, code=["marker_scores"])
+if len(marker_tests):
+    flagged = marker_tests[marker_tests["flag"].astype(bool)]
+    nominal = marker_tests[(marker_tests["welch_p"] < 0.05) & ~marker_tests["flag"].astype(bool)]
+    if len(flagged):
+        names_f = ", ".join(f"**{s}**" for s in flagged["marker_set"])
+        r.md(f"""
+> **Warning: marker sets that differ between groups:** {names_f} (BH-adjusted Welch p < 0.05 over the
+> marker sets, at least 3 genes). DEGs and enriched terms
+> that belong to these tissues may reflect sample composition rather than expression changes inside the
+> hippocampus; see the sensitivity analyses below.
+""")
+    else:
+        r.md("No marker set (with at least 3 genes) differs between the groups after BH adjustment.")
+    if len(nominal):
+        r.md("Nominal differences only (Welch p < 0.05, not after BH or fewer than 3 genes): "
+             + ", ".join(nominal["marker_set"]) + ".")
+    sep_only = marker_tests[marker_tests["groups_separated"].astype(bool) & ~marker_tests["flag"].astype(bool)]
+    if len(sep_only):
+        r.md("Groups do not overlap, without a BH-significant difference: " + ", ".join(sep_only["marker_set"])
+             + ". With few samples per group this also happens by chance and is only a hint.")
+    skipped = [s for s in cfg.get("qc", {}).get("marker_sets", {}) if s not in set(marker_tests["marker_set"])]
+    if skipped:
+        r.md("Marker sets not scored (fewer than 2 of their genes passed the expression filter): "
+             + ", ".join(skipped) + ".")
+    r.table(marker_tests[["marker_set", "genes_found", "mean_score_reference", "mean_score_treated",
+                          "difference", "median_log2FC", "welch_p", "welch_padj", "groups_separated"]],
+            f"Marker-set scores: mean per group ({ref}, {trt}), difference, median log2FC of the set's genes "
+            "and Welch t test with BH over the sets (`results/marker_tests.tsv`).", digits=3)
+
 # ---------------------------------------------------------------- DE
 r.h2("Differential expression")
 if not len(deg):
     n_p01 = int((tt["pvalue"] < 0.01).sum())
     r.md(f"""
 > **No differentially expressed genes.** {tested:,} genes were tested and none reaches `padj < {padj_cut}`
-> with `|{lfc_text}| > {lfc_cut}` (smallest padj: {tt["padj"].min():.3g}; {padj_only:,} genes at
+> with `|{lfc_text}| > {lfc_cut}` (smallest padj: {tt["padj"].min():.3g}; {padj_only:,} gene{"" if padj_only == 1 else "s"} at
 > `padj < {padj_cut}` without the fold-change cut). For reference, {n_p01:,} genes have an unadjusted
 > p < 0.01, against about {round(0.01 * tested):,} expected by chance. With the sample size of this dataset the
 > test cannot separate gene-level changes from noise, which is not the same as showing that there is no
@@ -174,11 +231,11 @@ else:
 r.figure(f"{P}/volcano.png", f"Volcano plot: {lfc_text} vs adjusted p-value; colors = DEGs.", optional=True)
 if limma:
     r.figure(f"{P}/MAplot.png", "MA plot: average log2 expression vs log2 fold change.", optional=True)
-    r.figure(f"{P}/heatmap.png", ("DEGs" if len(deg) else "Top-ranked genes (none significant)")
+    r.figure(f"{P}/heatmap.png", ("DEGs" if len(deg) >= 2 else "Top-ranked genes by p-value (fewer than 2 DEGs)")
              + f", row z-scores of log2 {value_name}.", optional=True)
 else:
     r.figure(f"{P}/MAplot.png", "MA plot: mean expression vs shrunken log2 fold change.", optional=True)
-    r.figure(f"{P}/heatmap.png", ("DEGs" if len(deg) else "Top-ranked genes (none significant)")
+    r.figure(f"{P}/heatmap.png", ("DEGs" if len(deg) >= 2 else "Top-ranked genes by p-value (fewer than 2 DEGs)")
              + ", row z-scores of VST counts.", optional=True)
 r.h3("P-value diagnostics")
 r.md("Under the null hypothesis unadjusted p-values are uniform: the histogram is flat at the dashed line, "
@@ -256,6 +313,63 @@ if pv:
         pid = os.path.basename(f).split(".")[0]
         r.figure(f, f"KEGG {pid}: {names.get(pid, '')}.")
 
+# ---------------------------------------------------------------- camera
+r.h2("Correlation-aware gene-set tests")
+if len(cam_kegg):
+    def n_fdr(df, col):
+        return int((df[col] < 0.05).sum()) if len(df) and col in df else 0
+    n_ck, n_cg = n_fdr(cam_kegg, "FDR"), n_fdr(cam_go, "FDR")
+    n_ck1, n_cg1 = n_fdr(cam_kegg, "FDR_cor0.01"), n_fdr(cam_go, "FDR_cor0.01")
+    r.md(f"""
+The GSEA above ranks genes and permutes genes, so it treats genes as independent. Genes of a pathway are
+correlated, and with few samples per group such tests report many "significant" sets even when the sample labels
+are random. `limma::camera` instead estimates the correlation between the genes of each set and tests the group
+coefficient of the same design as the DE model (VST for DESeq2, the log2 values for limma). Same sets as the
+GSEA: KEGG and GO biological process. Two variants are given: the correlation estimated within each set
+(conservative) and the limma default of a small fixed correlation (0.01), which is less conservative.
+
+| | camera, estimated correlation | camera, fixed correlation 0.01 | preranked GSEA |
+|---|---|---|---|
+| KEGG sets at FDR < 0.05 | {n_ck:,} of {len(cam_kegg):,} | {n_ck1:,} | {len(kegg_sig):,} |
+| GO BP sets at FDR < 0.05 | {n_cg:,} of {len(cam_go):,} | {n_cg1:,} | {len(go_sig):,} (BP, CC and MF) |
+
+Pathways reported by the GSEA but not by camera should be read as descriptive patterns of the ranking, not as
+evidence of a treatment effect.
+""")
+    cam_cols = [c for c in ["ID", "Description", "NGenes", "Direction", "PValue", "FDR", "FDR_cor0.01"]
+                if c in cam_kegg]
+    r.table(cam_kegg[cam_cols].head(10), "Top 10 KEGG sets by camera p-value (`results/camera_KEGG.csv`).",
+            digits=3)
+    r.table(cam_go[cam_cols].head(10), "Top 10 GO BP sets by camera p-value (`results/camera_GO_BP.csv`).",
+            digits=3)
+
+# ---------------------------------------------------------------- sensitivity
+r.h2("Sensitivity analyses")
+if len(sens) > 1:
+    r.md("""
+The DE model refitted with extra covariates (marker scores, mitochondrial fraction, PCs or cell-type fractions
+from `results/sample_qc.tsv`, scaled) or without some samples (`sensitivity` in `config.yaml`). A result that
+holds only in the main model depends on that factor. When the covariate is strongly correlated with the group,
+the adjusted model cannot separate the two: it shows what the data can attribute to the group beyond the
+covariate, not that there is no group effect.
+""")
+    show = sens[["model", "description", "design", "samples", "genes_tested", "padj_below_cutoff", "deg_up",
+                 "deg_down", "main_degs_kept", "spearman_stat_vs_main", "camera_kegg_fdr05"]
+                + [c for c in ["camera_kegg_fdr05_cor0.01"] if c in sens]]
+    r.table(show, "Main and sensitivity models: genes at padj < cutoff, DEGs (same rule), DEGs of the main "
+            "model kept, Spearman correlation of the test statistic with the main model, KEGG sets at camera "
+            "FDR < 0.05, estimated and fixed 0.01 correlation (`results/sensitivity.tsv`).", digits=3)
+    if len(sens_cam) and len(kegg_sig):
+        top_ids = list(kegg_sig.sort_values("p.adjust")["ID"].head(8))
+        sc = sens_cam[sens_cam["ID"].isin(top_ids)].copy()
+        sc["camera"] = sc["Direction"] + " (p " + sc["PValue"].map(lambda v: f"{v:.2g}") + ")"
+        piv = sc.pivot_table(index=["ID", "Description"], columns="model", values="camera", aggfunc="first")
+        piv = piv.reindex(columns=list(sens["model"])).reset_index()
+        r.table(piv, "The most significant KEGG pathways of the preranked GSEA, tested with camera in each "
+                f"model (Up = higher in {trt}; `results/sensitivity_camera_KEGG.csv`).")
+else:
+    r.md("No sensitivity model is configured for this dataset (`sensitivity` in `config.yaml`).")
+
 # ---------------------------------------------------------------- STRING
 r.h2("Protein-protein interactions (STRING)")
 if len(deg) < 2:
@@ -283,6 +397,16 @@ least one interaction (**{len(edges):,}** edges, score ≥ {ecfg.get("string_sco
                 "Top 5 terms per category.")
     else:
         r.md("No STRING term reaches FDR < 0.05.")
+
+# ---------------------------------------------------------------- interpretation
+limitations = getattr(prm, "limitations", "")
+if limitations:
+    r.h2("Limitations")
+    r.md(limitations)
+original_study = getattr(prm, "original_study", "")
+if original_study:
+    r.h2("Comparison with the original study")
+    r.md(original_study)
 
 # ---------------------------------------------------------------- appendix
 r.appendix(

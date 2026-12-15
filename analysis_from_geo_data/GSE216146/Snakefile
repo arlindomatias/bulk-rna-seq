@@ -65,6 +65,7 @@ rule prepare:
         composition_plot="plots/cell_composition.png",
     params:
         settings=settings("input", "geo", "samples", "groups", "exclude_samples", "covariates", "gene_id_type", "visium", "scrna", "seed"),
+        orgdb=config["enrichment"]["orgdb"],
     conda:
         ENV
     log:
@@ -98,7 +99,7 @@ rule differential:
         density="plots/density_counts.png",
         cooks="plots/cooks_distance.png",
     params:
-        settings=settings("input", "de", "filter", "plots", "groups", "covariates", "seed"),
+        settings=settings("input", "de", "filter", "plots", "groups", "covariates", "seed", "title"),
     conda:
         ENV
     log:
@@ -163,6 +164,58 @@ rule enrichment:
 
 
 # ------------------------------------------------------------
+# 04: sample composition QC (marker scores, mitochondrial fraction, PCs) - audit 2026-12-14
+# ------------------------------------------------------------
+rule sample_qc:
+    input:
+        common=COMMON,
+        expression="results/normalized_counts.csv",
+        raw="data/dds_raw.rds",
+        coldata="data/colData.csv",
+        composition="results/cell_composition.csv",
+    output:
+        qc="results/sample_qc.tsv",
+        tests="results/marker_tests.tsv",
+        plot="plots/marker_scores.png",
+    params:
+        settings=settings("qc", "groups", "samples", "de"),
+    conda:
+        ENV
+    log:
+        "logs/sample_qc.log",
+    script:
+        "../../scripts/de/04_sample_qc.R"
+
+
+# ------------------------------------------------------------
+# 05: correlation-aware gene-set tests (camera) and sensitivity models - audit 2026-12-14
+# ------------------------------------------------------------
+rule robustness:
+    input:
+        common=COMMON,
+        raw="data/dds_raw.rds",
+        qc=rules.sample_qc.output.qc,
+        top_table="results/top_table.csv",
+        kegg_link=rules.kegg_annotation.output.link,
+        kegg_names=rules.kegg_annotation.output.names,
+    output:
+        camera_kegg="results/camera_KEGG.csv",
+        camera_go="results/camera_GO_BP.csv",
+        sensitivity="results/sensitivity.tsv",
+        sensitivity_camera="results/sensitivity_camera_KEGG.csv",
+        sensitivity_genes="results/sensitivity_genes.csv",
+    params:
+        settings=settings("de", "filter", "groups", "covariates", "enrichment", "sensitivity", "gene_id_type",
+                          "seed"),
+    conda:
+        ENV
+    log:
+        "logs/robustness.log",
+    script:
+        "../../scripts/de/05_robustness.R"
+
+
+# ------------------------------------------------------------
 # Report: HTML summary of the whole analysis (plots/ + results/)
 # ------------------------------------------------------------
 rule report:
@@ -178,14 +231,32 @@ rule report:
         edges=rules.enrichment.output.edges,
         nodes=rules.enrichment.output.nodes,
         session=rules.enrichment.output.session,
+        marker_tests=rules.sample_qc.output.tests,
+        marker_plot=rules.sample_qc.output.plot,
+        camera_kegg=rules.robustness.output.camera_kegg,
+        camera_go=rules.robustness.output.camera_go,
+        sensitivity=rules.robustness.output.sensitivity,
+        sensitivity_camera=rules.robustness.output.sensitivity_camera,
         config=["config.yaml"],
         envs=["envs/report.yaml", "envs/rna-seq.yaml"],
         scripts=["../../scripts/de/report.py", "../../scripts/html_report.py"],
         code=["../../scripts/de/01_prepare_scrna.R", "../../scripts/de/02_differential_expression_and_qc.R",
-              "../../scripts/de/03_enrichment.R"],
+              "../../scripts/de/03_enrichment.R", "../../scripts/de/04_sample_qc.R", "../../scripts/de/05_robustness.R"],
     output:
         html="reports/report.html",
     params:
+        limitations="""
+- **Design.** Hippocampi of 9-week-old female C57BL/6J mice on day 22 after cisplatin (two 5-day courses of 2.3 mg/kg, per the paper) or PBS; only the unstimulated groups are used (the GENUS-stimulated groups are not analysed). Three samples per group, sequenced in two batches; each group appears in both batches, so the model uses `~ batch + group`. According to the GEO protocol each sample pools tissue from two animals, which averages part of the biological variance.
+- **Pseudobulk of a single-cell experiment.** Counts of the cells of each sample are summed and analysed like bulk RNA-seq. This is a suitable method family, but the result describes the cell mixture captured, and single-cell suspensions under-represent neurons and over-represent some other cell types. Choroid plexus and ependymal cells are removed because their share follows the dissection; residual choroid-plexus transcripts (probably ambient RNA) remain in some samples.
+- **Endothelial composition (audit AUD-15).** The cell-composition figure (Input data) shows a higher endothelial share in cisplatin samples, and pan-endothelial markers move together. Part of the vascular/angiogenesis signal, which is the top enrichment result, is therefore composition. Some individual genes (e.g. *Vwf*) change more than the endothelial share alone would predict, so a cell-intrinsic component is possible, but composition and expression change are not separated at pseudobulk level. The "Sensitivity analyses" section refits the model with the endothelial fraction as a covariate.
+- **Other cell types.** Fibroblast/meningeal markers also tend to be higher and cortical markers lower in cisplatin samples; with n = 3 these differences are weak and are not tested for significance claims. A cell-type-resolved pseudobulk (not done here) would address this.
+- **Gene-set results.** The number of significant preranked-GSEA sets exceeds what random sample labels give (label-permutation check of the audit, audit/2026-12-14, finding AUD-02), so there is a group difference, but in the "Correlation-aware gene-set tests" section camera finds no set with the within-set correlation and only part of them with the less conservative fixed correlation; camera should be preferred for any pathway statement. Direction of synaptic and vascular terms partly follows composition.
+- **Annotation.** Outdated gene symbols were updated through unique aliases only; a few DEGs remain unmapped for GO/KEGG.
+- **What the data can support:** a consistent cisplatin-associated transcriptional shift in the hippocampal cell mixture, most strongly in vascular and glial/inflammatory programmes, in a design with batch control. **What they cannot support:** cell-type-specific claims, or a clean separation of cell-intrinsic regulation from changes in cell proportion.
+""",
+        original_study="""
+The source study is Kim et al. 2024 (Sci Transl Med, PMID 38446899): gamma entrainment using sensory stimuli (GENUS) was tested in mice given cisplatin (two 5-day courses), and the authors reported that cisplatin caused chemobrain pathology (neuroinflammation, DNA damage, synaptic and oligodendrocyte loss), that GENUS alleviated these changes and promoted oligodendrocyte survival, and that single-cell RNA-seq of the hippocampus (19,834 curated cells across the four groups) showed an altered oligodendrocyte transcriptome. Our analysis uses only the unstimulated cisplatin vs PBS comparison and reanalyses the deposited counts as pseudobulk. It is the best-supported of our six datasets in terms of agreement: synaptic terms are lower, and inflammatory and DNA-damage-related genes (e.g. *C4b*; *Cdkn1a* only as a nominal trend) are higher in cisplatin, in line with the paper's description. The paper did not report a vascular result, and the strongest enrichment here (angiogenesis) is at least partly explained by a larger endothelial share, so it should not be treated as a replication. Differences are expected because the authors analysed cell-type-resolved clusters (notably oligodendrocytes), whereas the pseudobulk pools all cells, and because we exclude the choroid plexus and the stimulated groups.
+""",
         title=f"{config['dataset']}: differential expression and enrichment",
         subtitle=config["title"],
         reference=config["groups"]["reference"],
@@ -219,7 +290,9 @@ few hundred to a few thousand cells per sample, the results are exploratory.
 2. **differential**: filtering, DESeq2 fit, apeglm-shrunken log2FC and the QC/DE plots.
 3. **kegg_annotation**: downloads the KEGG gene–pathway table once into `cache/kegg/`.
 4. **enrichment**: GSEA (GO, KEGG), pathview maps, STRING network and enrichment.
-5. **report**: this page.
+5. **sample_qc**: tissue and contamination marker scores, mitochondrial fraction and PCs per sample.
+6. **robustness**: correlation-aware gene-set tests (`limma::camera`) and sensitivity models.
+7. **report**: this page.
 
 The scripts are shared with the other DE projects (`../../scripts/de/`); dataset-specific values are in
 `config.yaml`. The PCA and distance plots use the VST counts without batch correction.

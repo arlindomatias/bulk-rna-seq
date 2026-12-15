@@ -228,6 +228,12 @@ Stage 3 done (2026-12-15): GSE178812 Excel-date symbols restored (23 of 27; the 
 ambiguous and dropped), outdated symbols updated through unique aliases in GSE178812 and GSE216146
 (`results/symbol_updates.csv`), GSE236404 exact duplicate rows dropped, rat orthologs with a stale Compara mouse
 ID re-keyed by symbol in the meta-analysis. DEG counts unchanged; meta DEGs unchanged (26).
+Stage 4 done (2026-12-15): rules `sample_qc` (marker scores, mitochondrial fraction, PCs, cell-type fractions)
+and `robustness` (camera with estimated and fixed 0.01 inter-gene correlation; sensitivity models) in the six DE
+projects, plus report sections for composition QC, camera, sensitivity, limitations and the comparison with the
+original study. camera with the estimated correlation finds no KEGG or GO BP set in any dataset; with the fixed
+correlation a few datasets keep some sets (GSE216146 the most). The covariate-adjusted models remove most DEGs
+of GSE295281 (thalamic score) and GSE216146 (endothelial fraction).
 
 ## 7. Missing analyses worth doing
 

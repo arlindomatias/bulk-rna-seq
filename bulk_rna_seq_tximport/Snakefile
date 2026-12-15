@@ -42,6 +42,7 @@ rule prepare:
         coldata="data/colData.csv",
     params:
         settings=settings("input", "geo", "samples", "groups", "exclude_samples", "covariates", "gene_id_type", "visium", "scrna", "seed"),
+        orgdb=config["enrichment"]["orgdb"],
     conda:
         ENV
     log:
@@ -75,7 +76,7 @@ rule differential:
         density="plots/density_counts.png",
         cooks="plots/cooks_distance.png",
     params:
-        settings=settings("input", "de", "filter", "plots", "groups", "covariates", "seed"),
+        settings=settings("input", "de", "filter", "plots", "groups", "covariates", "seed", "title"),
     conda:
         ENV
     log:
@@ -140,6 +141,57 @@ rule enrichment:
 
 
 # ------------------------------------------------------------
+# 04: sample composition QC (marker scores, mitochondrial fraction, PCs) - audit 2026-12-14
+# ------------------------------------------------------------
+rule sample_qc:
+    input:
+        common=COMMON,
+        expression="results/normalized_counts.csv",
+        raw="data/dds_raw.rds",
+        coldata="data/colData.csv",
+    output:
+        qc="results/sample_qc.tsv",
+        tests="results/marker_tests.tsv",
+        plot="plots/marker_scores.png",
+    params:
+        settings=settings("qc", "groups", "samples", "de"),
+    conda:
+        ENV
+    log:
+        "logs/sample_qc.log",
+    script:
+        "../scripts/de/04_sample_qc.R"
+
+
+# ------------------------------------------------------------
+# 05: correlation-aware gene-set tests (camera) and sensitivity models - audit 2026-12-14
+# ------------------------------------------------------------
+rule robustness:
+    input:
+        common=COMMON,
+        raw="data/dds_raw.rds",
+        qc=rules.sample_qc.output.qc,
+        top_table="results/top_table.csv",
+        kegg_link=rules.kegg_annotation.output.link,
+        kegg_names=rules.kegg_annotation.output.names,
+    output:
+        camera_kegg="results/camera_KEGG.csv",
+        camera_go="results/camera_GO_BP.csv",
+        sensitivity="results/sensitivity.tsv",
+        sensitivity_camera="results/sensitivity_camera_KEGG.csv",
+        sensitivity_genes="results/sensitivity_genes.csv",
+    params:
+        settings=settings("de", "filter", "groups", "covariates", "enrichment", "sensitivity", "gene_id_type",
+                          "seed"),
+    conda:
+        ENV
+    log:
+        "logs/robustness.log",
+    script:
+        "../scripts/de/05_robustness.R"
+
+
+# ------------------------------------------------------------
 # Report: HTML summary of the whole analysis (plots/ + results/)
 # ------------------------------------------------------------
 UPSTREAM_QC = "../raw_reads_processing/results/qc_summary.tsv"
@@ -155,13 +207,32 @@ rule report:
         edges=rules.enrichment.output.edges,
         nodes=rules.enrichment.output.nodes,
         session=rules.enrichment.output.session,
+        marker_tests=rules.sample_qc.output.tests,
+        marker_plot=rules.sample_qc.output.plot,
+        camera_kegg=rules.robustness.output.camera_kegg,
+        camera_go=rules.robustness.output.camera_go,
+        sensitivity=rules.robustness.output.sensitivity,
+        sensitivity_camera=rules.robustness.output.sensitivity_camera,
         config=["config.yaml"],
         envs=["envs/deseq2.yaml", "envs/report.yaml"],
         scripts=["../scripts/de/report.py", "../scripts/html_report.py"],
-        code=["../scripts/de/02_differential_expression_and_qc.R", "../scripts/de/03_enrichment.R"],
+        code=["../scripts/de/02_differential_expression_and_qc.R", "../scripts/de/03_enrichment.R", "../scripts/de/04_sample_qc.R", "../scripts/de/05_robustness.R"],
     output:
         html="reports/report.html",
     params:
+        limitations="""
+- **Tissue-composition axis (audit AUD-01).** The hippocampus was sampled with a 0.2 mm tissue punch from coronal slices (GEO and paper). The sample-composition QC ("Sample composition QC") shows that thalamic/diencephalic marker scores separate the saline from the AC-T animals, while hippocampal-adjacent scores for cortex, striatum, meninges and choroid plexus do not. Within the saline group alone, the down-regulated genes already co-vary with the thalamic score, so the DEG list largely measures which tissue the punch contained, not only expression change inside hippocampal cells.
+- **Two explanations that these data cannot tell apart.** (a) Dissection: the punch of the saline brains reached further into adjacent thalamic tissue (e.g. a different slice level or punch position). (b) Treatment-related tissue loss: if AC-T reduces the volume of hippocampus or brain tissue, the same fixed-size punch would contain relatively more of the neighbouring structures in treated animals, or less hippocampal tissue. No tissue-volume, slice-level or punch-position measurement is available here, and the group label is almost perfectly aligned with the score. Both causes remain open; the DE result does not distinguish them.
+- **Covariate-adjusted analysis.** The "Sensitivity analyses" section refits the model with the thalamic score as a covariate. Score and group are strongly collinear, so this model asks for expression change *within* tissue composition. It cannot prove that no drug effect exists, and part of a genuine treatment effect may be removed together with the composition effect (if composition itself is treatment-related). The thalamic marker genes are themselves DEGs, so adjusting for their score removes them by construction; the evidence for a composition axis is rather that the down-regulated genes co-vary with the score within the saline group. The main model and the adjusted model should be read side by side.
+- **Design.** Female mice, one time point (about one month after the last of 8 weekly injections), one combined regimen (doxorubicin + cyclophosphamide, then paclitaxel). The effect of the individual drugs, of sex and of time cannot be separated. The analysed design is 5 saline vs 5 AC-T: one saline sample (SRR33247678) was excluded because it lacks *Xist* and Y-linked transcripts and shows single-X dosage of X-escape genes, i.e. it is probably an XO female; GEO lists 6 per group. The sensitivity of the result to this choice was checked during the audit and is not repeated here.
+- **Cage/batch cannot be modelled.** The first digit of the mouse ID (probably cage or processing batch) is nested within the treatment group, so cage effects are fully confounded with treatment.
+- **Gene-set results.** Preranked GSEA treats genes as independent; with correlated genes it can return many significant sets, also under random labels (label-permutation check of the audit, audit/2026-12-14, finding AUD-02). The "Correlation-aware gene-set tests" section (camera) gives the more conservative view, and the GSEA/STRING results should be read as descriptive. Because the DEGs track the composition axis, enrichment for synaptic and neurodevelopmental terms may reflect the tissue mix rather than a pathway response.
+- **DEG definition.** A DEG is padj < 0.05 plus a magnitude filter on the shrunken log2FC; the magnitude filter is descriptive, not a tested threshold. Genes with low expression and large fold changes should be read with care.
+- **What the data can support:** a difference in the transcriptome of the punched tissue between groups, with a strong composition component. **What they cannot support:** attributing individual DEGs or pathways to a drug effect on hippocampal neurons or glia, or choosing between dissection and tissue loss.
+""",
+        original_study="""
+The source study is Cronin et al. 2026 (Sci Rep, PMID 41519984), which treated 12-week-old female mice with eight weekly injections of AC-T (doxorubicin, cyclophosphamide, paclitaxel) or saline and tested social memory and anxiety about 30 days after the last injection. For hippocampal RNA-seq (n = 5–6 per group) the authors quantified reads with Salmon and analysed them in the QIAGEN IPA RNA-Seq portal with FDR < 0.05 and fold change beyond ±1.5, reporting 460 differentially expressed genes (290 down, 170 up) and negative changes in neurogenesis, axon guidance, neurotransmission and immediate-early-gene programs. This re-analysis uses a different quantification (Salmon with GENCODE M35, tximport) and DESeq2 with a shrunken log2FC filter, and it excludes one probable XO saline animal, so the gene lists are not expected to match one-to-one. The overall picture is similar in scale and direction: more genes are down than up in AC-T, and the nervous-system-development genes highlighted by the authors' IPA networks (*Gbx2*, *Irx1–5*, *Isl1*, *Pou4f1*) partly reappear: *Gbx2*, *Irx3* and *Isl1* are DEGs here, while *Irx5* and *Pou4f1* are not. Several of these genes are also markers of adjacent diencephalic tissue, which is why the sample-composition QC matters: the agreement between the two analyses is expected whether the shift is biological or arises from the punch content, and so it is not evidence for a neuronal drug effect. The authors did not report a region-composition check, so a direct comparison on this point is not possible.
+""",
         title=f"{config['dataset']}: differential expression and enrichment",
         subtitle=config["title"],
         reference=config["groups"]["reference"],
@@ -187,7 +258,9 @@ cyclophosphamide, then paclitaxel) or saline (GEO GSE295281, PMID 41519984). Pai
 2. **differential**: filtering, DESeq2 fit, apeglm-shrunken log2FC and the QC/DE plots.
 3. **kegg_annotation**: downloads the KEGG gene–pathway table once into `cache/kegg/`.
 4. **enrichment**: GSEA (GO, KEGG), pathview maps, STRING network and enrichment.
-5. **report**: this page.
+5. **sample_qc**: tissue and contamination marker scores, mitochondrial fraction and PCs per sample.
+6. **robustness**: correlation-aware gene-set tests (`limma::camera`) and sensitivity models.
+7. **report**: this page.
 """,
         filter_text="genes with ≥ 10 counts in at least as many samples as the smallest group.",
         input_text="""

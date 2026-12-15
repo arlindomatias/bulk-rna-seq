@@ -1,0 +1,3 @@
+model	description	design	samples	genes_tested	padj_below_cutoff	deg_up	deg_down	main_degs_kept	main_degs	spearman_stat_vs_main	camera_kegg_fdr05	camera_kegg_fdr05_cor0.01
+main	Model of the DE step	~batch + group	6	14789	1329	308	226	534	534	1	0	49
+endothelial_fraction	Endothelial cell fraction as a covariate (composition, audit AUD-15)	~batch + frac_Endothelial + group	6	14789	63	45	11	41	534	0.7809488575965379	0	75

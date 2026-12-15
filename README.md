@@ -252,6 +252,13 @@ rat annotation):
 - **GSEA:** genes are ranked by the Wald statistic. GO (BP, CC, MF) and KEGG `mmu` are tested with
   `clusterProfiler`, with Benjamini-Hochberg adjustment and a fixed seed. Positive NES = enriched in the treated group.
 - **STRING:** v12.0, *Mus musculus* (taxon 10090), combined score ≥ 700, all tested genes as background.
+- **Sample composition QC** (`sample_qc`, since 2026-12-14): every sample is scored for marker sets of the regions
+  next to the hippocampus and of contaminants (thalamus, habenula, hypothalamus, striatum, cortex, meninges,
+  choroid plexus, blood; `qc.marker_sets`), and the scores are compared between groups (Welch t, BH over sets).
+- **Correlation-aware gene-set tests** (`robustness`): `limma::camera` on KEGG and GO BP with the DE design, next
+  to the preranked GSEA, which treats genes as independent and is at null level in several datasets (audit AUD-02).
+- **Sensitivity models** (`robustness`, `sensitivity` in each config): the DE model refitted with marker scores,
+  mitochondrial fraction, PCs or cell-type fractions as covariates.
   Edge and node tables are written for Cytoscape.
 
 Outputs go to `results/` (tables) and `plots/` (PCA, density, boxplot, dispersion, Cook's distance, volcano,

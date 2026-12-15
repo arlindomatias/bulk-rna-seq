@@ -1,0 +1,3 @@
+model	description	design	samples	genes_tested	padj_below_cutoff	deg_up	deg_down	main_degs_kept	main_degs	spearman_stat_vs_main	camera_kegg_fdr05	camera_kegg_fdr05_cor0.01
+main	Model of the DE step	~group	6	13869	0	0	0	0	0	0.9999999999999999	0	8
+mito_fraction	Mitochondrial FPKM fraction as a covariate	~mito_fraction + group	6	13869	0	0	0	0	0	0.9903629113348739	0	10

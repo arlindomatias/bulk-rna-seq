@@ -88,4 +88,27 @@ enrichment:
   pathview_top_n: 3
   gsea_plot_top_n: 3
 
+
+# ---- Sample composition QC (rule sample_qc, scripts/de/04_sample_qc.R) ----------------------------
+# Marker sets of the tissues next to the hippocampus and of common contaminants. Each sample gets the mean
+# z-score of the log expression of the set's genes; a set whose score differs between the groups means the
+# DE results partly reflect tissue composition (audit 2026-12-14, AUD-16). Mouse and rat symbols.
+qc:
+  mito_pattern: "^mt-"     # mitochondrially encoded genes (case-insensitive): mitochondrial read fraction
+  marker_sets:
+    hippocampus: [Prox1, C1ql2, Dsp, Spink8, Fibcd1]
+    thalamus: [Tcf7l2, Shox2, Gbx2, Prkcd, Lef1, Slc17a6, Synpo2, Zic1]
+    habenula: [Pou4f1, Gpr151, Chrna3]
+    hypothalamus: [Hcrt, Pmch, Otp, Avp, Oxt, Nr5a1]
+    striatum: [Adora2a, Drd1, Six3, Foxp2, Rxrg, Gpr88]
+    cortex: [Tbr1, Cux2, Rorb, Satb2]
+    meninges: [Col1a1, Col1a2, Fmod, Slc22a6, Slc6a13, Ogn, Aldh1a2, Dcn]
+    choroid_plexus: [Ttr, Folr1, Enpp2, Kl, Aqp1]
+    blood: [Hbb-bs, Hba-a1, Hba-a2, Hbb-bt, Alas2, Hbb, Hba1]
+
+# ---- Sensitivity models (rule robustness, scripts/de/05_robustness.R) -------------------------------
+# The DE model refitted with extra covariates (columns of results/sample_qc.tsv, scaled, or of colData)
+# and/or without some samples; compared with the main model in the report.
+sensitivity: []   # n = 2 per group: no residual degrees of freedom for an extra covariate
+
 seed: 123

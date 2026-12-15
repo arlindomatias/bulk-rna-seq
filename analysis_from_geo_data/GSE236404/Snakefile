@@ -54,6 +54,7 @@ rule prepare:
         coldata="data/colData.csv",
     params:
         settings=settings("input", "geo", "samples", "groups", "exclude_samples", "covariates", "gene_id_type", "visium", "scrna", "seed"),
+        orgdb=config["enrichment"]["orgdb"],
     conda:
         ENV
     log:
@@ -87,7 +88,7 @@ rule differential:
         sample_weights="plots/sample_weights.png",
         density="plots/density_counts.png",
     params:
-        settings=settings("input", "de", "filter", "plots", "groups", "covariates", "seed"),
+        settings=settings("input", "de", "filter", "plots", "groups", "covariates", "seed", "title"),
     conda:
         ENV
     log:
@@ -127,7 +128,7 @@ rule kegg_annotation:
 # ------------------------------------------------------------
 # 03: GSEA (GO, KEGG), pathview and STRING. Needs internet access (pathview, STRING).
 # Ranking uses the `stat` column of top_table.csv (limma moderated t).
-# ------------------------------------------------------------
+
 rule enrichment:
     input:
         common=COMMON,
@@ -152,6 +153,57 @@ rule enrichment:
 
 
 # ------------------------------------------------------------
+# 04: sample composition QC (marker scores, mitochondrial fraction, PCs) - audit 2026-12-14
+# ------------------------------------------------------------
+rule sample_qc:
+    input:
+        common=COMMON,
+        expression="results/log2_normalized_counts.csv",
+        raw="data/se_raw.rds",
+        coldata="data/colData.csv",
+    output:
+        qc="results/sample_qc.tsv",
+        tests="results/marker_tests.tsv",
+        plot="plots/marker_scores.png",
+    params:
+        settings=settings("qc", "groups", "samples", "de"),
+    conda:
+        ENV
+    log:
+        "logs/sample_qc.log",
+    script:
+        "../../scripts/de/04_sample_qc.R"
+
+
+# ------------------------------------------------------------
+# 05: correlation-aware gene-set tests (camera) and sensitivity models - audit 2026-12-14
+# ------------------------------------------------------------
+rule robustness:
+    input:
+        common=COMMON,
+        raw="data/se_raw.rds",
+        qc=rules.sample_qc.output.qc,
+        top_table="results/top_table.csv",
+        kegg_link=rules.kegg_annotation.output.link,
+        kegg_names=rules.kegg_annotation.output.names,
+    output:
+        camera_kegg="results/camera_KEGG.csv",
+        camera_go="results/camera_GO_BP.csv",
+        sensitivity="results/sensitivity.tsv",
+        sensitivity_camera="results/sensitivity_camera_KEGG.csv",
+        sensitivity_genes="results/sensitivity_genes.csv",
+    params:
+        settings=settings("de", "filter", "groups", "covariates", "enrichment", "sensitivity", "gene_id_type",
+                          "seed"),
+    conda:
+        ENV
+    log:
+        "logs/robustness.log",
+    script:
+        "../../scripts/de/05_robustness.R"
+
+
+# ------------------------------------------------------------
 # Report: HTML summary of the whole analysis (plots/ + results/)
 # ------------------------------------------------------------
 rule report:
@@ -165,13 +217,31 @@ rule report:
         edges=rules.enrichment.output.edges,
         nodes=rules.enrichment.output.nodes,
         session=rules.enrichment.output.session,
+        marker_tests=rules.sample_qc.output.tests,
+        marker_plot=rules.sample_qc.output.plot,
+        camera_kegg=rules.robustness.output.camera_kegg,
+        camera_go=rules.robustness.output.camera_go,
+        sensitivity=rules.robustness.output.sensitivity,
+        sensitivity_camera=rules.robustness.output.sensitivity_camera,
         config=["config.yaml"],
         envs=["envs/report.yaml", "envs/limma.yaml"],
         scripts=["../../scripts/de/report.py", "../../scripts/html_report.py"],
-        code=["../../scripts/de/02_differential_expression_limma.R", "../../scripts/de/03_enrichment.R"],
+        code=["../../scripts/de/02_differential_expression_limma.R", "../../scripts/de/03_enrichment.R", "../../scripts/de/04_sample_qc.R", "../../scripts/de/05_robustness.R"],
     output:
         html="reports/report.html",
     params:
+        limitations="""
+- **Input is not raw counts.** GEO provides only a normalized, non-integer table (the raw reads are in SRA, Ion Torrent). The analysis uses limma-trend on log2(normalized + 1) with unknown upstream normalization, so no count-based model (DESeq2/voom) and no library-level QC are possible. This is a screening-level analysis; fold changes and p-values are not directly comparable with the DESeq2 projects.
+- **Design.** Dentate gyrus of 6-month-old male F344 rats, 10 vehicle vs 8 doxorubicin (2 mg/kg weekly for 4 weeks); the doxorubicin + ABT-263 arm is not analysed. One region, one sex, one time point.
+- **No gene reaches FDR significance.** With the repository-wide rule the DEG list is empty, and this should be read as "no detectable effect at this sample size and noise level", not as evidence of no effect. A per-gene list of genes with unadjusted p < 0.05 is expected to contain many false positives and is only a ranked candidate table, as the report explains.
+- **Mitochondrial read share is the main axis of variation (audit AUD-03).** PC1 follows the mitochondrial transcript share, which differs between the groups and is not removed by normalization. The "Sample composition QC" shows this per sample. Hidden technical or biological factors of this kind can dominate a dataset of this size.
+- **The ribosome/OXPHOS result is not robust.** The headline direction of ribosomal and oxidative-phosphorylation gene sets depends on the nuisance covariate in the model: it flips when the mitochondrial share is included and persists when PC1 is used instead. The "Sensitivity analyses" section shows all models side by side. Because these gene families are strongly co-expressed and correlated with the mitochondrial share, the direction claim is withdrawn.
+- **Gene-set tests.** Preranked GSEA gives about as many significant KEGG sets under random labels as with the real labels (label-permutation check of the audit, audit/2026-12-14, finding AUD-02), and in the "Correlation-aware gene-set tests" section camera finds no set with the within-set correlation and only a few with the less conservative fixed correlation. GO/KEGG terms should be read as descriptive only.
+- **What the data can support:** the absence of large, consistent changes in the dentate-gyrus transcriptome of doxorubicin-treated rats, and a strong sample-level mitochondrial-share axis. **What they cannot support:** direction-specific pathway claims, or comparison of effect sizes with the DESeq2 datasets.
+""",
+        original_study="""
+The source study is Budamagunta et al. 2024 (Aging Cell, PMID 38225896): male F344 rats received doxorubicin weekly for four weeks, with or without the senolytic ABT-263, and the dentate gyrus was sequenced. The authors used DESeq2 on STAR-aligned counts with a nominal p < 0.01 filter, reporting 325 genes up and 365 down in doxorubicin vs vehicle, and concluded that doxorubicin altered gene expression only modestly compared with aging, with ABT-263 limiting most of the doxorubicin-induced changes. This re-analysis works from the deposited normalized table and applies FDR control, so it reports no gene at FDR < 0.05; the two analyses are therefore consistent in the sense that no strong, well-powered effect is found, but the authors' nominal-p lists cannot be reproduced as DEGs here. Individual genes from the paper (e.g. *Cdkn1a*, glial markers) are only seen as nominal trends. Differences are expected from the count-based vs normalized-input model, the multiple-testing rule, and the unmodelled mitochondrial-share axis. The ABT-263 rescue arm is outside the scope of this repository, so the paper's main claim (prevention by the senolytic) is not tested.
+""",
         title=f"{config['dataset']}: differential expression and enrichment",
         subtitle=config["title"],
         reference=config["groups"]["reference"],
@@ -202,7 +272,9 @@ cutoffs are the same.
 2. **differential**: filtering, limma-trend fit and the QC/DE plots.
 3. **kegg_annotation**: downloads the KEGG gene–pathway table (`rno`) once into `cache/kegg/`.
 4. **enrichment**: GSEA (GO, KEGG), pathview maps, STRING network and enrichment.
-5. **report**: this page.
+5. **sample_qc**: tissue and contamination marker scores, mitochondrial fraction and PCs per sample.
+6. **robustness**: correlation-aware gene-set tests (`limma::camera`) and sensitivity models.
+7. **report**: this page.
 
 The enrichment and report scripts are shared with `GSE178812` and `bulk_rna_seq_tximport`
 (`../../scripts/de/`); dataset-specific values are in `config.yaml`.

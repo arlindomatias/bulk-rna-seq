@@ -177,9 +177,10 @@ n_max <- cfg$plots$heatmap_max_genes
 hm_genes <- head(tt_filtered$gene_id, n_max)
 hm_title <- paste0("Top ", length(hm_genes), " of ", nrow(tt_filtered), " DEGs")
 if (length(hm_genes) < 2) {
-  hm_genes <- head(tt$gene_id[!is.na(tt$padj)], n_max)
-  hm_title <- paste0("No DEGs at FDR < ", padj_cut, ": top ", length(hm_genes),
-                     " genes by p-value (not significant)")
+  # Fewer than 2 DEGs: show the top-ranked genes by p-value for orientation only.
+  hm_genes <- head(tt$gene_id[order(tt$pvalue, na.last = NA)], n_max)
+  hm_title <- paste0(nrow(tt_filtered), " DEG", if (nrow(tt_filtered) != 1) "s", " at FDR < ", padj_cut,
+                     ": top ", length(hm_genes), " genes by p-value (not all significant)")
 }
 hm_mat <- assay(vsd)[hm_genes, , drop = FALSE]
 rownames(hm_mat) <- tt$label[match(hm_genes, tt$gene_id)]

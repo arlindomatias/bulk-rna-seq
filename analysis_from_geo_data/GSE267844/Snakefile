@@ -52,6 +52,7 @@ rule prepare:
         coldata="data/colData.csv",
     params:
         settings=settings("input", "geo", "samples", "groups", "exclude_samples", "covariates", "gene_id_type", "visium", "scrna", "seed"),
+        orgdb=config["enrichment"]["orgdb"],
     conda:
         ENV
     log:
@@ -85,7 +86,7 @@ rule differential:
         sample_weights="plots/sample_weights.png",
         density="plots/density_counts.png",
     params:
-        settings=settings("input", "de", "filter", "plots", "groups", "covariates", "seed"),
+        settings=settings("input", "de", "filter", "plots", "groups", "covariates", "seed", "title"),
     conda:
         ENV
     log:
@@ -125,7 +126,7 @@ rule kegg_annotation:
 # ------------------------------------------------------------
 # 03: GSEA (GO, KEGG), pathview and STRING. Needs internet access (pathview, STRING).
 # Ranking uses the `stat` column of top_table.csv (limma moderated t).
-# ------------------------------------------------------------
+
 rule enrichment:
     input:
         common=COMMON,
@@ -150,6 +151,57 @@ rule enrichment:
 
 
 # ------------------------------------------------------------
+# 04: sample composition QC (marker scores, mitochondrial fraction, PCs) - audit 2026-12-14
+# ------------------------------------------------------------
+rule sample_qc:
+    input:
+        common=COMMON,
+        expression="results/log2_normalized_counts.csv",
+        raw="data/se_raw.rds",
+        coldata="data/colData.csv",
+    output:
+        qc="results/sample_qc.tsv",
+        tests="results/marker_tests.tsv",
+        plot="plots/marker_scores.png",
+    params:
+        settings=settings("qc", "groups", "samples", "de"),
+    conda:
+        ENV
+    log:
+        "logs/sample_qc.log",
+    script:
+        "../../scripts/de/04_sample_qc.R"
+
+
+# ------------------------------------------------------------
+# 05: correlation-aware gene-set tests (camera) and sensitivity models - audit 2026-12-14
+# ------------------------------------------------------------
+rule robustness:
+    input:
+        common=COMMON,
+        raw="data/se_raw.rds",
+        qc=rules.sample_qc.output.qc,
+        top_table="results/top_table.csv",
+        kegg_link=rules.kegg_annotation.output.link,
+        kegg_names=rules.kegg_annotation.output.names,
+    output:
+        camera_kegg="results/camera_KEGG.csv",
+        camera_go="results/camera_GO_BP.csv",
+        sensitivity="results/sensitivity.tsv",
+        sensitivity_camera="results/sensitivity_camera_KEGG.csv",
+        sensitivity_genes="results/sensitivity_genes.csv",
+    params:
+        settings=settings("de", "filter", "groups", "covariates", "enrichment", "sensitivity", "gene_id_type",
+                          "seed"),
+    conda:
+        ENV
+    log:
+        "logs/robustness.log",
+    script:
+        "../../scripts/de/05_robustness.R"
+
+
+# ------------------------------------------------------------
 # Report: HTML summary of the whole analysis (plots/ + results/)
 # ------------------------------------------------------------
 rule report:
@@ -163,13 +215,31 @@ rule report:
         edges=rules.enrichment.output.edges,
         nodes=rules.enrichment.output.nodes,
         session=rules.enrichment.output.session,
+        marker_tests=rules.sample_qc.output.tests,
+        marker_plot=rules.sample_qc.output.plot,
+        camera_kegg=rules.robustness.output.camera_kegg,
+        camera_go=rules.robustness.output.camera_go,
+        sensitivity=rules.robustness.output.sensitivity,
+        sensitivity_camera=rules.robustness.output.sensitivity_camera,
         config=["config.yaml"],
         envs=["envs/report.yaml", "envs/limma.yaml"],
         scripts=["../../scripts/de/report.py", "../../scripts/html_report.py"],
-        code=["../../scripts/de/02_differential_expression_limma.R", "../../scripts/de/03_enrichment.R"],
+        code=["../../scripts/de/02_differential_expression_limma.R", "../../scripts/de/03_enrichment.R", "../../scripts/de/04_sample_qc.R", "../../scripts/de/05_robustness.R"],
     output:
         html="reports/report.html",
     params:
+        limitations="""
+- **Smallest design in the repository.** Hippocampus of rats, 3 saline (NC) vs 3 docetaxel (DTX); the docetaxel + edaravone dexborneol group is not used. The deposited metadata give little about dose, schedule, sex or time of collection, so these cannot be stated or modelled (the expression data suggest male animals).
+- **Input is FPKM.** GEO provides only an FPKM table; raw reads are in SRA. The DE step is limma-trend on log2(FPKM + 1). FPKM carries no library-size or count-precision information, depends on the gene-length and composition of each library, and the +1 offset compresses low-expressed genes. This is a screening-level analysis.
+- **No gene reaches FDR significance.** No DEGs are called and the PCA does not separate the groups. With n = 3 per group, "no DEG" means low power, not evidence of no effect. The number of genes passing a nominal p cut-off is not above what chance alone would give, so there is no gene-level signal to interpret, and STRING is skipped.
+- **Mitochondrial share.** The mitochondrial fraction of the FPKM values is high and varies between samples ("Sample composition QC"); the "Sensitivity analyses" section includes it as a covariate. It affects the composition of an FPKM-normalized library and may add noise.
+- **Gene-set results are at null level.** Preranked GSEA returns about as many significant sets under random sample labels as with the real labels (label-permutation check of the audit, audit/2026-12-14, finding AUD-02), and in the "Correlation-aware gene-set tests" section camera finds no set with the within-set correlation and only a few with the less conservative fixed correlation. The reported decrease of integrin/ECM terms and increase of spliceosome/proteasome terms are descriptive, and are not evidence of a docetaxel effect.
+- **Region content not verifiable.** Hippocampal dissection details are not given in the series, so marker scores can flag differences but cannot be interpreted against a protocol.
+- **What the data can support:** that no strong gene-level change is detectable with three animals per group. **What they cannot support:** any pathway-level or gene-level claim for docetaxel.
+""",
+        original_study="""
+The GEO series (Liu, Han and colleagues; the series was made public in 2026) states that rat hippocampi from control, docetaxel (DTX) and DTX + edaravone dexborneol groups (three rats each) were sequenced; the authors report that the neuroactive ligand–receptor pathway was involved, that *Dbh*, *Fgb*, *Muc6* and *Tnfrsf9* were up-regulated in the DTX model and linked to the extracellular matrix, and that 14 key genes were validated by RT-qPCR. I could not find a PubMed record that cites this series (searches on PubMed and Europe PMC, December 2026), so the comparison relies on the GEO description; the behavioural/imaging companion paper from the same group, Liu et al. 2023 (Front Neurosci, PMID 37077321), describes the docetaxel rat model but not this RNA-seq data. This re-analysis does not reproduce the highlighted genes: none reaches FDR significance in the FPKM-based limma-trend analysis, and the apparent changes are not larger than chance. Differences are expected from the deposited FPKM input (vs the authors' own processing of the reads), the multiple-testing rule (FDR vs a presumably less stringent filter), the very small n, and possible differences in how the DTX-model and treatment samples were defined.
+""",
         title=f"{config['dataset']}: differential expression and enrichment",
         subtitle=config["title"],
         reference=config["groups"]["reference"],
@@ -194,7 +264,9 @@ results of the other projects, although the cutoffs are the same. With n = 3 per
 2. **differential**: filtering, limma-trend fit and the QC/DE plots.
 3. **kegg_annotation**: downloads the KEGG gene–pathway table (`rno`) once into `cache/kegg/`.
 4. **enrichment**: GSEA (GO, KEGG), pathview maps, STRING network and enrichment.
-5. **report**: this page.
+5. **sample_qc**: tissue and contamination marker scores, mitochondrial fraction and PCs per sample.
+6. **robustness**: correlation-aware gene-set tests (`limma::camera`) and sensitivity models.
+7. **report**: this page.
 
 The scripts are shared with the other DE projects (`../../scripts/de/`); dataset-specific values are in
 `config.yaml`.

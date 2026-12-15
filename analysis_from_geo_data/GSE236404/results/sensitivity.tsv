@@ -1,0 +1,4 @@
+model	description	design	samples	genes_tested	padj_below_cutoff	deg_up	deg_down	main_degs_kept	main_degs	spearman_stat_vs_main	camera_kegg_fdr05	camera_kegg_fdr05_cor0.01
+main	Model of the DE step	~group	18	14568	0	0	0	0	0	1	0	5
+mito_fraction	Mitochondrial read fraction as a covariate (PC1 follows it, audit AUD-03)	~mito_fraction + group	18	14568	0	0	0	0	0	0.4401957153803433	0	19
+pc1	PC1 of the 500 most variable genes as a covariate	~pc1 + group	18	14568	1	0	1	0	0	0.9300256268094899	0	12

@@ -81,10 +81,13 @@ project_orgdb <- function() {
 # are dropped.
 # Returns the new symbols, a logical `drop` and a table of the changes.
 restore_excel_dates <- function(symbols, orgdb) {
-  idx <- which(grepl("^[0-9]{5}$", symbols))
-  if (!length(idx)) return(list(symbols = symbols, drop = rep(FALSE, length(symbols)), changes = NULL))
-  date <- as.Date(as.numeric(symbols[idx]), origin = "1899-12-30")
   prefixes <- list("09" = c("Sept", "Sep"), "03" = c("March", "Marc"), "12" = "Dec")
+  serial <- suppressWarnings(as.numeric(ifelse(grepl("^[0-9]{5}$", symbols), symbols, NA)))
+  month <- format(as.Date(serial, origin = "1899-12-30"), "%m")
+  # Only serials that fall in a month of these gene families; any other number is left as it is.
+  idx <- which(!is.na(serial) & month %in% names(prefixes))
+  if (!length(idx)) return(list(symbols = symbols, drop = rep(FALSE, length(symbols)), changes = NULL))
+  date <- as.Date(serial[idx], origin = "1899-12-30")
   current <- AnnotationDbi::keys(orgdb, keytype = "SYMBOL")
   aliases <- AnnotationDbi::keys(orgdb, keytype = "ALIAS")
   to_current <- function(name) {

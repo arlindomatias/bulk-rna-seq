@@ -56,6 +56,7 @@ rule prepare:
         spots_plot="plots/region_spots.png",
     params:
         settings=settings("input", "geo", "samples", "groups", "exclude_samples", "covariates", "gene_id_type", "visium", "scrna", "seed"),
+        orgdb=config["enrichment"]["orgdb"],
     conda:
         ENV
     log:
@@ -89,7 +90,7 @@ rule differential:
         density="plots/density_counts.png",
         cooks="plots/cooks_distance.png",
     params:
-        settings=settings("input", "de", "filter", "plots", "groups", "covariates", "seed"),
+        settings=settings("input", "de", "filter", "plots", "groups", "covariates", "seed", "title"),
     conda:
         ENV
     log:
@@ -154,6 +155,57 @@ rule enrichment:
 
 
 # ------------------------------------------------------------
+# 04: sample composition QC (marker scores, mitochondrial fraction, PCs) - audit 2026-12-14
+# ------------------------------------------------------------
+rule sample_qc:
+    input:
+        common=COMMON,
+        expression="results/normalized_counts.csv",
+        raw="data/dds_raw.rds",
+        coldata="data/colData.csv",
+    output:
+        qc="results/sample_qc.tsv",
+        tests="results/marker_tests.tsv",
+        plot="plots/marker_scores.png",
+    params:
+        settings=settings("qc", "groups", "samples", "de"),
+    conda:
+        ENV
+    log:
+        "logs/sample_qc.log",
+    script:
+        "../../scripts/de/04_sample_qc.R"
+
+
+# ------------------------------------------------------------
+# 05: correlation-aware gene-set tests (camera) and sensitivity models - audit 2026-12-14
+# ------------------------------------------------------------
+rule robustness:
+    input:
+        common=COMMON,
+        raw="data/dds_raw.rds",
+        qc=rules.sample_qc.output.qc,
+        top_table="results/top_table.csv",
+        kegg_link=rules.kegg_annotation.output.link,
+        kegg_names=rules.kegg_annotation.output.names,
+    output:
+        camera_kegg="results/camera_KEGG.csv",
+        camera_go="results/camera_GO_BP.csv",
+        sensitivity="results/sensitivity.tsv",
+        sensitivity_camera="results/sensitivity_camera_KEGG.csv",
+        sensitivity_genes="results/sensitivity_genes.csv",
+    params:
+        settings=settings("de", "filter", "groups", "covariates", "enrichment", "sensitivity", "gene_id_type",
+                          "seed"),
+    conda:
+        ENV
+    log:
+        "logs/robustness.log",
+    script:
+        "../../scripts/de/05_robustness.R"
+
+
+# ------------------------------------------------------------
 # Report: HTML summary of the whole analysis (plots/ + results/)
 # ------------------------------------------------------------
 rule report:
@@ -169,14 +221,32 @@ rule report:
         edges=rules.enrichment.output.edges,
         nodes=rules.enrichment.output.nodes,
         session=rules.enrichment.output.session,
+        marker_tests=rules.sample_qc.output.tests,
+        marker_plot=rules.sample_qc.output.plot,
+        camera_kegg=rules.robustness.output.camera_kegg,
+        camera_go=rules.robustness.output.camera_go,
+        sensitivity=rules.robustness.output.sensitivity,
+        sensitivity_camera=rules.robustness.output.sensitivity_camera,
         config=["config.yaml"],
         envs=["envs/report.yaml", "envs/rna-seq.yaml"],
         scripts=["../../scripts/de/report.py", "../../scripts/html_report.py"],
         code=["../../scripts/de/01_prepare_visium.R", "../../scripts/de/02_differential_expression_and_qc.R",
-              "../../scripts/de/03_enrichment.R"],
+              "../../scripts/de/03_enrichment.R", "../../scripts/de/04_sample_qc.R", "../../scripts/de/05_robustness.R"],
     output:
         html="reports/report.html",
     params:
+        limitations="""
+- **n = 2 per group.** Visium sections of male p16-3MR mice 6 months after paclitaxel (5 mg/kg/day, 2 cycles) or vehicle; the PTX + ABT263 and PTX + ganciclovir groups are not used. Each section comes from one animal, so section and animal are the same unit. Dispersion estimates are very unstable, there are no residual degrees of freedom for any covariate, and the "Sensitivity analyses" section therefore adds no covariate model for this dataset.
+- **One weak control.** One control section (Ctrl1) has far fewer UMIs per spot than the other three and dominates the first principal component, so with 2 + 2 samples a single section can drive much of the contrast.
+- **Selection of hippocampal spots.** A pseudobulk is built from spots selected by hippocampal marker genes plus one ring of neighbours; sections differ in cutting level and orientation, and the selection may include neighbouring tissue. In the "Sample composition QC" the marker sets for habenula, meninges, choroid plexus and blood are higher in both PTX sections than in both controls; with 2 + 2 sections such a complete separation also happens by chance for about one set in three, so this is a consistent hint, not a significant difference. The group difference therefore partly reflects which tissue the selected spots contain, and this cannot be adjusted for at this n.
+- **Blood content.** Haemoglobin genes are among the top changes and point to blood or vascular content, not to a neuronal response. They should be excluded from any biological reading.
+- **Coverage.** Visium spots are multicellular and sparse, so low-expressed genes are poorly measured, and the pseudobulk mixes all cell types in the proportions captured.
+- **Gene-set results.** Preranked GSEA gives about as many significant sets under random labels as with the real labels (label-permutation check of the audit, audit/2026-12-14, finding AUD-02), and in the "Correlation-aware gene-set tests" section camera finds no set with the within-set correlation and only a few with the less conservative fixed correlation. With two sections per group and one weak control, no pathway claim is supported.
+- **What the data can support:** a feasibility-level, hippocampus-selected pseudobulk showing mainly composition and depth differences; the spatial analysis in the companion repository is the appropriate place to look at regional questions. **What they cannot support:** gene- or pathway-level conclusions about paclitaxel in the hippocampus. This dataset should be flagged or left out in cross-dataset comparisons.
+""",
+        original_study="""
+The Visium series is linked in GEO to Ahire et al. 2023 (Aging Cell, PMID 37243381), which tested whether paclitaxel causes cerebromicrovascular (endothelial) senescence in p16-3MR mice 6 months after treatment. The paper reports senescent endothelial cells (flow cytometry and single-cell transcriptomics), capillary rarefaction, impaired neurovascular coupling and blood–brain-barrier integrity, impaired cognition, and a rescue by ganciclovir or ABT263. Spatial transcriptomics was used in the paper to show the distribution of *Cdkn2a* expression across the brain; it was not used for a hippocampal differential-expression analysis. Because the paper's claims concern endothelial senescence and rescue, they cannot be tested by a hippocampal pseudobulk of two vehicle and two paclitaxel sections, and no senescence signature is evaluated here. Our result does not confirm or contradict the paper; the differences between the groups are dominated by section quality and tissue/blood content. A reader should therefore not take the absence of clear signal as evidence against senescence, or the signal that is present as support for it.
+""",
         title=f"{config['dataset']}: differential expression and enrichment",
         subtitle=config["title"],
         reference=config["groups"]["reference"],
@@ -213,7 +283,9 @@ neighbouring-tissue genes among the top results should be read with that in mind
 2. **differential**: filtering, DESeq2 fit, apeglm-shrunken log2FC and the QC/DE plots.
 3. **kegg_annotation**: downloads the KEGG gene–pathway table once into `cache/kegg/`.
 4. **enrichment**: GSEA (GO, KEGG), pathview maps, STRING network and enrichment.
-5. **report**: this page.
+5. **sample_qc**: tissue and contamination marker scores, mitochondrial fraction and PCs per sample.
+6. **robustness**: correlation-aware gene-set tests (`limma::camera`) and sensitivity models.
+7. **report**: this page.
 
 The scripts are shared with the other DE projects (`../../scripts/de/`); dataset-specific values are in
 `config.yaml`.
