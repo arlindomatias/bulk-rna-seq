@@ -1,3 +1,8 @@
+# Inclusion criteria (user decision 2026-12-14, audit section 6): rodent; systemic chemotherapy vs vehicle
+# (intervention/rescue arms are out of scope: the aim is the effect of chemotherapy alone); hippocampus or a
+# hippocampal subregion; gene-level data; n >= 2 per group; the design (drug, sex, age, region, time, platform)
+# is recorded per dataset and reported, not used to select. Every DE project of the repository meets them.
+#
 # Datasets whose DEGs are collected into results/all_degs.csv.
 # The DEG criterion (padj, the |log2FC| cutoff and its fold-change column) is read from each
 # project's results/de_summary.tsv, so it always matches what that project reports.
@@ -12,6 +17,13 @@ datasets:
     gene_id_type: ENSEMBL
     method: DESeq2
     stat_type: Wald statistic
+    design:
+      drug_class: "anthracycline + alkylating agent + taxane (AC-T)"
+      sex: "female"
+      age: "12 weeks at start"
+      region: "hippocampus (0.2 mm punch)"
+      time_after: "about 1 month after the last of 8 weekly injections"
+      platform: "bulk RNA-seq (Salmon, tximport)"
   GSE178812:
     treatment: doxorubicin
     description: Mouse hippocampus, doxorubicin vs vehicle
@@ -22,6 +34,13 @@ datasets:
     gene_id_type: SYMBOL
     method: DESeq2
     stat_type: Wald statistic
+    design:
+      drug_class: "anthracycline"
+      sex: "male"
+      age: "young adult; collected at 5 months of age"
+      region: "hippocampus"
+      time_after: "single dose; months before collection"
+      platform: "bulk RNA-seq (GEO count table)"
   GSE236404:
     treatment: doxorubicin
     description: Rat dentate gyrus, doxorubicin vs vehicle
@@ -32,6 +51,13 @@ datasets:
     gene_id_type: ENSEMBL
     method: limma-trend
     stat_type: moderated t
+    design:
+      drug_class: "anthracycline"
+      sex: "male"
+      age: "6 months at start"
+      region: "dentate gyrus"
+      time_after: "after 4 weekly doses"
+      platform: "bulk RNA-seq, Ion Torrent (GEO normalized table)"
   GSE267844:
     treatment: docetaxel
     description: Rat hippocampus, docetaxel vs saline
@@ -42,6 +68,13 @@ datasets:
     gene_id_type: ENSEMBL
     method: limma-trend (FPKM)
     stat_type: moderated t
+    design:
+      drug_class: "taxane"
+      sex: "not reported (expression suggests male)"
+      age: "not reported"
+      region: "hippocampus"
+      time_after: "not reported"
+      platform: "bulk RNA-seq (GEO FPKM table)"
   GSE325554:
     treatment: paclitaxel
     description: Mouse hippocampus (Visium pseudobulk), paclitaxel vs vehicle
@@ -52,6 +85,30 @@ datasets:
     gene_id_type: ENSEMBL
     method: DESeq2 (pseudobulk)
     stat_type: Wald statistic
+    design:
+      drug_class: "taxane"
+      sex: "male"
+      age: "adult (p16-3MR)"
+      region: "hippocampus spots of Visium hemisections"
+      time_after: "6 months after 2 cycles"
+      platform: "Visium pseudobulk"
+  GSE216146:
+    treatment: cisplatin
+    description: Mouse hippocampus (scRNA-seq pseudobulk), cisplatin vs PBS
+    report: ../analysis_from_geo_data/GSE216146/reports/report.html
+    project: ../analysis_from_geo_data/GSE216146
+    species: Mus musculus
+    orgdb: org.Mm.eg.db
+    gene_id_type: SYMBOL
+    method: DESeq2 (pseudobulk, ~ batch + group)
+    stat_type: Wald statistic
+    design:
+      drug_class: "platinum"
+      sex: "female"
+      age: "9 weeks"
+      region: "hippocampus (whole tissue, single cells)"
+      time_after: "day 22 (two 5-day courses)"
+      platform: "scRNA-seq 10x pseudobulk"
 
 # Cross-dataset gene key: every gene is matched by the Ensembl ID of its `key_species` gene. Genes of
 # other species get the key of their 1:1 ortholog (Ensembl Compara `ortholog_one2one`); genes without one
@@ -70,10 +127,21 @@ orthologs:
 
 # Random-effects meta-analysis per gene (rule meta_random_effects): log2FoldChange and lfcSE of every
 # dataset where the gene (key) was tested, combined with metafor::rma. DESeq2 genes with pvalue NA
-# (Cook's outliers) are left out of that dataset.
+# (Cook's outliers) are left out of that dataset. Primary analysis (decision 2026-12-14): genes tested in at
+# least `min_datasets` datasets, Knapp-Hartung test, BH over those genes; a meta DEG also needs replication
+# (at least `replication.min_studies` datasets with nominal p < `replication.p` and the sign of the pooled
+# effect). The z test is kept as a secondary column. A permutation null (each dataset's log2FC/SE pairs
+# shuffled among genes of similar SE) gives the number of meta DEGs expected without cross-study agreement.
 meta:
   method: REML          # tau² estimator; DL is used when REML does not converge (column tau2_method)
-  min_datasets: 2       # genes tested in fewer datasets are not meta-analysed
-  padj: 0.05            # BH-adjusted p of the z test
+  min_datasets: 3       # primary analysis: genes tested in >= 3 datasets
+  test: knha            # primary p-value: Knapp-Hartung (z test kept as secondary columns)
+  padj: 0.05            # BH-adjusted primary p
   lfc: 0.5              # |pooled log2FC| for a meta DEG (same cutoff as the projects)
+  replication:
+    min_studies: 2      # datasets with nominal p < p and the sign of the pooled effect
+    p: 0.05
+  limma_se_from_t: true # limma SE rescaled so that a normal z reproduces the moderated-t p-value
+  n_perm: 100           # permutations of the null (SE-stratified gene shuffling within each dataset)
+  perm_se_strata: 50
   forest_top_n: 20      # genes in the forest plot

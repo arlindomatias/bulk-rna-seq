@@ -234,6 +234,9 @@ projects, plus report sections for composition QC, camera, sensitivity, limitati
 original study. camera with the estimated correlation finds no KEGG or GO BP set in any dataset; with the fixed
 correlation a few datasets keep some sets (GSE216146 the most). The covariate-adjusted models remove most DEGs
 of GSE295281 (thalamic score) and GSE216146 (endothelial fraction).
+Stage 5 in progress (code committed 2026-12-15, results pending a full rerun): inclusion criteria, GSE216146 in the
+meta-analysis, concordance step, Knapp-Hartung primary rule with replication, permutation null and
+leave-one-dataset-out.
 
 ## 7. Missing analyses worth doing
 

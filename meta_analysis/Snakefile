@@ -26,6 +26,15 @@ DATASETS = config["datasets"]
 ORTHO = config["orthologs"]
 ORTHO_FILES = [f"cache/compara/{sp}/{f}" for sp, files in ORTHO["files"].items() for f in files]
 TOP_TABLES = [f"{d['project']}/results/top_table.csv" for d in DATASETS.values()]
+SUMMARIES = [f"{d['project']}/results/de_summary.tsv" for d in DATASETS.values()]
+CAMERA_KEGG = [f"{d['project']}/results/camera_KEGG.csv" for d in DATASETS.values()]
+CAMERA_GO = [f"{d['project']}/results/camera_GO_BP.csv" for d in DATASETS.values()]
+COLDATA = [f"{d['project']}/data/colData.csv" for d in DATASETS.values()]
+
+
+def settings(*keys):
+    """Config sections a rule depends on (params, so editing them reruns the rule)."""
+    return {k: config.get(k) for k in keys}
 
 
 rule all:
@@ -34,6 +43,7 @@ rule all:
         "results/all_degs.csv",
         "results/pairwise_overlap.csv",
         "results/meta_random_effects.csv",
+        "results/concordance_genes.tsv",
         "reports/report.html",
 
 
@@ -66,6 +76,8 @@ rule gene_map:
         homologies=ORTHO_FILES,
     output:
         table="results/gene_map.csv",
+    params:
+        settings=settings("datasets", "orthologs"),
     conda:
         ENV
     log:
@@ -78,16 +90,47 @@ rule collect_degs:
     input:
         top_tables=TOP_TABLES,
         gene_map="results/gene_map.csv",
-        summaries=[f"{d['project']}/results/de_summary.tsv" for d in DATASETS.values()],
+        summaries=SUMMARIES,
     output:
         table="results/all_degs.csv",
         session="reports/sessionInfo.txt",
+    params:
+        settings=settings("datasets"),
     conda:
         ENV
     log:
         "logs/collect_degs.log",
     script:
         "../scripts/meta/collect_degs.R"
+
+
+# ------------------------------------------------------------
+# Concordance between datasets before any pooling (audit 2026-12-14, AUD-13): gene-level and gene-set-level
+# correlations, directional DEG overlap, design table.
+# ------------------------------------------------------------
+rule concordance:
+    input:
+        gene_map="results/gene_map.csv",
+        degs="results/all_degs.csv",
+        top_tables=TOP_TABLES,
+        summaries=SUMMARIES,
+        coldata=COLDATA,
+        camera_kegg=CAMERA_KEGG,
+        camera_go=CAMERA_GO,
+    output:
+        genes="results/concordance_genes.tsv",
+        sets="results/concordance_sets.tsv",
+        overlap="results/overlap_directional.tsv",
+        design="results/design_table.tsv",
+        plot="plots/concordance.png",
+    params:
+        settings=settings("datasets", "seed"),
+    conda:
+        ENV
+    log:
+        "logs/concordance.log",
+    script:
+        "../scripts/meta/concordance.R"
 
 
 # ------------------------------------------------------------
@@ -101,6 +144,10 @@ rule meta_random_effects:
     output:
         table="results/meta_random_effects.csv",
         session="reports/sessionInfo_metafor.txt",
+        permutation="results/meta_permutation.tsv",
+        lodo="results/meta_lodo.tsv",
+    params:
+        settings=settings("datasets", "meta", "seed"),
     conda:
         ENV_META
     log:
@@ -120,6 +167,8 @@ rule plots:
         shared_lfc="plots/shared_degs_lfc.png",
         meta_volcano="plots/meta_volcano.png",
         meta_forest="plots/meta_forest.png",
+    params:
+        settings=settings("datasets", "meta"),
     conda:
         ENV_REPORT
     log:
@@ -138,14 +187,23 @@ rule report:
         meta="results/meta_random_effects.csv",
         meta_volcano=rules.plots.output.meta_volcano,
         meta_forest=rules.plots.output.meta_forest,
-        summaries=[f"{d['project']}/results/de_summary.tsv" for d in DATASETS.values()],
+        summaries=SUMMARIES,
+        permutation="results/meta_permutation.tsv",
+        lodo="results/meta_lodo.tsv",
+        conc_genes=rules.concordance.output.genes,
+        conc_sets=rules.concordance.output.sets,
+        overlap_dir=rules.concordance.output.overlap,
+        design=rules.concordance.output.design,
+        conc_plot=rules.concordance.output.plot,
         session=["reports/sessionInfo.txt", "reports/sessionInfo_metafor.txt"],
         config="config.yaml",
         envs=["envs/limma.yaml", "envs/metafor.yaml", "envs/report.yaml"],
         scripts=["../scripts/html_report.py"],
-        code=["../scripts/meta/plots.py"],
+        code=["../scripts/meta/plots.py", "../scripts/meta/concordance.R"],
     output:
         html="reports/report.html",
+    params:
+        settings=settings("datasets", "meta", "orthologs"),
     conda:
         ENV_REPORT
     log:

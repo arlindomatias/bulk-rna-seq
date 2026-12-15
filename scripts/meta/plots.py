@@ -123,15 +123,26 @@ meta = pd.read_csv(inp.meta)
 mcfg = cfg["meta"]
 DS_COLORS = dict(zip(datasets, ["#2a78d6", "#1baf7a", "#8a5cc2", "#d6a32a", "#d6336c", "#495057"]))
 
+# Primary test (decision 2026-12-14): Knapp-Hartung p, BH over the genes in >= min_datasets datasets; a meta DEG
+# also needs |pooled log2FC| > lfc and replication. Older tables without these columns fall back to the z test.
+pcol = "pvalue_knha" if "padj_knha" in meta else "pvalue"
+qcol = "padj_knha" if "padj_knha" in meta else "padj"
+
 # <figure name="meta_volcano">
 fig, ax = plt.subplots(figsize=(6, 4.6))
-y = -np.log10(meta["pvalue"].clip(lower=1e-300))
+y = -np.log10(meta[pcol].clip(lower=1e-300))
 sig = meta["meta_deg"].astype(bool)
-ax.scatter(meta.loc[~sig, "estimate"], y[~sig], s=5, color="#c4c4c4", alpha=0.6, linewidths=0, label="not significant")
+fdr_only = (meta[qcol] < mcfg["padj"]) & ~sig        # significant but small effect or not replicated
+rest = ~sig & ~fdr_only
+ax.scatter(meta.loc[rest, "estimate"], y[rest], s=5, color="#c4c4c4", alpha=0.6, linewidths=0,
+           label="not significant")
+if fdr_only.any():
+    ax.scatter(meta.loc[fdr_only, "estimate"], y[fdr_only], s=6, color="#7f8fa6", linewidths=0,
+               label=f"padj < {mcfg['padj']}, not a meta DEG ({int(fdr_only.sum())})")
 for d, col in (("up", UP), ("down", DOWN)):
     m = sig & (meta["direction"] == d)
     ax.scatter(meta.loc[m, "estimate"], y[m], s=10, color=col, linewidths=0, label=f"meta DEG {d} ({int(m.sum())})")
-padj_line = meta.loc[meta["padj"] < mcfg["padj"], "pvalue"].max()
+padj_line = meta.loc[meta[qcol] < mcfg["padj"], pcol].max()
 if pd.notna(padj_line):
     ax.axhline(-np.log10(padj_line), color="#9a9a9a", lw=0.8, ls="--")
 for v in (-mcfg["lfc"], mcfg["lfc"]):
@@ -140,15 +151,15 @@ for v in (-mcfg["lfc"], mcfg["lfc"]):
 placed = []
 xr = ax.get_xlim()[1] - ax.get_xlim()[0]
 yr = ax.get_ylim()[1] - ax.get_ylim()[0]
-for _, r in meta[sig].nsmallest(25, "pvalue").iterrows():
-    x0, y0 = r["estimate"], -np.log10(r["pvalue"])
+for _, r in meta[sig].nsmallest(25, pcol).iterrows():
+    x0, y0 = r["estimate"], -np.log10(r[pcol])
     if any(abs(x0 - x1) < 0.14 * xr and abs(y0 - y1) < 0.035 * yr for x1, y1 in placed):
         continue
     placed.append((x0, y0))
     ax.annotate(r["key_symbol"], (x0, y0), fontsize=7, fontstyle="italic",
                 xytext=(3, 2), textcoords="offset points", color=INK2)
 ax.set_xlabel("pooled log2FC (random effects)")
-ax.set_ylabel("-log10 p")
+ax.set_ylabel("-log10 p (Knapp-Hartung)" if pcol == "pvalue_knha" else "-log10 p")
 ax.grid(color="#ebebeb")
 ax.legend(loc="upper left", fontsize=8, markerscale=1.5)
 save(fig, out.meta_volcano)
@@ -156,9 +167,9 @@ save(fig, out.meta_volcano)
 
 # <figure name="meta_forest">
 n_top = int(mcfg["forest_top_n"])
-top = meta[sig].nsmallest(n_top, "pvalue")
-if top.empty:
-    top = meta.nsmallest(n_top, "pvalue")
+top = meta[sig].nsmallest(n_top, pcol)
+if top.empty:   # no meta DEG: show the top-ranked genes
+    top = meta.nsmallest(n_top, pcol)
 top = top.iloc[::-1]
 fig, ax = plt.subplots(figsize=(6.4, 0.34 * len(top) + 1.4))
 offsets = np.linspace(-0.27, 0.27, len(datasets) + 1)
@@ -176,7 +187,7 @@ for i, (_, r) in enumerate(top.iterrows()):
 ax.axvline(0, color="#9a9a9a", lw=0.8)
 ax.set_yticks(range(len(top)), [f"{s}  (I² {i2:.0f}%)" for s, i2 in zip(top["key_symbol"], top["I2"])],
               fontstyle="italic", fontsize=8)
-ax.set_xlabel("log2FC ± 95% CI (treated vs control)")
+ax.set_xlabel("log2FC ± 95% CI (treated vs control; unshrunk, as in the meta-analysis)")
 ax.grid(axis="x", color="#ebebeb")
 handles, labels = ax.get_legend_handles_labels()
 order = [labels.index("pooled (95% CI)")] + [labels.index(d) for d in datasets if d in labels]

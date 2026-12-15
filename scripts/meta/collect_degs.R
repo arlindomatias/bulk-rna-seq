@@ -45,7 +45,7 @@ collect_one <- function(gse, d) {
   cut  <- sm$deg_cutoff[1]
   lfc  <- sm$lfc_cutoff[1]
   lfc_col <- if ("lfc_column" %in% names(sm)) sm$lfc_column[1] else "log2FoldChange"
-  stopifnot(crit %in% c("padj", "pvalue"), lfc_col %in% names(tt))
+  stopifnot(crit == "padj", lfc_col %in% names(tt))   # one DEG rule since 2026-12-14 (no p-value fallback)
 
   deg <- tt %>%
     filter(!is.na(.data[[crit]]), .data[[crit]] < cut, !is.na(.data[[lfc_col]]), abs(.data[[lfc_col]]) > lfc)
@@ -101,12 +101,19 @@ collect_one <- function(gse, d) {
     stat_type      = d$stat_type,
     pvalue         = deg$pvalue,
     padj           = deg$padj,
-    deg_criterion  = paste0(crit, " < ", cut, ", |", lfc_col, "| > ", lfc,
-                            ifelse(crit == "pvalue", " (exploratory: no gene at FDR)", ""))
+    deg_criterion  = paste0(crit, " < ", cut, ", |", lfc_col, "| > ", lfc)
   )
 }
 
 all_degs <- bind_rows(Map(collect_one, names(cfg$datasets), cfg$datasets))
+if (!nrow(all_degs)) {   # no dataset has DEGs: keep the columns so the downstream steps still run
+  all_degs <- tibble(key = character(0), key_symbol = character(0), SYMBOL = character(0),
+                     ENTREZID = character(0), ENSEMBL = character(0), dataset = character(0),
+                     species = character(0), contrast = character(0), method = character(0),
+                     direction = character(0), log2FoldChange = numeric(0), lfc_column = character(0),
+                     stat = numeric(0), stat_type = character(0), pvalue = numeric(0), padj = numeric(0),
+                     deg_criterion = character(0))
+}
 
 # Datasets in which each gene (key) is a DEG. Genes without a key only count their own dataset.
 all_degs <- all_degs %>%
