@@ -99,7 +99,9 @@ r.h2("Matching genes across datasets and species")
 status_names = {
     "ensembl": "own Ensembl ID", "symbol": "symbol → one Ensembl ID",
     "alias": "outdated symbol (alias) → one Ensembl ID",
-    "ortholog_1to1": "1:1 mouse ortholog", "ambiguous_symbol": "symbol → several Ensembl IDs",
+    "ortholog_1to1": "1:1 mouse ortholog",
+    "ortholog_1to1_symbol": "1:1 ortholog re-keyed by symbol (Compara mouse ID in no mouse dataset)",
+    "ambiguous_symbol": "symbol → several Ensembl IDs",
     "no_ensembl": "symbol without Ensembl ID", "not_1to1": "only 1:n or n:m orthologs",
     "no_ortholog": "no mouse ortholog", "duplicate_key": "key shared by several genes",
 }

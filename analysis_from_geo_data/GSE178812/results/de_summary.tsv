@@ -1,2 +1,2 @@
 contrast	design	samples	genes_tested	padj_cutoff	deg_criterion	deg_cutoff	lfc_cutoff	lfc_column	deg_up	deg_down	padj_only
-CHEM vs VEH	~group	6	15139	0.05	padj	0.05	0.5	log2FoldChange_shrunk	5	37	123
+CHEM vs VEH	~group	6	15138	0.05	padj	0.05	0.5	log2FoldChange_shrunk	5	37	123

@@ -17,7 +17,8 @@ settings in `scrna:` of `config.yaml`):
 - Input: the raw UMI counts deposited in GEO (cells × genes, gene symbols) and the authors' cell table
   (QC-filtered cells, no predicted doublets, sample, batch and cell type `MajorCellType`). The matrix has no
   barcodes; its row order is checked against the cell table (detected genes per cell vs `n_genes_by_counts`,
-  r = 0.99999).
+  r = 0.99999). Outdated symbols are replaced by the current `org.Mm.eg.db` symbol when the alias is unique
+  (`results/symbol_updates.csv`); the gene list also has 134 scanpy `-1` duplicate symbols, kept as they are.
 - **Choroid plexus and ependymal cells are left out.** Their share follows the dissection (choroid plexus
   2–38% of the cells of a sample) and a few choroid plexus genes (e.g. *Ttr*) would dominate the pseudobulk.
   `plots/cell_composition.png` shows the composition of every sample.
@@ -67,10 +68,10 @@ UMIs per sample:
 - **534 DEGs** at `padj < 0.05` and `|log2FC (apeglm)| > 0.5` (308 up, 226 down in CIS); 1,329 genes at
   `padj < 0.05`. Top genes: *Vwf*, *Depp1*, *Sult1a1*, *Adm*, *Cxcl12*, *Itgad* up; *Hist1h1e*, *Cryab*,
   *Shtn1*, *Map1b* down.
-- **GSEA:** 1,637 GO terms (1,077 up / 560 down in CIS) and 129 KEGG pathways (113 / 16) at `padj < 0.05`.
+- **GSEA:** 1,644 GO terms (1,078 up / 566 down in CIS) and 130 KEGG pathways (113 / 17) at `padj < 0.05`.
   Higher in CIS: blood vessel development and angiogenesis, extracellular space, cytosolic ribosome, HIF-1
   signaling; lower: synaptic membrane, synapse organization, axon, glutamatergic synapse.
-- STRING: 482 of the DEGs mapped, 313 edges (score ≥ 700).
+- STRING: 480 of the DEGs mapped, 313 edges (score ≥ 700).
 
 Caveats: the pseudobulk mixes cell types in the proportions captured. Endothelial cells are a larger share of the
 cells in CIS (9.6–14.7% vs 5.4–9.4% in PBS), so part of the vascular signal is composition. *Vwf* (4.8-fold),

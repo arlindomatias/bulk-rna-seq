@@ -53,6 +53,11 @@ The R scripts are shared with `bulk_rna_seq_tximport` and live in [`../../script
 
 ## Methods summary
 
+- **Gene symbols:** the deposited Excel table had 27 symbols turned into dates (Sept1–15, March1–11, Marc1/2,
+  Sep15). They are mapped back to genes when the date points to one gene (23: Septin1–14, Marchf3–11,
+  Selenof); the four rows of 1-Mar and 2-Mar (March1/Marc1 and March2/Marc2) cannot be told apart and are
+  dropped. Outdated symbols are then replaced by the current `org.Mm.eg.db` symbol when the alias is unique
+  (e.g. *Ctgf* → *Ccn2*). Every change is listed in `results/symbol_updates.csv`.
 - **Filtering:** genes with at least 10 counts in at least 3 samples are kept.
 - **Differential expression:** DESeq2 with design `~ group` (`VEH` as reference) and `fitType = "local"`. Contrast: **CHEM vs VEH**, so a positive log2 fold change means higher expression in CHEM. Differentially expressed genes (DEGs) are defined as `padj < 0.05` and `|log2FC| > 0.5` on the apeglm-shrunken log2FC (the rule shared by every project). Current result: 42 DEGs (5 up, 37 down in CHEM).
 - **GSEA:** genes are ranked by the DESeq2 Wald statistic. GO (BP, CC and MF) and KEGG (`mmu`) are tested with `clusterProfiler`, with Benjamini-Hochberg adjustment. A positive NES indicates enrichment in CHEM and a negative NES in VEH.

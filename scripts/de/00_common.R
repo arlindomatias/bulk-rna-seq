@@ -65,6 +65,69 @@ lfc_colour_scale <- function(name = paste0("log2FC (", trt_level, " vs ", ref_le
   scale_colour_gradient2(low = "#0066CC", mid = "grey90", high = "#CC0000", midpoint = 0, name = name)
 }
 
+# ---- Gene symbols of SYMBOL-identified tables (GEO count tables, scRNA gene lists) -----------------
+# The OrgDb of the project (config enrichment.orgdb), loaded on demand by the prepare scripts.
+project_orgdb <- function() {
+  suppressPackageStartupMessages(library(cfg$enrichment$orgdb, character.only = TRUE))
+  get(cfg$enrichment$orgdb)
+}
+
+# Excel turns symbols such as Sept3, March5 or Sep15 into dates, stored as day serial numbers ("44442").
+# Each serial is turned back into a gene when its candidate old names (Sept<d>/Sep<d> for September,
+# March<d>/Marc<d> for March, Dec<d> for December) all lead to one current symbol of the OrgDb (directly or
+# as an alias) and the date occurs once; the current symbol is used. A gene already present in the table
+# under its own symbol is not a candidate (Sep2 is an alias of Apoa1, which the table has). Dates shared by
+# two rows (March1 and Marc1 both became 1-Mar) or leading to different genes cannot be resolved: those rows
+# are dropped.
+# Returns the new symbols, a logical `drop` and a table of the changes.
+restore_excel_dates <- function(symbols, orgdb) {
+  idx <- which(grepl("^[0-9]{5}$", symbols))
+  if (!length(idx)) return(list(symbols = symbols, drop = rep(FALSE, length(symbols)), changes = NULL))
+  date <- as.Date(as.numeric(symbols[idx]), origin = "1899-12-30")
+  prefixes <- list("09" = c("Sept", "Sep"), "03" = c("March", "Marc"), "12" = "Dec")
+  current <- AnnotationDbi::keys(orgdb, keytype = "SYMBOL")
+  aliases <- AnnotationDbi::keys(orgdb, keytype = "ALIAS")
+  to_current <- function(name) {
+    if (name %in% current) return(name)
+    if (!name %in% aliases) return(character(0))
+    s <- suppressMessages(AnnotationDbi::select(orgdb, keys = name, keytype = "ALIAS", columns = "SYMBOL"))$SYMBOL
+    unique(s[!is.na(s)])
+  }
+  target <- Map(function(m, d) setdiff(unique(unlist(lapply(paste0(prefixes[[m]], d), to_current))), symbols),
+                format(date, "%m"), as.integer(format(date, "%d")))
+  label <- paste0(as.integer(format(date, "%d")), "-", month.abb[as.integer(format(date, "%m"))])
+  shared <- symbols[idx] %in% symbols[idx][duplicated(symbols[idx])]
+  ok <- lengths(target) == 1 & !shared
+  out <- symbols
+  out[idx[ok]] <- unlist(target[ok])
+  drop <- rep(FALSE, length(symbols))
+  drop[idx[!ok]] <- TRUE
+  changes <- data.frame(original = symbols[idx], new = ifelse(ok, vapply(target, `[`, "", 1), NA),
+                        reason = ifelse(ok, paste("Excel date", label, "-> gene symbol"),
+                                        paste("Excel date", label,
+                                              "shared by several genes or not resolvable: row dropped")))
+  list(symbols = out, drop = drop, changes = changes)
+}
+
+# Outdated symbols -> current official symbols, through the OrgDb ALIAS table. Only unambiguous updates:
+# the alias maps to one symbol, that symbol is not already in the table, and no other alias maps to it.
+update_symbols <- function(symbols, orgdb) {
+  current <- AnnotationDbi::keys(orgdb, keytype = "SYMBOL")
+  old <- intersect(unique(symbols[!is.na(symbols) & !symbols %in% current]),
+                   AnnotationDbi::keys(orgdb, keytype = "ALIAS"))
+  al <- suppressMessages(AnnotationDbi::select(orgdb, keys = old, keytype = "ALIAS", columns = "SYMBOL"))
+  al <- al[!is.na(al$SYMBOL), ]
+  al <- al[!al$ALIAS %in% al$ALIAS[duplicated(al$ALIAS)], ]
+  al <- al[!al$SYMBOL %in% symbols & !al$SYMBOL %in% al$SYMBOL[duplicated(al$SYMBOL)], ]
+  map <- setNames(al$SYMBOL, al$ALIAS)
+  out <- ifelse(symbols %in% names(map), map[symbols], symbols)
+  message("Symbols not current in ", cfg$enrichment$orgdb, ": ",
+          sum(!is.na(symbols) & !symbols %in% current), "; updated through a unique alias: ", length(map))
+  list(symbols = unname(out),
+       changes = data.frame(original = names(map), new = unname(map),
+                            reason = rep("outdated symbol -> current symbol (unique alias)", length(map))))
+}
+
 # Readable gene label: symbol, or the Ensembl ID when there is no symbol.
 gene_label <- function(symbol, gene_id) {
   ifelse(is.na(symbol) | symbol == "", gene_id, symbol)

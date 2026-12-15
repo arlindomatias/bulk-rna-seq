@@ -46,7 +46,9 @@ slightly (DESeq2 on counts, limma on log2(normalized + 1)) and the treatments di
 gene. Mouse genes use their own ID (GSE178812 symbols are mapped through `org.Mm.eg.db` when a symbol has
 exactly one Ensembl ID); rat genes use their 1:1 mouse ortholog (`ortholog_one2one`) from Ensembl Compara
 release 104, the release of the GSE236404 and GSE267844 rat IDs (rn6). Genes without a unique key (no 1:1 ortholog,
-ambiguous symbol, or a key shared by two genes of one dataset) are not matched. The `orthologs` rule
+ambiguous symbol, or a key shared by two genes of one dataset) are not matched. When the Compara mouse ID
+of a rat ortholog is in no mouse dataset (an older or alternative mouse gene ID, e.g. *Rps18*, *Fdps*), the rat gene
+is re-keyed to the mouse gene with the same symbol (`map_status` `ortholog_1to1_symbol`). The `orthologs` rule
 downloads the Compara tables once into `cache/compara/` (internet needed on the first run; delete the folder
 to refresh). Ensembl BioMart is not used: it did not answer in November 2026.
 `stat` is the DESeq2 Wald statistic or the limma moderated t (`stat_type`), so it is not on the same scale

@@ -50,6 +50,7 @@ rule prepare:
         counts="data/counts.csv",
         dds="data/dds_raw.rds",
         coldata="data/colData.csv",
+        symbol_updates="results/symbol_updates.csv",
     params:
         settings=settings("input", "geo", "samples", "groups", "exclude_samples", "covariates", "gene_id_type", "visium", "scrna", "seed"),
     conda:

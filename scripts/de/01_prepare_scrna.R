@@ -115,6 +115,12 @@ agg <- sparseMatrix(i = seq_along(grp), j = as.integer(grp), x = 1,
 counts <- as.matrix(m[, use] %*% agg)
 storage.mode(counts) <- "integer"
 
+# Outdated symbols -> current official symbols (results/symbol_updates.csv).
+upd <- update_symbols(rownames(counts), project_orgdb())
+rownames(counts) <- upd$symbols
+stopifnot(!anyDuplicated(rownames(counts)))
+write_csv(upd$changes, snakemake@output$symbol_updates)
+
 umi <- colSums(m)
 summary_tab <- samples |>
   rowwise() |>

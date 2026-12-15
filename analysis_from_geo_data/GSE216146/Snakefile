@@ -59,6 +59,7 @@ rule prepare:
         counts="data/pseudobulk_counts.csv",
         dds="data/dds_raw.rds",
         coldata="data/colData.csv",
+        symbol_updates="results/symbol_updates.csv",
         summary="results/pseudobulk_summary.csv",
         composition="results/cell_composition.csv",
         composition_plot="plots/cell_composition.png",

@@ -55,6 +55,20 @@ samples <- data.frame(
 samples <- samples[!is.na(samples$group), ]
 
 ### 3. Gene identifiers --------------------------------------------------------
+# Excel-date symbols back to gene names, then outdated symbols to current ones (results/symbol_updates.csv).
+orgdb <- project_orgdb()
+xl <- restore_excel_dates(counts_raw$SYMBOL, orgdb)
+if (!is.null(xl$changes)) {
+  message("Excel-date symbols: ", nrow(xl$changes), " (restored ", sum(!is.na(xl$changes$new)),
+          ", dropped ", sum(xl$drop), ")")
+  print(xl$changes)
+}
+counts_raw$SYMBOL <- xl$symbols
+counts_raw <- counts_raw[!xl$drop, ]
+upd <- update_symbols(counts_raw$SYMBOL, orgdb)
+counts_raw$SYMBOL <- upd$symbols
+write_csv(rbind(xl$changes, upd$changes), snakemake@output$symbol_updates)
+
 missing_symbols <- sum(is.na(counts_raw$SYMBOL) | counts_raw$SYMBOL == "")
 duplicated_symbols <- length(unique(counts_raw$SYMBOL[duplicated(counts_raw$SYMBOL)]))
 message("Missing symbols: ", missing_symbols, " | duplicated symbols: ", duplicated_symbols,

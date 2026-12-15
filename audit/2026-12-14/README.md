@@ -224,6 +224,10 @@ Stage 2 done (2026-12-15): one DEG rule everywhere (padj < 0.05, |log2FC| > 0.5 
 limma logFC), fallback removed, SRR33247678 excluded. DEGs: GSE295281 670 → 489, GSE178812 58 → 42,
 GSE216146 723 → 534, GSE325554 4 → 4, GSE236404 169 → 0 and GSE267844 65 → 0 (their former lists were the
 exploratory p < 0.01 fallback). Meta-analysis rerun: 29 → 26 meta DEGs (23 shared).
+Stage 3 done (2026-12-15): GSE178812 Excel-date symbols restored (23 of 27; the 4 rows of 1-Mar/2-Mar are
+ambiguous and dropped), outdated symbols updated through unique aliases in GSE178812 and GSE216146
+(`results/symbol_updates.csv`), GSE236404 exact duplicate rows dropped, rat orthologs with a stale Compara mouse
+ID re-keyed by symbol in the meta-analysis. DEG counts unchanged; meta DEGs unchanged (26).
 
 ## 7. Missing analyses worth doing
 

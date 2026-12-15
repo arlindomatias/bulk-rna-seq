@@ -60,8 +60,8 @@ comparable to the DESeq2 projects, although the cutoffs are the same.
 ## Methods summary
 
 - **Input:** the deposited table has 24,012 rows for 17,910 Ensembl gene IDs (several features for some
-  genes); rows that share a gene ID are summed. Values are on a common normalized scale (14.8–20.3 million
-  per sample).
+  genes); 20 rows that are exact copies (same gene ID and values) are dropped, then rows that share a gene ID
+  are summed. Values are on a common normalized scale (14.8–20.3 million per sample).
 - **Filtering:** genes with at least 10 normalized counts in at least 8 samples (the smallest group).
 - **Differential expression:** limma-trend, design `~ group` (`VEH` as reference). Contrast **DOX vs VEH**:
   a positive log2 fold change means higher expression in DOX. DEGs: `padj < 0.05` and `|log2FC| > 0.5`, the
@@ -75,15 +75,15 @@ comparable to the DESeq2 projects, although the cutoffs are the same.
 
 ## Results
 
-DOX vs VEH, 14,569 genes tested:
+DOX vs VEH, 14,568 genes tested:
 
 - **No DEGs.** No gene reaches `padj < 0.05` (smallest padj 0.16): within-group variability is high and the
   PCA does not separate the groups. 294 genes have an unadjusted p < 0.01, against about 146 expected by
   chance. The top-ranked genes (not significant) are in `results/top_table.csv`. STRING is skipped.
   (Until 2026-12-14 an exploratory p < 0.01 list of 169 genes was reported; it was dropped with the unified
   DEG rule.)
-- **GSEA** (independent of the DEG cutoff): 333 GO terms (114 enriched in DOX, 219 in VEH) and 27 KEGG
-  pathways (4 / 23) with `padj < 0.05`. Ribosome, oxidative phosphorylation and fatty-acid metabolism are lower
+- **GSEA** (independent of the DEG cutoff): 328 GO terms (112 enriched in DOX, 216 in VEH) and 29 KEGG
+  pathways (4 / 25) with `padj < 0.05`. Ribosome, oxidative phosphorylation and fatty-acid metabolism are lower
   in DOX; mRNA processing / splicing (spliceosome) are higher. Pathview maps: `rno03010` (ribosome),
   `rno05171` (coronavirus disease), `rno00190` (oxidative phosphorylation).
   **Caveat (audit 2026-12-14):** PC1 follows the mitochondrial read share, which differs between groups, and the

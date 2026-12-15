@@ -1,11 +1,11 @@
 from,to,combined_score
-Col1a1,Ctgf,860
+Col1a1,Ccn2,860
 Col1a1,Col1a2,999
-Ctgf,Col1a2,827
+Ccn2,Col1a2,827
 Col1a1,Fmod,797
 Ogn,Fmod,852
 Col1a1,Col3a1,999
-Ctgf,Col3a1,723
+Ccn2,Col3a1,723
 Col1a2,Col3a1,999
 Col1a1,Itga7,741
 Lamc2,Itga7,864

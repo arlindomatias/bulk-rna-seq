@@ -9,6 +9,7 @@
 #   symbol           symbol -> one Ensembl ID through the OrgDb (key species)
 #   alias            outdated symbol -> one Ensembl ID through the OrgDb aliases (key species)
 #   ortholog_1to1    1:1 ortholog of another species
+#   ortholog_1to1_symbol  1:1 ortholog whose Compara mouse ID is in no mouse dataset, re-keyed by symbol
 #   ambiguous_symbol symbol -> several Ensembl IDs
 #   no_ensembl       symbol without an Ensembl ID
 #   not_1to1         only one-to-many / many-to-many orthologs
@@ -112,6 +113,27 @@ map_one <- function(gse, d) {
 }
 
 gene_map <- bind_rows(Map(map_one, names(cfg$datasets), cfg$datasets))
+
+# Ortholog keys missing from every key-species dataset: the Compara release can point to an older or
+# alternative mouse gene ID than the one the mouse tables use (e.g. Rps18, Cdc34, Fdps), which split a gene
+# into two meta rows. Such a key is replaced by the key of the mouse gene with the same symbol, when that
+# symbol has exactly one key in the mouse datasets and the new key is not already used in the dataset.
+is_key_sp <- compara_name(gene_map$species) == key_species
+mouse_keys <- unique(gene_map$key[is_key_sp & !is.na(gene_map$key)])
+sym_key <- gene_map %>%
+  filter(is_key_sp, !is.na(key), map_status %in% c("ensembl", "symbol"), !is.na(SYMBOL), SYMBOL != "") %>%
+  distinct(SYMBOL, key) %>% group_by(SYMBOL) %>% filter(n() == 1) %>% ungroup()
+orphan <- which(!is_key_sp & gene_map$map_status == "ortholog_1to1" & !gene_map$key %in% mouse_keys &
+                  gene_map$SYMBOL %in% sym_key$SYMBOL)
+if (length(orphan)) {
+  new_key <- sym_key$key[match(gene_map$SYMBOL[orphan], sym_key$SYMBOL)]
+  clash <- mapply(function(ds, k) k %in% gene_map$key[gene_map$dataset == ds],
+                  gene_map$dataset[orphan], new_key)
+  gene_map$key[orphan[!clash]] <- new_key[!clash]
+  gene_map$map_status[orphan[!clash]] <- "ortholog_1to1_symbol"
+  message("Ortholog keys absent from the mouse datasets, re-keyed by symbol: ", sum(!clash),
+          " (", paste(head(gene_map$SYMBOL[orphan[!clash]], 20), collapse = ", "), ")")
+}
 
 # Symbol of the key gene, for display: from the key-species datasets, current symbols before aliases.
 key_sym <- gene_map %>%

@@ -72,8 +72,15 @@ vals <- as.matrix(expr_raw[, sample_ids])
 stopifnot(!anyNA(vals), !any(vals < 0))
 n_rows <- nrow(expr_raw)
 gene_ids <- expr_raw[[id_col]]
+# Rows repeated exactly (same gene ID and identical values in every sample) are copies, not separate
+# features: keep one before summing, otherwise their values would be doubled.
+copy <- duplicated(data.frame(gene_ids, vals))
+message("Exact duplicate rows removed: ", sum(copy))
+vals <- vals[!copy, , drop = FALSE]
+gene_ids <- gene_ids[!copy]
+row_symbols <- expr_raw[[sym_col]][!copy]
 expr <- rowsum(vals, group = gene_ids, reorder = TRUE)
-symbols <- expr_raw[[sym_col]][match(rownames(expr), gene_ids)]
+symbols <- row_symbols[match(rownames(expr), gene_ids)]
 message("Rows in the deposited table: ", n_rows, " -> genes: ", nrow(expr),
         " (", sum(duplicated(gene_ids)), " rows shared a gene ID and were summed)")
 message("Library sizes (sum of normalized values): ",
