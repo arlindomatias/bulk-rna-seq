@@ -26,7 +26,8 @@ tt <- as.data.frame(read_csv(snakemake@input$top_table, show_col_types = FALSE))
 deg_rule <- deg_criterion(tt)
 sig_col <- deg_rule$col
 tt_filtered <- tt[is_deg(tt, deg_rule), ]
-message("DEGs: ", nrow(tt_filtered), " (", sig_col, " < ", deg_rule$cut, ")")
+lfc_col <- deg_rule$lfc_col
+message("DEGs: ", nrow(tt_filtered), " (", sig_col, " < ", deg_rule$cut, ", |", lfc_col, "| > ", cfg$de$lfc, ")")
 
 # Figures made by this step are optional (written only when there is something to plot), so they are not
 # rule outputs: delete the previous run's copies first, otherwise report.py would embed stale figures.
@@ -50,7 +51,7 @@ save_plot <- function(path, expr, ...) {
 ### 1. Ranking for GSEA: Wald statistic -------------------------------------
 gene_list <- setNames(tt$stat, tt$gene_id)
 gene_list <- sort(gene_list[!is.na(gene_list)], decreasing = TRUE)
-fc_list   <- setNames(tt$log2FoldChange, tt$gene_id)[names(gene_list)]  # colors only
+fc_list   <- setNames(tt[[lfc_col]], tt$gene_id)[names(gene_list)]  # colors only (same LFC as the DEG rule)
 
 n_mapped <- sum(names(gene_list) %in% keys(orgdb, gene_id_type))
 message("Ranked genes: ", length(gene_list), " | in ", ecfg$orgdb, " (", gene_id_type, "): ", n_mapped)
@@ -285,7 +286,7 @@ if (length(hits) >= 2) {
   # PPI network (the image comes from the STRING server)
   tryCatch({
     # <figure name="rede_PPI">
-    colored <- string_db$add_diff_exp_color(mapped, logFcColStr = "log2FoldChange")
+    colored <- string_db$add_diff_exp_color(mapped, logFcColStr = lfc_col)
     payload <- string_db$post_payload(colored$STRING_id, colors = colored$color)
     png("plots/rede_PPI.png", width = 3000, height = 3000, res = 300)
     string_db$plot_network(hits, payload_id = payload)
@@ -300,7 +301,7 @@ if (length(hits) >= 2) {
   edges$to   <- mapped$SYMBOL[match(edges$to,   mapped$STRING_id)]
   edges <- edges[!duplicated(paste(pmin(edges$from, edges$to), pmax(edges$from, edges$to))), ]
   write_csv(edges, out$edges)
-  write_csv(mapped[, unique(c("SYMBOL", "gene_id", "log2FoldChange", "padj", sig_col))], out$nodes)
+  write_csv(mapped[, unique(c("SYMBOL", "gene_id", "log2FoldChange", lfc_col, "padj", sig_col))], out$nodes)
   message("Genes with at least one interaction: ",
           length(unique(c(edges$from, edges$to))), " of ", nrow(mapped))
 

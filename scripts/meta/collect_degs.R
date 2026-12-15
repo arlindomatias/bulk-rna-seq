@@ -1,8 +1,9 @@
 # ============================================================
 # Collect the DEGs of every DE project into one table (meta_analysis/results/all_degs.csv).
 # One row per gene per dataset where it is a DEG. The DEG criterion of each dataset is read from its
-# de_summary.tsv (deg_criterion = padj or pvalue, deg_cutoff, lfc_cutoff), so it matches the project's
-# own report. Missing identifiers are filled from the species OrgDb; several IDs are joined with ";".
+# de_summary.tsv (deg_criterion, deg_cutoff, lfc_cutoff and lfc_column: the apeglm log2FoldChange_shrunk for
+# DESeq2, log2FoldChange for limma), so it matches the project's own report. Missing identifiers are filled
+# from the species OrgDb; several IDs are joined with ";".
 # Genes are matched across datasets by `key` from results/gene_map.csv (mouse Ensembl ID; rat genes through
 # their 1:1 ortholog); genes without a key are never matched.
 # ============================================================
@@ -43,13 +44,14 @@ collect_one <- function(gse, d) {
   crit <- sm$deg_criterion[1]
   cut  <- sm$deg_cutoff[1]
   lfc  <- sm$lfc_cutoff[1]
-  stopifnot(crit %in% c("padj", "pvalue"))
+  lfc_col <- if ("lfc_column" %in% names(sm)) sm$lfc_column[1] else "log2FoldChange"
+  stopifnot(crit %in% c("padj", "pvalue"), lfc_col %in% names(tt))
 
   deg <- tt %>%
-    filter(!is.na(.data[[crit]]), .data[[crit]] < cut, abs(log2FoldChange) > lfc)
+    filter(!is.na(.data[[crit]]), .data[[crit]] < cut, !is.na(.data[[lfc_col]]), abs(.data[[lfc_col]]) > lfc)
 
-  n_up <- sum(deg$log2FoldChange > 0)
-  n_down <- sum(deg$log2FoldChange < 0)
+  n_up <- sum(deg[[lfc_col]] > 0)
+  n_down <- sum(deg[[lfc_col]] < 0)
   if (n_up != sm$deg_up[1] || n_down != sm$deg_down[1]) {
     stop(gse, ": DEG count (", n_up, "/", n_down, ") differs from de_summary.tsv (",
          sm$deg_up[1], "/", sm$deg_down[1], ")")
@@ -92,13 +94,14 @@ collect_one <- function(gse, d) {
     species        = d$species,
     contrast       = sm$contrast[1],
     method         = d$method,
-    direction      = ifelse(deg$log2FoldChange > 0, "up", "down"),
-    log2FoldChange = deg$log2FoldChange,
+    direction      = ifelse(deg[[lfc_col]] > 0, "up", "down"),
+    log2FoldChange = deg[[lfc_col]],          # the fold change of the DEG rule
+    lfc_column     = lfc_col,
     stat           = deg$stat,
     stat_type      = d$stat_type,
     pvalue         = deg$pvalue,
     padj           = deg$padj,
-    deg_criterion  = paste0(crit, " < ", cut, ", |log2FC| > ", lfc,
+    deg_criterion  = paste0(crit, " < ", cut, ", |", lfc_col, "| > ", lfc,
                             ifelse(crit == "pvalue", " (exploratory: no gene at FDR)", ""))
   )
 }

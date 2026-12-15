@@ -64,7 +64,6 @@ de:
   robust: true
   array_weights: false
   padj: 0.05          # DEG cutoff on padj
-  pvalue_fallback: 0.01  # used on the unadjusted p-value only when no gene has padj < padj (exploratory)
   lfc: 0.5            # minimum |log2FC| for a DEG
 
 plots:

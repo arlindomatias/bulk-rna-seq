@@ -40,9 +40,10 @@ tt <- tt[order(tt$padj, tt$pvalue), ]
 deg_rule <- deg_criterion(tt)
 sig_col <- deg_rule$col
 sig_cut <- deg_rule$cut
-if (sig_col == "pvalue") message("No gene with padj < ", padj_cut,
-                                 ": DEGs use the unadjusted p-value < ", sig_cut, " (exploratory)")
+lfc_col <- deg_rule$lfc_col
 tt_filtered <- tt[is_deg(tt, deg_rule), ]
+if (!nrow(tt_filtered)) message("No gene with padj < ", padj_cut, " and |", lfc_col, "| > ", lfc_cut,
+                                ": no DEGs")
 
 write_csv(tt, out$top_table)
 
@@ -55,8 +56,9 @@ de_summary <- tibble(
   deg_criterion = sig_col,
   deg_cutoff    = sig_cut,
   lfc_cutoff   = lfc_cut,
-  deg_up   = sum(tt_filtered$log2FoldChange > 0),
-  deg_down = sum(tt_filtered$log2FoldChange < 0),
+  lfc_column   = lfc_col,
+  deg_up   = sum(tt_filtered[[lfc_col]] > 0),
+  deg_down = sum(tt_filtered[[lfc_col]] < 0),
   padj_only = sum(tt$padj < padj_cut, na.rm = TRUE)
 )
 write_tsv(de_summary, out$summary)
@@ -140,19 +142,18 @@ if (!length(markers)) {
 
 # <figure name="volcano">
 # Volcano plot
-keyvals <- ifelse(tt[[sig_col]] < sig_cut & tt$log2FoldChange >  lfc_cut, "#CC0000",
-                  ifelse(tt[[sig_col]] < sig_cut & tt$log2FoldChange < -lfc_cut, "#3399FF", "gray"))
-keyvals[is.na(keyvals)] <- "gray"
+# Colors = the DEG set; x = the fold change used by the DEG rule, so the dashed lines match it.
+deg_v <- is_deg(tt, deg_rule)
+keyvals <- ifelse(deg_v & tt[[lfc_col]] > 0, "#CC0000", ifelse(deg_v & tt[[lfc_col]] < 0, "#3399FF", "gray"))
 names(keyvals) <- ifelse(keyvals == "#CC0000", "Up",
                          ifelse(keyvals == "#3399FF", "Down", "NS"))
 
 vp <- EnhancedVolcano(tt,
                       lab = tt$label,
-                      x = "log2FoldChange",
+                      x = lfc_col,
                       y = sig_col,
-                      xlab = bquote(~Log[2]~ "fold change"),
-                      ylab = if (sig_col == "padj") bquote(~-Log[10]~ "FDR") else
-                        bquote(~-Log[10]~ "p-value (unadjusted)"),
+                      xlab = bquote(~Log[2]~ "fold change (apeglm)"),
+                      ylab = bquote(~-Log[10]~ "FDR"),
                       title = cfg$title,
                       subtitle = paste(trt_level, "vs", ref_level),
                       caption = paste("Total genes:", nrow(tt)),
@@ -174,11 +175,11 @@ ggsave(out$volcano, plot = vp, width = 8, height = 7, units = "in", dpi = 300)
 # Heatmap: top genes by FDR (DEGs first; capped so the plot stays legible)
 n_max <- cfg$plots$heatmap_max_genes
 hm_genes <- head(tt_filtered$gene_id, n_max)
-hm_title <- paste0("Top ", length(hm_genes), " of ", nrow(tt_filtered), " DEGs",
-                   if (sig_col == "pvalue") paste0(" (unadjusted p < ", sig_cut, ")") else "")
+hm_title <- paste0("Top ", length(hm_genes), " of ", nrow(tt_filtered), " DEGs")
 if (length(hm_genes) < 2) {
   hm_genes <- head(tt$gene_id[!is.na(tt$padj)], n_max)
-  hm_title <- paste0("No DEGs: top ", length(hm_genes), " genes by FDR")
+  hm_title <- paste0("No DEGs at FDR < ", padj_cut, ": top ", length(hm_genes),
+                     " genes by p-value (not significant)")
 }
 hm_mat <- assay(vsd)[hm_genes, , drop = FALSE]
 rownames(hm_mat) <- tt$label[match(hm_genes, tt$gene_id)]
@@ -239,7 +240,7 @@ dev.off()
 # MA plot (shrunken log2FC); colors = the DEG set (same rule as the DEG table and the volcano).
 ma_df <- tt[tt$baseMean > 0, ]
 deg_ma <- is_deg(ma_df, deg_rule)
-ma_df$sig <- factor(ifelse(!deg_ma, "ns", ifelse(ma_df$log2FoldChange > 0, "Up", "Down")),
+ma_df$sig <- factor(ifelse(!deg_ma, "ns", ifelse(ma_df[[lfc_col]] > 0, "Up", "Down")),
                     levels = c("Up", "Down", "ns"))
 ma_df <- ma_df[order(ma_df$sig != "ns"), ]   # DEGs drawn on top
 n_out <- sum(abs(ma_df$log2FoldChange_shrunk) > 3, na.rm = TRUE)

@@ -37,8 +37,10 @@ groups:
 # Warning: in GSE295281 cage/batch (first digit of mouse_id) is nested in group and cannot be used.
 covariates: []
 
-# Sample ids removed from the analysis. E.g. [SRR33247678]
-exclude_samples: []
+# Sample ids removed from the analysis.
+# SRR33247678 (Saline, mouse 300): no Xist and no Y-chromosome genes, single-X dosage of X-escape genes;
+# probably a 39,X (XO) female. Excluded by user decision (2026-12-14, audit AUD-31).
+exclude_samples: [SRR33247678]
 
 filter:
   min_count: 10
@@ -47,8 +49,7 @@ filter:
 de:
   fit_type: local
   padj: 0.05          # also the `alpha` of DESeq2 results() (independent filtering)
-  pvalue_fallback: 0.01  # used on the unadjusted p-value only when no gene has padj < padj (exploratory)
-  lfc: 0.5            # minimum |log2FC| for a DEG
+  lfc: 0.5            # minimum |log2FC| for a DEG (apeglm-shrunken log2FC; magnitude filter, not tested)
 
 plots:
   heatmap_max_genes: 50

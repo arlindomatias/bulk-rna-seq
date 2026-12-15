@@ -15,7 +15,9 @@ their overlap between datasets.
 
 Nothing is refitted here: the workflow reads each project's `results/top_table.csv` and
 `results/de_summary.tsv` and applies the same DEG rule as that project (`deg_criterion`, `deg_cutoff`,
-`lfc_cutoff`; GSE236404 and GSE267844 use the exploratory unadjusted `p < 0.01` because no gene passes the FDR). The run
+`lfc_cutoff`, `lfc_column`: padj < 0.05 and |log2FC| > 0.5 on the apeglm-shrunken log2FC for DESeq2 and the limma
+logFC for limma; GSE236404 and GSE267844 have no DEGs). The meta-analysis itself uses the unshrunk log2FC and its
+SE of every tested gene. The run
 stops if the DEG counts differ from `de_summary.tsv`. Rerun the DE projects first when their results change.
 
 ## Outputs

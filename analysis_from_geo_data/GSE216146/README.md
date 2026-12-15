@@ -64,13 +64,13 @@ CIS vs PBS, 14,789 genes tested (≥ 10 pseudobulk counts in ≥ 3 samples), 965
 UMIs per sample:
 
 - The groups separate on the PCA; PC2 follows the batch (D20 vs D21).
-- **723 DEGs** at `padj < 0.05` and `|log2FC| > 0.5` (413 up, 310 down in CIS); 1,329 genes at `padj < 0.05`.
-  Top genes: *Vwf*, *Depp1*, *Sult1a1*, *Adm*, *Cxcl12*, *Itgad* up; *Hist1h1e*, *Cryab*, *Shtn1*, *Map1b*
-  down.
+- **534 DEGs** at `padj < 0.05` and `|log2FC (apeglm)| > 0.5` (308 up, 226 down in CIS); 1,329 genes at
+  `padj < 0.05`. Top genes: *Vwf*, *Depp1*, *Sult1a1*, *Adm*, *Cxcl12*, *Itgad* up; *Hist1h1e*, *Cryab*,
+  *Shtn1*, *Map1b* down.
 - **GSEA:** 1,637 GO terms (1,077 up / 560 down in CIS) and 129 KEGG pathways (113 / 16) at `padj < 0.05`.
   Higher in CIS: blood vessel development and angiogenesis, extracellular space, cytosolic ribosome, HIF-1
   signaling; lower: synaptic membrane, synapse organization, axon, glutamatergic synapse.
-- STRING: 667 of the DEGs mapped, 493 edges (score ≥ 700).
+- STRING: 482 of the DEGs mapped, 313 edges (score ≥ 700).
 
 Caveats: the pseudobulk mixes cell types in the proportions captured. Endothelial cells are a larger share of the
 cells in CIS (9.6–14.7% vs 5.4–9.4% in PBS), so part of the vascular signal is composition. *Vwf* (4.8-fold),

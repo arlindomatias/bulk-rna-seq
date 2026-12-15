@@ -1,5 +1,5 @@
 # Datasets whose DEGs are collected into results/all_degs.csv.
-# The DEG criterion (padj or the unadjusted-p fallback, and the |log2FC| cutoff) is read from each
+# The DEG criterion (padj, the |log2FC| cutoff and its fold-change column) is read from each
 # project's results/de_summary.tsv, so it always matches what that project reports.
 datasets:
   GSE295281:

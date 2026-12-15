@@ -54,7 +54,7 @@ The R scripts are shared with `bulk_rna_seq_tximport` and live in [`../../script
 ## Methods summary
 
 - **Filtering:** genes with at least 10 counts in at least 3 samples are kept.
-- **Differential expression:** DESeq2 with design `~ group` (`VEH` as reference) and `fitType = "local"`. Contrast: **CHEM vs VEH**, so a positive log2 fold change means higher expression in CHEM. Differentially expressed genes (DEGs) are defined as `padj < 0.05` and `|log2FC| > 0.5`.
+- **Differential expression:** DESeq2 with design `~ group` (`VEH` as reference) and `fitType = "local"`. Contrast: **CHEM vs VEH**, so a positive log2 fold change means higher expression in CHEM. Differentially expressed genes (DEGs) are defined as `padj < 0.05` and `|log2FC| > 0.5` on the apeglm-shrunken log2FC (the rule shared by every project). Current result: 42 DEGs (5 up, 37 down in CHEM).
 - **GSEA:** genes are ranked by the DESeq2 Wald statistic. GO (BP, CC and MF) and KEGG (`mmu`) are tested with `clusterProfiler`, with Benjamini-Hochberg adjustment. A positive NES indicates enrichment in CHEM and a negative NES in VEH.
 - **STRING:** DEGs are mapped to STRING v12.0 (mouse, taxon 10090, combined score >= 700). Functional enrichment uses all tested genes as the background. Literature (`PMID`) and network-neighbor categories are excluded from the significant-term tables.
 - **Reproducibility:** a fixed random seed (`seed` in `config.yaml`) is passed to the GSEA permutations, and the R/package versions are pinned in `envs/rna-seq.linux-64.pin.txt`.

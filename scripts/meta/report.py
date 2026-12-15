@@ -50,7 +50,7 @@ rows = []
 links = []
 for name, d in ds.items():
     s = summaries[name]
-    crit = f"{s['deg_criterion']} < {s['deg_cutoff']}, |log2FC| > {s['lfc_cutoff']}"
+    crit = f"{s['deg_criterion']} < {s['deg_cutoff']}, |{s.get('lfc_column', 'log2FoldChange')}| > {s['lfc_cutoff']}"
     rows.append({"dataset": name, "design": d["description"], "species": d["species"],
                  "method": d["method"], "contrast": s["contrast"], "samples": int(s["samples"]),
                  "genes tested": int(s["genes_tested"]), "DEG criterion": crit,
@@ -83,7 +83,8 @@ two datasets has two rows. Columns:
   `org.Mm.eg.db` / `org.Rn.eg.db`. Several IDs for one gene are joined with `;`.
   {n_no_entrez} rows have no Entrez ID and {n_no_ens} have no Ensembl ID.
 * `dataset`, `species`, `contrast`, `method`, `deg_criterion`.
-* `direction`, `log2FoldChange` (positive = higher in the treated group), `stat`, `stat_type`
+* `direction`, `log2FoldChange` (the fold change of the DEG rule, `lfc_column`: apeglm-shrunken for DESeq2,
+  limma logFC for limma; positive = higher in the treated group), `stat`, `stat_type`
   (DESeq2 Wald statistic or limma moderated t), `pvalue`, `padj`.
 * `key`, `key_symbol`: the cross-dataset gene key (mouse Ensembl ID and its symbol; see below).
 * `n_datasets`, `datasets`: in how many and which datasets the gene is a DEG, matched by `key`.

@@ -173,9 +173,11 @@ Hippocampus of 12-week-old female C57BL/6J mice, one month after AC-T chemothera
 cyclophosphamide, then paclitaxel) or saline (GEO GSE295281, PMID 41519984). Paired-end RNA-seq, NextSeq 2000.
 """,
         notes="""
-> **Sample SRR33247678 (Saline, mouse 300).** It has almost no *Xist* (15 counts vs 14,000–25,000 in the
-> other females) and no Y-chromosome genes. See the [marker genes](#marker-genes) plot. The sample is kept in this
-> run (`exclude_samples: []` in `config.yaml`). If it is excluded, both versions should be reported.
+> **Sample SRR33247678 (Saline, mouse 300) is excluded** (`exclude_samples` in `config.yaml`; decision of
+> 2026-12-14). It has almost no *Xist* and no Y-chromosome genes, and X-escape genes at single-X dosage: it is
+> probably a 39,X (XO) female, a sporadic aneuploidy with its own effects on the brain. Its expression is in the
+> upstream [`raw_reads_processing`](../../raw_reads_processing/reports/report.html) report. The analysis
+> therefore compares 5 saline with 5 AC-T samples (the 11 runs of the SRA project minus this one).
 >
 > **Cage/batch** (first digit of `mouse_id`) is nested in group, so it cannot be used as a covariate.
 """,

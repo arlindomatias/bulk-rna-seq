@@ -220,6 +220,10 @@ Pushes happen at the end of each verified stage.
 `de_summary.tsv` is identical to before; STRING edges are halved (AUD-06); GSEA term counts moved only because the
 config seed now really controls the permutations (e.g. GSE295281 GO 1,064 → 1,174; GSE216146 1,528 → 1,637),
 which itself illustrates the instability of preranked GSEA p-values near the cut-off (AUD-02).
+Stage 2 done (2026-12-15): one DEG rule everywhere (padj < 0.05, |log2FC| > 0.5 on the apeglm LFC for DESeq2 /
+limma logFC), fallback removed, SRR33247678 excluded. DEGs: GSE295281 670 → 489, GSE178812 58 → 42,
+GSE216146 723 → 534, GSE325554 4 → 4, GSE236404 169 → 0 and GSE267844 65 → 0 (their former lists were the
+exploratory p < 0.01 fallback). Meta-analysis rerun: 29 → 26 meta DEGs (23 shared).
 
 ## 7. Missing analyses worth doing
 

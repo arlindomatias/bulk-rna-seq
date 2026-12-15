@@ -44,13 +44,13 @@ nodes = read_csv(inp.nodes)
 edges = read_csv(inp.edges)
 
 tested = len(tt)  # every gene in top_table was tested (padj is NA after independent filtering)
-# Same rule as deg_criterion() in 00_common.R: padj, or the unadjusted p-value when no gene has padj < cutoff.
-fallback = not bool((tt["padj"] < padj_cut).any())
-sig_col = "pvalue" if fallback else "padj"
-sig_cut = float(cfg.get("de", {}).get("pvalue_fallback", 0.01)) if fallback else padj_cut
-deg = tt[(tt[sig_col] < sig_cut) & (tt["log2FoldChange"].abs() > lfc_cut)]
-up = deg[deg["log2FoldChange"] > 0]
-down = deg[deg["log2FoldChange"] < 0]
+# Same rule as deg_criterion() in 00_common.R: padj < cutoff and |log2FC| > cutoff, with the apeglm-shrunken
+# fold change for DESeq2 and the limma logFC for limma. No fallback: no gene at padj < cutoff = no DEGs.
+lfc_col = "log2FoldChange" if limma else "log2FoldChange_shrunk"
+lfc_text = "log2FC" if limma else "log2FC (apeglm)"
+deg = tt[(tt["padj"] < padj_cut) & (tt[lfc_col].abs() > lfc_cut)]
+up = deg[deg[lfc_col] > 0]
+down = deg[deg[lfc_col] < 0]
 padj_only = int((tt["padj"] < padj_cut).sum())
 
 
@@ -63,12 +63,11 @@ string_sig = sig(string, "fdr")
 groups = coldata["group"].value_counts() if "group" in coldata else pd.Series(dtype=int)
 
 r = Report(prm.title, subtitle=prm.subtitle, code_files=list(inp.code))
-deg_kind = f" (unadjusted p < {sig_cut:g})" if fallback else ""
 r.kpis([
     (len(coldata), "samples"),
     (f"{tested:,}", "genes tested"),
-    (f"{len(up):,}", f"up in {trt}{deg_kind}"),
-    (f"{len(down):,}", f"down in {trt}{deg_kind}"),
+    (f"{len(up):,}", f"up in {trt}"),
+    (f"{len(down):,}", f"down in {trt}"),
     (f"{len(go_sig):,} / {len(kegg_sig):,}", "GSEA terms GO / KEGG (padj < 0.05)"),
     (f"{len(nodes):,}", "DEGs mapped to STRING"),
 ])
@@ -96,8 +95,8 @@ Shared settings:
 
 * **Filter:** {prm.filter_text}
 * **{model_name}:** {model_text}, {ref} as reference. Positive log2FC = higher in **{trt}**.
-  DEGs: `padj < {padj_cut}` and `|log2FC| > {lfc_cut}`; if no gene has `padj < {padj_cut}`, the unadjusted
-  `pvalue < {cfg.get("de", {}).get("pvalue_fallback", 0.01):g}` is used instead (exploratory).
+  DEGs: `padj < {padj_cut}` and `|{lfc_text}| > {lfc_cut}`, the same rule in every project of the repository.
+  The fold-change cut is a magnitude filter, not a tested hypothesis.
 * **GSEA:** genes ranked by the {rank_stat}; GO (BP, CC, MF) and KEGG (`{kegg_org}`) with clusterProfiler,
   Benjamini-Hochberg adjustment, fixed seed. Positive NES = enriched in {trt}.
 * **STRING:** v{ecfg.get("string_version")}, *{species}*, combined score ≥ {ecfg.get("string_score")}, all tested
@@ -155,30 +154,32 @@ else:
 
 # ---------------------------------------------------------------- DE
 r.h2("Differential expression")
-if fallback:
-    n_p = int((tt["pvalue"] < sig_cut).sum())
+if not len(deg):
+    n_p01 = int((tt["pvalue"] < 0.01).sum())
     r.md(f"""
-> **No gene reaches `padj < {padj_cut}`** (smallest padj: {tt["padj"].min():.3g}). The DEGs below, the
-> volcano/MA/heatmap colors and the STRING analysis therefore use the **unadjusted p-value**
-> (`pvalue < {sig_cut:g}` and `|log2FC| > {lfc_cut}`): **{len(deg):,} genes**, {len(up):,} up and
-> {len(down):,} down in {trt}. With {tested:,} tests, about {round(sig_cut * tested):,} genes are expected
-> below p = {sig_cut:g} by chance alone ({n_p:,} observed, without the fold-change cutoff), so this list is
-> exploratory and contains many false positives. GSEA does not depend on this cutoff.
+> **No differentially expressed genes.** {tested:,} genes were tested and none reaches `padj < {padj_cut}`
+> with `|{lfc_text}| > {lfc_cut}` (smallest padj: {tt["padj"].min():.3g}; {padj_only:,} genes at
+> `padj < {padj_cut}` without the fold-change cut). For reference, {n_p01:,} genes have an unadjusted
+> p < 0.01, against about {round(0.01 * tested):,} expected by chance. With the sample size of this dataset the
+> test cannot separate gene-level changes from noise, which is not the same as showing that there is no
+> effect. The heatmap shows the top-ranked genes only for orientation, the STRING analysis is skipped, and
+> GSEA (below) uses the full ranking, not a DEG list.
 """)
 else:
     r.md(f"""
-{tested:,} genes were tested. **{len(deg):,} genes** pass `padj < {padj_cut}` and `|log2FC| > {lfc_cut}`:
+{tested:,} genes were tested. **{len(deg):,} genes** pass `padj < {padj_cut}` and `|{lfc_text}| > {lfc_cut}`:
 **{len(up):,} up** and **{len(down):,} down** in {trt}. Without the fold-change cutoff,
 {padj_only:,} genes have `padj < {padj_cut}`.
 """)
-r.figure(f"{P}/volcano.png", "Volcano plot: log2 fold change vs "
-         + ("unadjusted p-value." if fallback else "adjusted p-value."), optional=True)
+r.figure(f"{P}/volcano.png", f"Volcano plot: {lfc_text} vs adjusted p-value; colors = DEGs.", optional=True)
 if limma:
     r.figure(f"{P}/MAplot.png", "MA plot: average log2 expression vs log2 fold change.", optional=True)
-    r.figure(f"{P}/heatmap.png", f"Top genes by FDR, row-scaled log2 {value_name}.", optional=True)
+    r.figure(f"{P}/heatmap.png", ("DEGs" if len(deg) else "Top-ranked genes (none significant)")
+             + f", row z-scores of log2 {value_name}.", optional=True)
 else:
     r.figure(f"{P}/MAplot.png", "MA plot: mean expression vs shrunken log2 fold change.", optional=True)
-    r.figure(f"{P}/heatmap.png", "Top genes by FDR, scaled VST counts.", optional=True)
+    r.figure(f"{P}/heatmap.png", ("DEGs" if len(deg) else "Top-ranked genes (none significant)")
+             + ", row z-scores of VST counts.", optional=True)
 r.h3("P-value diagnostics")
 r.md("Under the null hypothesis unadjusted p-values are uniform: the histogram is flat at the dashed line, "
      "and true effects add a peak near zero. A QQ plot that follows the diagonal for most genes and lifts "
@@ -190,9 +191,13 @@ r.figure(f"{P}/QQPlot.png", "QQ plot of p-values.", width="60%", optional=True)
 r.h3("Top genes")
 gene_col = "SYMBOL"
 cols = [c for c in ["gene_id", gene_col, "baseMean", "log2FoldChange", "log2FoldChange_shrunk",
-                    "pvalue" if fallback else None, "padj"] if c in tt]
-r.table(up.sort_values(sig_col)[cols], f"Top up-regulated genes in {trt} (by {sig_col}).", max_rows=15)
-r.table(down.sort_values(sig_col)[cols], f"Top down-regulated genes in {trt} (by {sig_col}).", max_rows=15)
+                    "pvalue", "padj"] if c in tt]
+if len(deg):
+    r.table(up.sort_values("padj")[cols], f"Top up-regulated genes in {trt} (by padj).", max_rows=15)
+    r.table(down.sort_values("padj")[cols], f"Top down-regulated genes in {trt} (by padj).", max_rows=15)
+else:
+    r.table(tt.sort_values("pvalue")[cols], "Top-ranked genes by unadjusted p-value (none is significant).",
+            max_rows=15)
 r.md("The full table is `results/top_table.csv`.")
 
 # ---------------------------------------------------------------- GSEA
@@ -253,26 +258,31 @@ if pv:
 
 # ---------------------------------------------------------------- STRING
 r.h2("Protein-protein interactions (STRING)")
-linked = len(set(edges["from"]).union(edges["to"])) if len(edges) else 0
-r.md(f"""
-The {len(deg):,} DEGs{deg_kind} were mapped to STRING: **{len(nodes):,}** proteins were found, **{linked:,}** of them with at
+if len(deg) < 2:
+    r.md(f"Skipped: STRING needs at least two DEGs and this dataset has {len(deg)}.")
+else:
+    linked = len(set(edges["from"]).union(edges["to"])) if len(edges) else 0
+    r.md(f"""
+The {len(deg):,} DEGs were mapped to STRING: **{len(nodes):,}** proteins were found, **{linked:,}** of them with at
 least one interaction (**{len(edges):,}** edges, score ≥ {ecfg.get("string_score")}). Edge and node tables for Cytoscape are
 `results/edges_PPI.csv` and `results/nodes_PPI.csv`.
 """)
-r.figure(f"{P}/rede_PPI.png", "STRING network of the DEGs (image from the STRING server).", width="85%", optional=True)
-r.h3("STRING functional enrichment")
-r.md("Over-representation of the DEGs against all tested genes (FDR < 0.05).")
-r.figure(f"{P}/enrichment_combined.png", "Top terms per category (−log10 FDR).", optional=True)
-r.figure(f"{P}/reactome.png", "Reactome pathways.", optional=True, code=["plot_enrichment", "reactome"])
-r.figure(f"{P}/wikipathways.png", "WikiPathways.", optional=True, code=["plot_enrichment", "reactome"])
-if len(string_sig):
-    cnt = string_sig["category"].value_counts().rename_axis("category").reset_index(name="terms (FDR < 0.05)")
-    r.table(cnt, "Significant STRING terms per category.")
-    keep = ["Process", "KEGG", "RCTM", "WikiPathways", "MPO"]
-    top_s = (string_sig[string_sig["category"].isin(keep)].sort_values("fdr")
-             .groupby("category", sort=False).head(5))
-    r.table(top_s[["category", "term", "description", "number_of_genes", "fdr"]],
-            "Top 5 terms per category.")
+    r.figure(f"{P}/rede_PPI.png", "STRING network of the DEGs (image from the STRING server).", width="85%", optional=True)
+    r.h3("STRING functional enrichment")
+    r.md("Over-representation of the DEGs against all tested genes (FDR < 0.05).")
+    r.figure(f"{P}/enrichment_combined.png", "Top terms per category (−log10 FDR).", optional=True)
+    r.figure(f"{P}/reactome.png", "Reactome pathways.", optional=True, code=["plot_enrichment", "reactome"])
+    r.figure(f"{P}/wikipathways.png", "WikiPathways.", optional=True, code=["plot_enrichment", "reactome"])
+    if len(string_sig):
+        cnt = string_sig["category"].value_counts().rename_axis("category").reset_index(name="terms (FDR < 0.05)")
+        r.table(cnt, "Significant STRING terms per category.")
+        keep = ["Process", "KEGG", "RCTM", "WikiPathways", "MPO"]
+        top_s = (string_sig[string_sig["category"].isin(keep)].sort_values("fdr")
+                 .groupby("category", sort=False).head(5))
+        r.table(top_s[["category", "term", "description", "number_of_genes", "fdr"]],
+                "Top 5 terms per category.")
+    else:
+        r.md("No STRING term reaches FDR < 0.05.")
 
 # ---------------------------------------------------------------- appendix
 r.appendix(

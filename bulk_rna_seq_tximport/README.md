@@ -58,8 +58,8 @@ a separate checkout or working directory per dataset.
 
 - **Filtering:** genes with ≥ 10 counts in at least as many samples as the smallest group (5).
 - **Differential expression:** DESeq2, design `~ group` with the reference group from `config.yaml`,
-  `fitType = "local"`. DEGs: `padj < 0.05` and `|log2FC| > 0.5`. `top_table.csv` also has the apeglm-shrunken
-  log2FC (used in the MA plot).
+  `fitType = "local"`. DEGs: `padj < 0.05` and `|log2FC| > 0.5` on the apeglm-shrunken log2FC
+  (`log2FoldChange_shrunk` in `top_table.csv`), the rule shared by every project; `log2FoldChange` is the MLE.
 - **GSEA:** genes ranked by the Wald statistic; GO (BP, CC, MF) and KEGG with `clusterProfiler`,
   BH adjustment, fixed seed. Positive NES = enriched in the treatment group.
 - **STRING:** v12.0, mouse, combined score ≥ 700; one gene per symbol (lowest padj); background = all tested genes.
@@ -69,9 +69,14 @@ a separate checkout or working directory per dataset.
 - The first digit of the mouse ID (2/3 = saline, 5/6 = AC-T) matches the `ACTGolgi_N` suffix in the GEO count
   matrix: probably cage or processing batch. It is **nested within the group**, so it cannot be added as a
   covariate.
-- SRR33247678 (saline, mouse 300) has almost no *Xist*, although all mice are female and no Y-linked gene is
-  expressed. Check `plots/marker_genes.png`, `plots/pca_vst.png` and `plots/sample_distances.png`; it can be
-  removed with `exclude_samples` in a sensitivity analysis.
+- **SRR33247678 (saline, mouse 300) is excluded** (`exclude_samples`, decision of 2026-12-14): it has almost no
+  *Xist*, no Y-linked gene and single-X dosage of X-escape genes, so it is probably a 39,X (XO) female. The model
+  compares 5 saline with 5 AC-T samples. Result: 489 DEGs (194 up, 295 down in AC-T).
+- **Tissue composition (audit 2026-12-14, AUD-01):** thalamic/diencephalic marker genes (*Tcf7l2*, *Shox2*,
+  *Gbx2*, *Prkcd*, *Zic1*) are higher in every saline sample, and the down DEGs co-vary with them even within
+  the saline group. The DEG list therefore largely reflects what tissue the hippocampal punch contains; whether
+  the group difference comes from dissection or from treatment-related tissue loss cannot be decided from these
+  data. A marker-QC step and a covariate-adjusted sensitivity model are planned (audit stage 4).
 
 ## Data
 

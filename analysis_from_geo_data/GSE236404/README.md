@@ -64,12 +64,12 @@ comparable to the DESeq2 projects, although the cutoffs are the same.
   per sample).
 - **Filtering:** genes with at least 10 normalized counts in at least 8 samples (the smallest group).
 - **Differential expression:** limma-trend, design `~ group` (`VEH` as reference). Contrast **DOX vs VEH**:
-  a positive log2 fold change means higher expression in DOX. DEGs: `padj < 0.05` and `|log2FC| > 0.5`;
-  when no gene has `padj < 0.05`, the unadjusted `p < 0.01` (`de.pvalue_fallback`) is used instead (exploratory).
+  a positive log2 fold change means higher expression in DOX. DEGs: `padj < 0.05` and `|log2FC| > 0.5`, the
+  same rule in every project of the repository (no unadjusted-p fallback since 2026-12-14).
 - **GSEA:** genes ranked by the limma moderated t statistic. GO (BP, CC, MF; Ensembl IDs, `org.Rn.eg.db`)
   and KEGG (`rno`, cached annotation) with `clusterProfiler`, Benjamini-Hochberg adjustment and a fixed seed.
 - **STRING:** v12.0, *Rattus norvegicus* (taxon 10116), combined score ≥ 700, all tested genes as background.
-  Only run when at least 2 DEGs map to STRING (here: the exploratory p < 0.01 DEGs).
+  Only run when there are at least 2 DEGs (not the case here).
 - **Reproducibility:** fixed seed (`seed` in `config.yaml`); R/package versions pinned in
   `envs/limma.linux-64.pin.txt`.
 
@@ -77,17 +77,18 @@ comparable to the DESeq2 projects, although the cutoffs are the same.
 
 DOX vs VEH, 14,569 genes tested:
 
-- **No gene reaches `padj < 0.05`** (smallest padj 0.16): within-group variability is high and the PCA does
-  not separate the groups. Following the repository rule, the DEGs therefore use the **unadjusted
-  `p < 0.01`** (and `|log2FC| > 0.5`): **169 exploratory DEGs** (49 up, 120 down in DOX). About 146 genes are
-  expected below p = 0.01 by chance (294 observed without the fold-change cutoff), so many are false
-  positives. Top genes: *Slc35d3*, *Hhatl*, *Fcrl2*, *Ttc23*, *Dcst1*, *Dbp*, *Gfap*, *Fn1*, *Col3a1*.
-- **STRING:** 163 of the 169 DEGs mapped, 42 with at least one interaction (42 edges); enriched terms are
-  mostly secreted / extracellular-region proteins and response to lipid.
+- **No DEGs.** No gene reaches `padj < 0.05` (smallest padj 0.16): within-group variability is high and the
+  PCA does not separate the groups. 294 genes have an unadjusted p < 0.01, against about 146 expected by
+  chance. The top-ranked genes (not significant) are in `results/top_table.csv`. STRING is skipped.
+  (Until 2026-12-14 an exploratory p < 0.01 list of 169 genes was reported; it was dropped with the unified
+  DEG rule.)
 - **GSEA** (independent of the DEG cutoff): 333 GO terms (114 enriched in DOX, 219 in VEH) and 27 KEGG
   pathways (4 / 23) with `padj < 0.05`. Ribosome, oxidative phosphorylation and fatty-acid metabolism are lower
   in DOX; mRNA processing / splicing (spliceosome) are higher. Pathview maps: `rno03010` (ribosome),
   `rno05171` (coronavirus disease), `rno00190` (oxidative phosphorylation).
+  **Caveat (audit 2026-12-14):** PC1 follows the mitochondrial read share, which differs between groups, and the
+  direction of the ribosome/OXPHOS result depends on whether that share is a covariate; random sample labels
+  also give about as many significant KEGG sets (audit findings AUD-02, AUD-03). Treat the GSEA as descriptive.
 - **Sample weights:** limma `arrayWeights` (`de.array_weights`) was tested and is **off**. The weights
   (0.38–3.47) followed PC1, a hidden factor that does not match the groups (D5, D7 cluster with VEH; V10, V11
   with DOX), and gave 2,974 genes with padj < 0.05 with half of all genes at p < 0.1, i.e. inflated p-values.

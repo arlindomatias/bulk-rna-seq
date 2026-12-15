@@ -147,8 +147,9 @@ to a dataset lives in `config.yaml`: groups, covariates, excluded samples, filte
 - `DESeqDataSetFromTximport` (with transcript-length offsets), Ensembl gene IDs, apeglm-shrunken log2FC.
 - KEGG annotation is downloaded once into `cache/kegg/`, then used for GSEA with `TERM2GENE` (both DE projects).
 - QC: sample-distance heatmap, labelled PCA and a marker-gene plot (*Xist*, *Ddx3y*, glial markers).
-- Current result (AC-T vs saline, 18,767 genes tested): **262 up- and 408 down-regulated DEGs**
-  (`padj < 0.05`, `|log2FC| > 0.5`).
+- Current result (AC-T vs saline, 5 vs 5 samples after excluding the probable XO female SRR33247678; 18,606
+  genes tested): **194 up- and 295 down-regulated DEGs** (`padj < 0.05`, `|log2FC (apeglm)| > 0.5`). The DE
+  signal largely tracks a tissue-composition axis of the hippocampal punch (audit 2026-12-14, AUD-01).
 
 ```bash
 cd bulk_rna_seq_tximport
@@ -162,7 +163,7 @@ snakemake --use-conda --cores 2 --configfile other.yaml
 Same scripts as `bulk_rna_seq_tximport`, with a different first step (`01_prepare_geo.R`): it downloads the
 GSE178812 count table and series matrix, takes the groups from the GEO sample titles and uses gene symbols as
 identifiers. Then DESeq2 (`~ group`, VEH as reference), GSEA (GO and KEGG), pathview, a STRING v12 PPI
-network and STRING enrichment. Current result: 7 up- and 51 down-regulated DEGs (CHEM vs VEH).
+network and STRING enrichment. Current result: 5 up- and 37 down-regulated DEGs (CHEM vs VEH).
 
 ```bash
 cd analysis_from_geo_data/GSE178812
@@ -175,8 +176,8 @@ GEO only has a normalized (non-integer) count table for this series, so DESeq2 c
 `01_prepare_geo_normalized.R` downloads it with the sample sheet, drops the DOX + ABT-263 group and sums rows
 that share an Ensembl gene ID; `02_differential_expression_limma.R` fits limma-trend on log2(normalized + 1).
 Enrichment and report are the shared scripts (rat: `org.Rn.eg.db`, KEGG `rno`, STRING taxon 10116).
-Current result (DOX vs VEH, 14,569 genes tested): no gene at `padj < 0.05`, so the DEGs use the unadjusted
-`p < 0.01` (169 exploratory DEGs: 49 up, 120 down); GSEA finds 333 GO terms and 27 KEGG pathways.
+Current result (DOX vs VEH, 14,569 genes tested): no gene at `padj < 0.05`, so there are no DEGs; GSEA finds
+333 GO terms and 27 KEGG pathways (descriptive: random labels give as many, audit AUD-02).
 
 ```bash
 cd analysis_from_geo_data/GSE236404
@@ -187,7 +188,7 @@ snakemake --use-conda --cores 2
 
 Same pipeline as `GSE236404`: `01_prepare_geo_normalized.R` reads the GEO `.xlsx` table and takes the samples
 from its `FPKM.*` columns (`geo.sample_patterns`), and `02_differential_expression_limma.R` fits limma-trend
-on log2(FPKM + 1). No gene reaches `padj < 0.05`, so the DEGs use the exploratory unadjusted `p < 0.01`.
+on log2(FPKM + 1). No gene reaches `padj < 0.05`, so there are no DEGs.
 
 ```bash
 cd analysis_from_geo_data/GSE267844
@@ -243,9 +244,10 @@ The DE pipelines use the same core settings (GSE236404: limma-trend instead of D
 rat annotation):
 
 - **Filtering:** genes with ≥ 10 counts in at least *k* samples (3 for GSE178812; the smallest group size for GSE295281).
-- **DESeq2:** `fitType = "local"`. DEGs are genes with `padj < 0.05` and `|log2FC| > 0.5`. When no gene has
-  `padj < 0.05`, the DEGs use the unadjusted `p < 0.01` instead (`de.pvalue_fallback`, exploratory); the report
-  and `results/de_summary.tsv` (`deg_criterion`, `deg_cutoff`) say which rule was used.
+- **DEGs (every project, decision of 2026-12-14):** `padj < 0.05` and `|log2FC| > 0.5`, with the
+  apeglm-shrunken log2FC for DESeq2 and the limma logFC for limma (`lfc_column` in `results/de_summary.tsv`).
+  The fold-change cut is a magnitude filter, not a tested hypothesis. There is no unadjusted-p fallback: a
+  dataset without any gene at `padj < 0.05` has no DEGs. DESeq2 uses `fitType = "local"`.
   A positive log2FC means higher expression in the treated group.
 - **GSEA:** genes are ranked by the Wald statistic. GO (BP, CC, MF) and KEGG `mmu` are tested with
   `clusterProfiler`, with Benjamini-Hochberg adjustment and a fixed seed. Positive NES = enriched in the treated group.

@@ -50,8 +50,8 @@ comparable to the DESeq2 projects, although the cutoffs are the same.
 - **Input:** 24,858 Ensembl rat genes (rn6-era IDs) × 9 samples; the 3 DTX-ED samples are dropped.
 - **Filtering:** genes with FPKM ≥ 1 in at least 3 samples (the group size).
 - **Differential expression:** limma-trend, design `~ group` (`NC` as reference). Contrast **DTX vs NC**:
-  a positive log2 fold change means higher expression in DTX. DEGs: `padj < 0.05` and `|log2FC| > 0.5`;
-  when no gene has `padj < 0.05`, the unadjusted `p < 0.01` is used instead (exploratory).
+  a positive log2 fold change means higher expression in DTX. DEGs: `padj < 0.05` and `|log2FC| > 0.5`, the
+  same rule in every project of the repository (no unadjusted-p fallback since 2026-12-14).
 - **GSEA:** genes ranked by the limma moderated t statistic; GO (`org.Rn.eg.db`) and KEGG (`rno`, cached).
 - **STRING:** v12.0, *Rattus norvegicus* (taxon 10116), combined score ≥ 700, all tested genes as background.
 
@@ -59,13 +59,14 @@ comparable to the DESeq2 projects, although the cutoffs are the same.
 
 DTX vs NC, 13,869 genes tested:
 
-- **No gene-level signal.** The PCA does not separate the groups and the smallest padj is 0.94. The DEGs
-  therefore use the exploratory **unadjusted `p < 0.01`**: 65 genes (31 up, 34 down). Fewer genes fall below
-  p = 0.01 (86) than expected by chance (~139), so these DEGs are essentially noise; the genes highlighted
-  by the original study (*Dbh*, *Fgb*, *Muc6*, *Tnfrsf9*) are not reproduced.
-- **GSEA** is more consistent: 702 GO terms (74 up / 628 down in DTX) and 42 KEGG pathways (6 / 36) at
+- **No DEGs and no gene-level signal.** The PCA does not separate the groups and the smallest padj is 0.94.
+  Fewer genes fall below p = 0.01 (86) than expected by chance (~139). The genes highlighted by the original
+  study (*Dbh*, *Fgb*, *Muc6*, *Tnfrsf9*) are not reproduced. STRING is skipped.
+- **GSEA:** 702 GO terms (74 up / 628 down in DTX) and 42 KEGG pathways (6 / 36) at
   `padj < 0.05`. Lower in DTX: integrin signaling, focal adhesion, ECM–receptor interaction, cell
   motility/migration; higher: spliceosome / RNA splicing, proteasome, cell cycle.
+  **Caveat (audit 2026-12-14, AUD-02):** random sample labels give about as many significant KEGG sets, so these
+  terms are not evidence of a treatment effect; treat them as descriptive.
 
 ## Running
 

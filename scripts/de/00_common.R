@@ -37,21 +37,25 @@ group_colors <- unlist(cfg$groups$colors)
 gene_id_type <- cfg$gene_id_type %||% "ENSEMBL"
 stopifnot(gene_id_type %in% c("ENSEMBL", "SYMBOL"))
 
-# DEG criterion: padj < de$padj; when no gene reaches it, the unadjusted p-value with the stricter
-# cutoff de$pvalue_fallback (default 0.01) is used instead (exploratory; report.py applies the same rule).
-# Returns the column and its cutoff.
+# DEG criterion, the same for every project (user decision 2026-12-14): padj < de$padj and
+# |log2FC| > de$lfc. The fold change is the apeglm-shrunken one for DESeq2 (the MLE inflates low-count
+# genes) and the limma logFC for limma. The |log2FC| cut is a magnitude filter, not a tested hypothesis.
+# There is no fallback: a dataset without any gene at padj < de$padj has no DEGs.
+# report.py and scripts/meta/collect_degs.R (through de_summary.tsv) apply the same rule.
+deg_lfc_col <- if (identical(cfg$de$method, "limma")) "log2FoldChange" else "log2FoldChange_shrunk"
+
 deg_criterion <- function(tt) {
-  if (any(tt$padj < cfg$de$padj, na.rm = TRUE)) {
-    list(col = "padj", cut = cfg$de$padj)
-  } else {
-    list(col = "pvalue", cut = cfg$de$pvalue_fallback %||% 0.01)
-  }
+  list(col = "padj", cut = cfg$de$padj, lfc_col = deg_lfc_col)
 }
 
 # TRUE for the DEGs of a results table (used by every DEG list, plot mask and STRING input).
 is_deg <- function(tt, rule = deg_criterion(tt)) {
-  !is.na(tt[[rule$col]]) & tt[[rule$col]] < rule$cut & abs(tt$log2FoldChange) > cfg$de$lfc
+  !is.na(tt[[rule$col]]) & tt[[rule$col]] < rule$cut &
+    !is.na(tt[[rule$lfc_col]]) & abs(tt[[rule$lfc_col]]) > cfg$de$lfc
 }
+
+# Direction of a DEG, from the same fold change as the cut.
+deg_up <- function(tt, rule = deg_criterion(tt)) tt[[rule$lfc_col]] > 0
 
 # Statistic used to rank genes for GSEA (the `stat` column of top_table.csv).
 rank_stat_label <- if (identical(cfg$de$method, "limma")) "moderated t statistic" else "Wald statistic"
