@@ -20,6 +20,13 @@ logFC for limma; GSE236404 and GSE267844 have no DEGs). The meta-analysis itself
 SE of every tested gene. The run
 stops if the DEG counts differ from `de_summary.tsv`. Rerun the DE projects first when their results change.
 
+**Current result (2026-12-15, audit stage 5; six datasets).** Before pooling, the datasets barely agree: gene-level
+Spearman correlations of the DE statistic range from -0.16 to 0.35 (only the two doxorubicin datasets, GSE178812 and
+GSE236404, are clearly positive) and no camera gene set is nominally significant in the same direction in three or
+more datasets. With the primary rule (genes in >= 3 datasets, Knapp-Hartung test, BH, |log2FC| > 0.5, replication in
+>= 2 studies) there is **no meta DEG**; the former z-test rule gives 8 genes, about what the permutation null gives
+(`results/meta_permutation.tsv`). See `reports/report.html`.
+
 ## Outputs
 
 | File | Contents |
