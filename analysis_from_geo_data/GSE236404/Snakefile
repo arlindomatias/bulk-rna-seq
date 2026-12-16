@@ -204,6 +204,31 @@ rule robustness:
 
 
 # ------------------------------------------------------------
+# 06: one-page summary figure (PCA, volcano, heatmap, GO BP / KEGG NES) - audit stage 6
+# ------------------------------------------------------------
+rule summary_panel:
+    input:
+        common=COMMON,
+        top_table="results/top_table.csv",
+        expression="results/log2_normalized_counts.csv",
+        coldata="data/colData.csv",
+        go=rules.enrichment.output.go,
+        kegg=rules.enrichment.output.kegg,
+        camera_kegg=rules.robustness.output.camera_kegg,
+        marker_tests=rules.sample_qc.output.tests,
+    output:
+        plot="plots/summary_panel.png",
+    params:
+        settings=settings("title", "de", "groups", "enrichment"),
+    conda:
+        ENV
+    log:
+        "logs/summary_panel.log",
+    script:
+        "../../scripts/de/06_summary_panel.R"
+
+
+# ------------------------------------------------------------
 # Report: HTML summary of the whole analysis (plots/ + results/)
 # ------------------------------------------------------------
 rule report:
@@ -219,6 +244,7 @@ rule report:
         session=rules.enrichment.output.session,
         marker_tests=rules.sample_qc.output.tests,
         marker_plot=rules.sample_qc.output.plot,
+        summary_panel=rules.summary_panel.output.plot,
         camera_kegg=rules.robustness.output.camera_kegg,
         camera_go=rules.robustness.output.camera_go,
         sensitivity=rules.robustness.output.sensitivity,
@@ -226,7 +252,7 @@ rule report:
         config=["config.yaml"],
         envs=["envs/report.yaml", "envs/limma.yaml"],
         scripts=["../../scripts/de/report.py", "../../scripts/html_report.py"],
-        code=["../../scripts/de/02_differential_expression_limma.R", "../../scripts/de/03_enrichment.R", "../../scripts/de/04_sample_qc.R", "../../scripts/de/05_robustness.R"],
+        code=["../../scripts/de/02_differential_expression_limma.R", "../../scripts/de/03_enrichment.R", "../../scripts/de/04_sample_qc.R", "../../scripts/de/05_robustness.R", "../../scripts/de/06_summary_panel.R"],
     output:
         html="reports/report.html",
     params:
@@ -274,7 +300,8 @@ cutoffs are the same.
 4. **enrichment**: GSEA (GO, KEGG), pathview maps, STRING network and enrichment.
 5. **sample_qc**: tissue and contamination marker scores, mitochondrial fraction and PCs per sample.
 6. **robustness**: correlation-aware gene-set tests (`limma::camera`) and sensitivity models.
-7. **report**: this page.
+7. **summary_panel**: the one-page summary figure at the top of this page.
+8. **report**: this page.
 
 The enrichment and report scripts are shared with `GSE178812` and `bulk_rna_seq_tximport`
 (`../../scripts/de/`); dataset-specific values are in `config.yaml`.

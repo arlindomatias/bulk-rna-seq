@@ -55,6 +55,7 @@ comparable to the DESeq2 projects, although the cutoffs are the same.
 | `enrichment` | `03_enrichment.R` | `results/GSEA_*.csv`, `results/*_PPI.csv`, `results/enrichment_STRING_full.csv`, `reports/sessionInfo.txt`, enrichment plots |
 | `sample_qc` | `04_sample_qc.R` | `results/sample_qc.tsv` (marker scores, mitochondrial fraction, PCs per sample), `results/marker_tests.tsv`, `plots/marker_scores.png` |
 | `robustness` | `05_robustness.R` | `results/camera_KEGG.csv`, `results/camera_GO_BP.csv` (correlation-aware gene-set tests), `results/sensitivity.tsv`, `results/sensitivity_camera_KEGG.csv`, `results/sensitivity_genes.csv` |
+| `summary_panel` | `06_summary_panel.R` | `plots/summary_panel.png` (one-page summary: PCA, volcano, heatmap, GO BP / KEGG NES; first figure of the report) |
 | `report` | `report.py` | `reports/report.html` |
 
 `00_common.R` is sourced by every step (logging, config, sample metadata). Logs go to `logs/{rule}.log`.

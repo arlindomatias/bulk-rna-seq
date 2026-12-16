@@ -53,6 +53,7 @@ a separate checkout or working directory per dataset.
 | `enrichment` | `../scripts/de/03_enrichment.R` | `results/GSEA_GO_all_full.csv`, `results/GSEA_KEGG_full.csv`, `results/enrichment_STRING_full.csv`, `results/{edges,nodes}_PPI.csv`, `reports/sessionInfo.txt`, enrichment plots |
 | `sample_qc` | `../scripts/de/04_sample_qc.R` | `results/sample_qc.tsv` (marker scores, mitochondrial fraction, PCs per sample), `results/marker_tests.tsv`, `plots/marker_scores.png` |
 | `robustness` | `../scripts/de/05_robustness.R` | `results/camera_KEGG.csv`, `results/camera_GO_BP.csv` (correlation-aware gene-set tests), `results/sensitivity.tsv`, `results/sensitivity_camera_KEGG.csv`, `results/sensitivity_genes.csv` |
+| `summary_panel` | `../scripts/de/06_summary_panel.R` | `plots/summary_panel.png` (one-page summary: PCA, volcano, heatmap, GO BP / KEGG NES; first figure of the report) |
 
 `../scripts/de/00_common.R` is sourced by every step (logging, config, colors). Logs are written to `logs/{rule}.log`.
 

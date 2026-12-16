@@ -89,6 +89,15 @@ r.kpis([
     (f"{len(nodes):,}", "DEGs mapped to STRING"),
 ])
 
+# ---------------------------------------------------------------- summary
+summary_panel = getattr(inp, "summary_panel", None)
+if summary_panel:
+    r.h2("Summary")
+    r.figure(summary_panel, f"One-page summary of {trt} vs {ref}: (A) PCA, (B) volcano and (C) heatmap with the DEG rule "
+             "of every project, (D, E) the top GO BP and KEGG sets of the preranked GSEA by NES. The caption under D/E "
+             "gives the camera result and any composition warning; the sections below explain each part.",
+             optional=True, code=["summary_panel"])
+
 # ---------------------------------------------------------------- design
 r.h2("Study design")
 r.md(prm.design)
