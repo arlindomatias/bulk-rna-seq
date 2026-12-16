@@ -3,7 +3,7 @@ Platform: x86_64-conda-linux-gnu
 Running under: Ubuntu 26.04.1 LTS
 
 Matrix products: default
-BLAS/LAPACK: /home/arlindo/github/bulk-rna-seq/raw_reads_processing/.snakemake/conda/1d6984c6869884c2d8b91a7d57994748_/lib/libopenblasp-r0.3.34.so;  LAPACK version 3.12.0
+BLAS/LAPACK: /home/arlindo/github/bulk-rna-seq/raw_reads_processing/.snakemake/conda/4a9cabb2b2170a9aabde1f861c4207f6_/lib/libopenblasp-r0.3.34.so;  LAPACK version 3.12.0
 
 locale:
  [1] LC_CTYPE=pt_BR.UTF-8       LC_NUMERIC=C              

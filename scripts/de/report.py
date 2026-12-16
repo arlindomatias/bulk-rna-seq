@@ -14,6 +14,7 @@ import pandas as pd
 # Shared report module: <repository>/scripts/html_report.py (this script lives in scripts/de/).
 sys.path.insert(0, os.path.join(snakemake.scriptdir, ".."))  # noqa: F821
 from html_report import Report  # noqa: E402
+from annotation_snapshots import de_snapshots  # noqa: E402
 
 inp, out, prm = snakemake.input, snakemake.output, snakemake.params  # noqa: F821
 P = "plots"
@@ -431,6 +432,7 @@ r.appendix(
     env_files=sorted(inp.envs),
     config_files=list(inp.config),
     session_file=inp.session,
+    snapshots=de_snapshots(cfg, [inp.session]),
 )
 
 r.write(out.html)

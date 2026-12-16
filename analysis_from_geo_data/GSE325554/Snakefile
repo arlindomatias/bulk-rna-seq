@@ -255,7 +255,7 @@ rule report:
         sensitivity_camera=rules.robustness.output.sensitivity_camera,
         config=["config.yaml"],
         envs=["envs/report.yaml", "envs/rna-seq.yaml"],
-        scripts=["../../scripts/de/report.py", "../../scripts/html_report.py"],
+        scripts=["../../scripts/de/report.py", "../../scripts/html_report.py", "../../scripts/annotation_snapshots.py"],
         code=["../../scripts/de/01_prepare_visium.R", "../../scripts/de/02_differential_expression_and_qc.R",
               "../../scripts/de/03_enrichment.R", "../../scripts/de/04_sample_qc.R", "../../scripts/de/05_robustness.R", "../../scripts/de/06_summary_panel.R"],
     output:

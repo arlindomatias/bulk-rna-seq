@@ -198,7 +198,7 @@ rule report:
         session=["reports/sessionInfo.txt", "reports/sessionInfo_metafor.txt"],
         config="config.yaml",
         envs=["envs/limma.yaml", "envs/metafor.yaml", "envs/report.yaml"],
-        scripts=["../scripts/html_report.py"],
+        scripts=["../scripts/html_report.py", "../scripts/annotation_snapshots.py"],
         code=["../scripts/meta/plots.py", "../scripts/meta/concordance.R"],
     output:
         html="reports/report.html",

@@ -1,0 +1,103 @@
+--- a/analysis_from_geo_data/GSE325554/Snakefile
++++ b/analysis_from_geo_data/GSE325554/Snakefile
+@@ -14,6 +14,8 @@
+ # (same as ../GSE178812). The report uses envs/report.yaml.
+ # ============================================================
+ 
++import os
++
+ configfile: "config.yaml"
+ 
+ # Shared helper sourced by every DE script: an input, so editing it reruns the steps.
+@@ -38,6 +40,75 @@
+         "results/enrichment_STRING_full.csv",
+         "reports/sessionInfo.txt",
+         "reports/report.html",
++        "data/GSE325554_download.tsv",
++
++
++RAW = os.path.join(os.environ["DATA"], config["input"]["raw_dir"])   # heavy files: $DATA/<raw_dir>
++RAW_TAR = RAW + ".tar"
++
++
++# ------------------------------------------------------------
++# 00: raw Space Ranger files of GEO (GSE325554_RAW.tar) -> $DATA/<raw_dir>/ (audit stage 7, AUD-22).
++# The tar is downloaded with retries, its sha256/size are kept in <raw_dir>.tar.sha256 next to it, it is
++# extracted and removed. An existing folder is not downloaded again.
++# ------------------------------------------------------------
++rule download_raw:
++    output:
++        raw=directory(RAW),
++    params:
++        url=config["input"]["raw_url"],
++        tar=RAW_TAR,
++    log:
++        "logs/download_raw.log",
++    shell:
++        """
++        (date -Iseconds
++         mkdir -p $(dirname {params.tar})
++         curl -fsS --retry 5 --retry-all-errors --retry-delay 30 -m 7200 -o {params.tar}.part "{params.url}"
++         test -s {params.tar}.part && mv {params.tar}.part {params.tar}
++         printf '%s\\t%s\\n' $(sha256sum {params.tar} | cut -d' ' -f1) $(stat -c %s {params.tar}) > {params.tar}.sha256
++         rm -rf {output.raw}.part && mkdir -p {output.raw}.part
++         tar -xf {params.tar} -C {output.raw}.part
++         mv {output.raw}.part {output.raw}
++         rm {params.tar}
++         ls {output.raw} | wc -l) > {log} 2>&1
++        """
++
++
++rule download_provenance:
++    """Checksums of every raw file: data/GSE325554_download.tsv (small, versioned). The tar row (sha256 of the
++    whole archive) exists only when the archive was downloaded by `download_raw`; `date` is the modification
++    time of each file."""
++    input:
++        raw=rules.download_raw.output.raw,
++    output:
++        tsv="data/GSE325554_download.tsv",
++    params:
++        url=config["input"]["raw_url"],
++        tar_sha=RAW_TAR + ".sha256",
++        raw_dir=config["input"]["raw_dir"],
++    log:
++        "logs/download_provenance.log",
++    run:
++        import datetime, hashlib
++        stamp = lambda t: datetime.datetime.fromtimestamp(t).astimezone().isoformat(timespec="seconds")
++        rows = ["file\turl\tsha256\tsize\tdate"]
++        if os.path.exists(params.tar_sha):
++            sha, size = open(params.tar_sha).read().split()
++            rows.append(f"{os.path.basename(params.tar_sha)[:-7]}\t{params.url}\t{sha}\t{size}\t"
++                        f"{stamp(os.stat(params.tar_sha).st_mtime)}")
++        for name in sorted(os.listdir(input.raw)):
++            path = os.path.join(input.raw, name)
++            h = hashlib.sha256()
++            with open(path, "rb") as fh:
++                for chunk in iter(lambda: fh.read(1 << 20), b""):
++                    h.update(chunk)
++            st = os.stat(path)
++            rows.append(f"$DATA/{params.raw_dir}/{name}\t{params.url}#{name}\t{h.hexdigest()}\t{st.st_size}\t{stamp(st.st_mtime)}")
++        with open(output.tsv, "w") as out:
++            out.write("\n".join(rows) + "\n")
++        with open(log[0], "w") as lg:
++            lg.write("\n".join(rows) + "\n")
+ 
+ 
+ # ------------------------------------------------------------
+@@ -47,6 +118,7 @@
+ rule prepare:
+     input:
+         common=COMMON,
++        raw=rules.download_raw.output.raw,
+     output:
+         counts="data/pseudobulk_counts.csv",
+         dds="data/dds_raw.rds",
+@@ -227,6 +299,7 @@
+         camera_go=rules.robustness.output.camera_go,
+         sensitivity=rules.robustness.output.sensitivity,
+         sensitivity_camera=rules.robustness.output.sensitivity_camera,
++        downloads="data/GSE325554_download.tsv",
+         config=["config.yaml"],
+         envs=["envs/report.yaml", "envs/rna-seq.yaml"],
+         scripts=["../../scripts/de/report.py", "../../scripts/html_report.py"],

@@ -28,6 +28,7 @@
 /analysis_from_geo_data/GSE216146/*.png
 /analysis_from_geo_data/GSE216146/*.pdf
 /analysis_from_geo_data/GSE216146/logs/
+/raw_reads_processing/logs/
 /meta_analysis/logs/
 
 # ---- Large raw data (never version) -----------------------

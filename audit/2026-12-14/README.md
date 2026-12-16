@@ -236,7 +236,10 @@ correlation a few datasets keep some sets (GSE216146 the most). The covariate-ad
 of GSE295281 (thalamic score) and GSE216146 (endothelial fraction).
 Stage 5 done (2026-12-16; DE reports rerun with wrapped volcano titles, all DE tables identical)
 Stage 6 done in part (2026-12-16): per-project summary panel (P1) at the top of every DE report; the other panels
-of section 8 are deferred.: inclusion criteria, GSE216146 in the
+of section 8 are deferred.
+Stage 7 done in part (2026-12-16): env pins for every env file, annotation snapshot table in every report appendix,
+no personal paths in the reports, raw logs untracked. The download rules with checksums (AUD-22) are prepared as
+patches in `proposals/download_rules/` but not applied, because they would rerun every project.: inclusion criteria, GSE216146 in the
 meta-analysis, concordance step, Knapp-Hartung primary rule with replication, permutation null and
 leave-one-dataset-out.
 
