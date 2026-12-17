@@ -48,6 +48,9 @@ rule all:
         "results/concordance_genes.tsv",
         "results/power.tsv",
         "results/signature_meta.tsv",
+        "results/deconvolution_proportions.tsv",
+        "results/deconvolution_validation.tsv",
+        "results/deconvolution_tests.tsv",
         "reports/report.html",
 
 
@@ -185,6 +188,32 @@ rule signatures:
 
 
 # ------------------------------------------------------------
+# Cell-type deconvolution of every dataset (NNLS) with GSE216146 scRNA-seq as reference (audit stage 8).
+# Needs $DATA/GSE216146 (raw GEO files).
+# ------------------------------------------------------------
+rule deconvolution:
+    input:
+        gene_map="results/gene_map.csv",
+        expression=EXPRESSION,
+        coldata=COLDATA,
+        summaries=SUMMARIES,
+        symbol_updates=f"{config['deconvolution']['reference_project']}/results/symbol_updates.csv",
+    output:
+        proportions="results/deconvolution_proportions.tsv",
+        validation="results/deconvolution_validation.tsv",
+        tests="results/deconvolution_tests.tsv",
+        plot="plots/deconvolution.png",
+    params:
+        settings=settings("datasets", "deconvolution"),
+    conda:
+        ENV
+    log:
+        "logs/deconvolution.log",
+    script:
+        "../scripts/meta/deconvolution.R"
+
+
+# ------------------------------------------------------------
 # Random-effects meta-analysis per gene (metafor), on log2FC / lfcSE of every dataset.
 # ------------------------------------------------------------
 rule meta_random_effects:
@@ -251,12 +280,16 @@ rule report:
         sig_effects=rules.signatures.output.effects,
         sig_meta=rules.signatures.output.meta,
         sig_plot=rules.signatures.output.plot,
+        deconv_props=rules.deconvolution.output.proportions,
+        deconv_val=rules.deconvolution.output.validation,
+        deconv_tests=rules.deconvolution.output.tests,
+        deconv_plot=rules.deconvolution.output.plot,
         session=["reports/sessionInfo.txt", "reports/sessionInfo_metafor.txt"],
         config="config.yaml",
         envs=["envs/limma.yaml", "envs/metafor.yaml", "envs/report.yaml"],
         scripts=["../scripts/html_report.py", "../scripts/annotation_snapshots.py"],
         code=["../scripts/meta/plots.py", "../scripts/meta/concordance.R", "../scripts/meta/power.R",
-              "../scripts/meta/signatures.R"],
+              "../scripts/meta/signatures.R", "../scripts/meta/deconvolution.R"],
     output:
         html="reports/report.html",
     params:

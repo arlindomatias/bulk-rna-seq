@@ -145,3 +145,32 @@ meta:
   n_perm: 100           # permutations of the null (SE-stratified gene shuffling within each dataset)
   perm_se_strata: 50
   forest_top_n: 20      # genes in the forest plot
+
+# Cell-type deconvolution of every dataset (rule deconvolution, audit stage 8): NNLS on the bulk expression
+# with a reference built from the GSE216146 scRNA-seq cells of the PBS, unstimulated group (PN), read from the raw
+# GEO files in $DATA/<raw_dir>. Reference profile of a cell type = summed counts of its cells -> CPM over the genes
+# shared with the bulk dataset (genes matched through results/gene_map.csv; rat via 1:1 orthologs). Markers per
+# type: CPM >= min_cpm and log2((CPM + 1) / (max CPM of the other types + 1)) >= min_log2fc, top n_per_type by that
+# ratio. NNLS gives mRNA fractions; they are divided by the mean UMIs per cell of each type to give cell fractions.
+deconvolution:
+  reference_project: ../analysis_from_geo_data/GSE216146
+  raw_dir: GSE216146
+  matrix_file: GSE216146_expression_matrix.mtx.gz   # cells x genes, raw counts
+  genes_file: GSE216146_genes.tsv.gz
+  cells_file: GSE216146_cell_metadata.tsv.gz
+  sample_column: biosample
+  condition_column: pathology
+  cell_type_column: MajorCellType
+  reference_conditions: [PN]                        # PBS, no stimulation
+  exclude_cell_types: ["Choroid Plexus", "Ependymal"]  # as in the GSE216146 pseudobulk (dissection-dependent)
+  cell_types: [Astrocyte, Endothelial, Immune, Microglia, Neuron, OPC, Oligodendrocyte, Pericyte, Progenitor]
+  markers:
+    n_per_type: 50
+    min_cpm: 10
+    min_log2fc: 1
+  scale_genes: true          # divide every marker row by its mean reference CPM (equal weight per gene)
+  cell_fractions: true       # convert mRNA fractions to cell fractions with the mean UMIs per cell of each type
+  validation:
+    n_mixtures: 40           # simulated mixtures per held-out PBS sample (Dirichlet(1) proportions)
+    mixture_cells: 1000      # cells drawn (with replacement, within type) per mixture
+  seed: 123

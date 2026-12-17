@@ -158,9 +158,14 @@ included), and the datasets are combined with a random-effects model (Knapp-Hart
 ({", ".join(sorted(set(strong["dataset"]))) or "none"}), so single-dataset effects exist but do not
 replicate across datasets.
 
-Sources: SenMayo, interferon-alpha and OXPHOS are the published mouse gene sets from MSigDB (`SAUL_SEN_MAYO`,
-Hallmark). The microglia, astrocyte, myelin and neurogenesis lists are curated subsets of the cited papers and have
-not been checked against their supplementary tables; read them as exploratory.
+Sources (the exact source of every list is in the `source` column of `data/signatures.tsv`): SenMayo
+(`SAUL_SEN_MAYO`), interferon-alpha and OXPHOS (Hallmark), oligodendrocyte markers (`LEIN_OLIGODENDROCYTE_MARKERS`,
+Lein et al. 2007) and the ribosomal-protein control (`WP_CYTOPLASMIC_RIBOSOMAL_PROTEINS`) are complete published
+mouse gene sets from MSigDB (v2026.2.Mm). The three astrocyte cassettes (pan-reactive, A1, A2) are the gene lists
+of Liddelow et al. 2017 (Extended Data Fig. 12a). The disease-associated microglia (DAM) list, the homeostatic
+microglia list and the neurogenesis list are still curated subsets that have not been checked against the
+supplementary tables of their papers (Keren-Shaul et al. 2017 Table S3 could not be downloaded); read those three
+as exploratory.
 """)
     r.figure(inp.sig_plot, "Hedges g (95% CI) of each signature in each dataset and the pooled random-effects "
              "estimate; technical controls in the shaded block.", width="85%", code=["signatures"])
@@ -168,6 +173,66 @@ not been checked against their supplementary tables; read them as exploratory.
             if c in sm_]
     r.table(sm_[cols], "Random-effects meta-analysis of the signatures (`results/signature_meta.tsv`; per-dataset "
             "effects in `results/signature_effects.tsv`).", digits=3)
+
+# ---------------------------------------------------------------- deconvolution
+dc_path = getattr(inp, "deconv_props", None)
+if dc_path:
+    dprop = pd.read_csv(dc_path, sep="\t")
+    dval = pd.read_csv(inp.deconv_val, sep="\t")
+    dtest = pd.read_csv(inp.deconv_tests, sep="\t")
+    dc = cfg["deconvolution"]
+    ref_name = os.path.basename(dc["reference_project"])
+    allv = dval[dval["cell_type"] == "ALL"]
+    sim_all = allv[allv["kind"] == "simulated"]
+    pb_all = allv[allv["kind"] == "pseudobulk"]
+    ctv = dval[(dval["kind"] == "simulated") & (dval["cell_type"] != "ALL")]
+    med_r = ctv.groupby("cell_type")["r"].median().sort_values()
+    weak = ", ".join(f"{c} (median r {v:.2f})" for c, v in med_r.head(3).items())
+    tt = dtest.dropna(subset=["p_value"])
+    n_bh = int((tt["padj"] < 0.05).sum())
+    n_nom = int((tt["p_value"] < 0.05).sum())
+    key_types = ["Endothelial", "Microglia", "Neuron", "Oligodendrocyte", "Astrocyte"]
+    kt = dtest[dtest["cell_type"].isin(key_types)].copy()
+    kt["diff_pp"] = 100 * kt["diff"]
+    kt["control_%"] = 100 * kt["mean_control"]
+    kt["treated_%"] = 100 * kt["mean_treated"]
+    cols = ["dataset", "cell_type", "control_%", "treated_%", "diff_pp", "p_value", "padj"]
+    r.h2("Cell-type deconvolution")
+    r.md(f"""
+Bulk differences can come from a change in cell composition (or from dissection differences between animals) instead
+of a change of expression inside cells. Every dataset was therefore deconvolved with non-negative least squares
+against a reference built from the {ref_name} scRNA-seq cells of the PBS, unstimulated group
+({", ".join(dc["cell_types"])}; choroid plexus and ependymal cells excluded). Markers of each cell type
+(top {dc["markers"]["n_per_type"]} by log2 ratio to the other types, with CPM of at least {dc["markers"]["min_cpm"]}
+and a log2 ratio of at least {dc["markers"]["min_log2fc"]}) are fitted on the genes each dataset shares with the reference (genes matched by
+key; rat through 1:1 orthologs, so rat datasets have fewer markers for some types). mRNA fractions are converted to
+cell fractions with the mean UMIs per cell of each type and sum to 1. For {ref_name} itself the reference is rebuilt
+without the sample being estimated.
+
+**Validation.** Simulated mixtures of a held-out PBS sample ({dc["validation"]["n_mixtures"]} mixtures x
+{dc["validation"]["mixture_cells"]} cells per sample, Dirichlet cell-type proportions; reference without that sample)
+recover the true cell fractions with pooled r = {sim_all["r"].min():.2f} to {sim_all["r"].max():.2f} (RMSE
+{sim_all["rmse"].min():.3f} to {sim_all["rmse"].max():.3f}) across the gene universes of the datasets; pseudobulk of the
+{ref_name} samples gives r = {pb_all["r"].min():.2f} to {pb_all["r"].max():.2f}. The weakest cell types are {weak}
+(`results/deconvolution_validation.tsv`).
+
+**Tests.** Treated vs control proportions (Welch t, BH over {len(tt)} tests): {n_bh} test(s) with BH < 0.05 and
+{n_nom} with nominal p < 0.05 (about {0.05 * len(tt):.1f} expected by chance).
+""")
+    r.figure(inp.deconv_plot, "A: simulated mixtures (true vs estimated cell fraction). B: estimated composition of "
+             "every sample. C: treated minus control in percentage points.", width="95%", code=["deconvolution"])
+    r.table(kt[cols].sort_values(["cell_type", "dataset"]), "Estimated cell fractions (%) of the main cell types, "
+            "control vs treated (`results/deconvolution_tests.tsv` has every cell type).", digits=3)
+    r.md("""
+Caveats. (1) One reference: a single scRNA-seq dataset (female C57BL/6J, 9 weeks, cisplatin study, whole hippocampus
+cell suspension). Dissociation depletes neurons and enriches glia and endothelial cells, so absolute fractions of the
+bulk datasets (mostly neuronal tissue) are biased and only the contrast between groups is informative. (2) Rat datasets
+use mouse markers through 1:1 orthologs, with fewer markers per type. (3) The reference contains no thalamic or
+other neighbouring-tissue cell types, so a punch that includes neighbouring tissue (the composition axis of the
+GSE295281 punches, thalamic vs hippocampal markers) is absorbed by the closest hippocampal types; a change in
+estimated composition cannot separate a real tissue change from a different dissection. (4) The groups are small
+(2 to 10 per group) and the proportions are compositional, so a rise of one type lowers the others.
+""")
 
 # ---------------------------------------------------------------- DEG table
 r.h2("DEG table")
@@ -295,6 +360,10 @@ r.appendix(
         ("results/signature_scores.tsv", "Signature score of every sample"),
         ("results/signature_effects.tsv", "Signature effect (Hedges g) per dataset"),
         ("results/signature_meta.tsv", "Random-effects meta-analysis of the signatures"),
+        ("results/deconvolution_proportions.tsv", "Estimated cell-type proportions per sample"),
+        ("results/deconvolution_validation.tsv", "Deconvolution validation (simulated mixtures, pseudobulk)"),
+        ("results/deconvolution_tests.tsv", "Treated vs control cell-type proportions"),
+        ("plots/deconvolution.png", "Deconvolution validation, composition and group differences"),
         ("results/meta_lodo.tsv", "Leave-one-dataset-out meta-analysis"),
         ("plots/concordance.png", "Concordance heatmaps"),
         ("plots/meta_volcano.png", "Meta-analysis volcano"),
