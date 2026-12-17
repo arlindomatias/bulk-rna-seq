@@ -110,6 +110,14 @@ with the whole-tissue DEGs), `results/celltype_composition_test.tsv`, `plots/cel
   vascular signal has a cell-intrinsic part as well; *Cxcl12* (+2.9) is a DEG in oligodendrocytes, not
   endothelium. Not every whole-tissue DEG can be assigned: only 14-183 of them are tested per type.
 
+## Reference for the deconvolution of the other datasets
+
+The PBS, unstimulated cells of this dataset are the reference of the `deconvolution` rule of
+[`../../meta_analysis`](../../meta_analysis): per-cell-type expression profiles built from these cells are fitted
+by NNLS to the bulk expression of every dataset of the repository, which gives an estimated cell-type composition
+per sample (`meta_analysis/results/deconvolution_*.tsv`). The raw files are read from `$DATA/GSE216146`, the same
+inputs as `01_prepare_scrna.R`.
+
 ## Running
 
 ```bash

@@ -39,10 +39,27 @@ more datasets. With the primary rule (genes in >= 3 datasets, Knapp-Hartung test
 >= 2 studies) there is **no meta DEG**; the former z-test rule gives 8 genes, about what the permutation null gives
 (`results/meta_permutation.tsv`). See `reports/report.html`.
 
-**Signatures and power (2026-12-17).** Nine pre-specified signatures (senescence, microglia, astrocytes, myelin,
-neurogenesis, interferon) plus two technical controls are scored in every dataset (`results/signature_*.tsv`); none
-is consistent across datasets. `results/power.tsv` gives the smallest |log2FC| each dataset could detect: datasets
-without DEGs exclude large changes, not moderate ones.
+**Signatures and power (2026-12-17).** Nine pre-specified signatures (senescence, microglia, astrocytes,
+oligodendrocytes, neurogenesis, interferon) plus two technical controls are scored in every dataset
+(`results/signature_*.tsv`); none is consistent across datasets (no signature at BH < 0.05; the smallest
+Knapp-Hartung p is the oligodendrocyte-marker set, p 0.038, q 0.34). Seven of the eleven lists are published sets:
+MSigDB mouse v2026.2.Mm for senescence (`SAUL_SEN_MAYO`), interferon alpha, oxidative phosphorylation,
+oligodendrocyte markers (`LEIN_OLIGODENDROCYTE_MARKERS`) and the cytoplasmic ribosomal proteins, and Liddelow et
+al. 2017 (Extended Data Fig. 12a) for the A1, A2 and pan-reactive astrocyte cassettes. The DAM, homeostatic
+microglia and adult-neurogenesis lists are still curated subsets, flagged in `data/signatures.tsv` and in the
+report: the Keren-Shaul 2017 supplementary table could not be downloaded and MSigDB has no mouse set for them.
+`results/power.tsv` gives the smallest |log2FC| each dataset could detect: datasets without DEGs exclude large
+changes, not moderate ones.
+
+**Cell-type deconvolution (2026-12-17).** `deconvolution` estimates the cell-type composition of every sample of
+every dataset by non-negative least squares on marker genes, with the GSE216146 PBS (unstimulated) cells as the
+reference (`results/deconvolution_*.tsv`, `plots/deconvolution.png`). On simulated mixtures the estimated and true
+proportions correlate at r 0.82-0.87 per dataset (per cell type, from 0.98 for oligodendrocytes down to 0.70 for
+immune cells and 0.49 for progenitors). None of the 53 treated-vs-control comparisons survives BH (7 are
+nominally significant, about 2.7 expected by chance); the largest are fewer endothelial cells and more neurons in
+GSE295281 and more pericytes in GSE216146. Absolute fractions are biased, because dissociation-based single-cell
+data under-represent neurons, so only the group contrasts are interpretable; the reference also has no thalamic or
+other neighbouring-tissue type, so composition cannot be separated from the dissection.
 
 ## Outputs
 
@@ -52,8 +69,16 @@ without DEGs exclude large changes, not moderate ones.
 | `results/all_degs.csv` | One row per gene and dataset where it is a DEG: `key`, `key_symbol`, `SYMBOL`, `ENTREZID`, `ENSEMBL`, `dataset`, `species`, `contrast`, `method`, `direction`, `log2FoldChange`, `stat`, `stat_type`, `pvalue`, `padj`, `deg_criterion`, `n_datasets`, `datasets` |
 | `results/meta_random_effects.csv` | Random-effects meta-analysis of every gene tested in ≥ 2 datasets: pooled log2FC, 95% CI, z, p, BH padj, `meta_deg`, Knapp-Hartung p, τ², I², Q, leave-one-out, per-dataset log2FC/SE, DEG status in each project |
 | `results/pairwise_overlap.csv` | Shared DEGs of each pair of datasets (universe = keys tested in both), hypergeometric p, same/opposite direction |
+| `results/design_table.tsv` | Design of every dataset side by side (species, tissue, method, group sizes, DEG rule) |
+| `results/concordance_genes.tsv`, `results/concordance_sets.tsv` | Pairwise Spearman correlation of the DE statistic between datasets, at gene level and over camera gene sets |
+| `results/overlap_directional.tsv` | Directional DEG overlap of each pair of datasets (same direction only), with BH over the tests |
+| `results/meta_permutation.tsv`, `results/meta_lodo.tsv` | Permutation null for the number of meta DEGs; leave-one-dataset-out meta-analysis |
+| `results/power.tsv` | Smallest detectable absolute log2FC per dataset (median SE per expression decile, 80% power) |
+| `results/signature_scores.tsv`, `results/signature_effects.tsv`, `results/signature_meta.tsv` | Per-sample scores, per-dataset Hedges g and random-effects meta of the pre-specified signatures in `data/signatures.tsv` |
+| `results/deconvolution_proportions.tsv`, `results/deconvolution_validation.tsv`, `results/deconvolution_tests.tsv` | NNLS cell-type proportions per sample, their validation on simulated mixtures and pseudobulk, and the treated-vs-control tests |
 | `plots/deg_counts.png`, `plots/shared_degs_lfc.png` | DEGs per dataset; log2FC of the genes that are DEGs in more than one dataset |
 | `plots/meta_volcano.png`, `plots/meta_forest.png` | Meta-analysis volcano; forest plot of the top meta DEGs |
+| `plots/concordance.png`, `plots/power.png`, `plots/signatures.png`, `plots/deconvolution.png` | Between-dataset concordance; detectable effect size; signature effects; cell-type proportions |
 | `reports/report.html`, `reports/sessionInfo*.txt` | Report and R sessions |
 
 Identifiers missing from a project's table come from `org.Mm.eg.db` / `org.Rn.eg.db`; several IDs for one
@@ -82,14 +107,19 @@ across methods.
 
 ```
 .
-├── Snakefile          # orthologs (download) -> gene_map (R) -> collect_degs (R) -> meta_random_effects (R) -> plots, report (Python)
-├── config.yaml        # datasets (project folder, species, OrgDb, gene ID type, method); orthologs (Compara); meta
+├── Snakefile          # orthologs (download) -> gene_map (R) -> collect_degs (R) -> concordance, meta_random_effects,
+│                   #   power, signatures, deconvolution (R) -> plots, report (Python)
+├── config.yaml        # datasets (project folder, species, OrgDb, gene ID type, method, design); orthologs (Compara);
+│                   #   meta (primary rule); deconvolution (reference, markers, validation)
+├── data/              # signatures.tsv: the pre-specified gene signatures, one row per signature and gene, with its source
 ├── cache/compara/     # Ensembl Compara homology tables (downloaded, git-ignored)
+├── cache/signatures/  # MSigDB mouse gene-set files used to build signatures.tsv (downloaded, git-ignored)
 ├── envs/              # limma (R + org.Mm.eg.db + org.Rn.eg.db), metafor (R + metafor), both pinned; report (Python)
 ├── results/, plots/, reports/
 ```
 
-Scripts: [`../scripts/meta/`](../scripts/meta) (`gene_map.R`, `collect_degs.R`, `meta_random_effects.R`, `plots.py`, `report.py`).
+Scripts: [`../scripts/meta/`](../scripts/meta) (`gene_map.R`, `collect_degs.R`, `concordance.R`,
+`meta_random_effects.R`, `power.R`, `signatures.R`, `deconvolution.R`, `plots.py`, `report.py`).
 
 ## Running
 

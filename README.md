@@ -15,7 +15,7 @@ The repository contains eight projects. Each has its own Snakefile, conda enviro
 | [`analysis_from_geo_data/GSE267844/`](analysis_from_geo_data/GSE267844) | [GSE267844](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE267844) | FPKM table deposited in GEO (rat) | limma-trend, QC, GSEA (GO/KEGG), pathview, STRING |
 | [`analysis_from_geo_data/GSE325554/`](analysis_from_geo_data/GSE325554) | [GSE325554](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE325554) | Visium spatial counts (mouse) | Hippocampus pseudobulk, then DESeq2, QC, GSEA (GO/KEGG), pathview, STRING |
 | [`analysis_from_geo_data/GSE216146/`](analysis_from_geo_data/GSE216146) | [GSE216146](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE216146) | 10x single-cell counts (mouse) | Hippocampus pseudobulk (choroid plexus left out), then DESeq2 with batch, QC, GSEA (GO/KEGG), pathview, STRING |
-| [`meta_analysis/`](meta_analysis) | all five | DE results of the five DE projects | DEG table and overlap across datasets, genes matched by 1:1 mouse–rat orthologs; random-effects meta-analysis per gene |
+| [`meta_analysis/`](meta_analysis) | all six | DE results of the six DE projects | DEG table and overlap across datasets, genes matched by 1:1 mouse–rat orthologs; concordance, random-effects meta-analysis per gene, detectable effect size, pre-specified signatures, cell-type deconvolution |
 
 ```
 SRA (GSE295281) ──► raw_reads_processing ──► data/txi_gene.rds ──► bulk_rna_seq_tximport ──► DE + enrichment
@@ -24,7 +24,7 @@ GEO normalized counts (GSE236404) ───────────────�
 GEO FPKM (GSE267844) ────────────────────────────────────────────► GSE267844 ─► DE (limma) + enrichment
 GEO Visium (GSE325554) ──► hippocampus pseudobulk ───────────────► GSE325554 ─► DE + enrichment
 GEO scRNA-seq (GSE216146) ──► sample pseudobulk ─────────────────► GSE216146 ─► DE + enrichment
-DE results of the five projects ─────────────────────────────────► meta_analysis ─► DEG table, overlap, meta-analysis
+DE results of the six projects ──────────────────────────────────► meta_analysis ─► DEG table, overlap, meta-analysis
 ```
 
 ## Reports
@@ -77,6 +77,10 @@ scripts/
 │   ├── 02_differential_expression_and_qc.R  # DESeq2
 │   ├── 02_differential_expression_limma.R   # limma-trend (normalized values only)
 │   ├── 03_enrichment.R                    # GSEA GO/KEGG, pathview, STRING
+│   ├── 04_sample_qc.R                     # marker scores of neighbouring regions, mitochondrial fraction, PCs
+│   ├── 05_robustness.R                    # camera gene-set tests and sensitivity models
+│   ├── 06_summary_panel.R                 # one-page summary figure of the project
+│   ├── 07_celltype_de.R                   # per-cell-type pseudobulk DE (GSE216146 only)
 │   └── report.py
 ├── raw/                                   # raw_reads_processing
 │   ├── tx2gene.py, qc_summary.py, tximport.R
@@ -85,7 +89,11 @@ scripts/
 └── meta/                                  # meta_analysis
     ├── gene_map.R                         # cross-dataset gene key (mouse Ensembl; rat via 1:1 Compara orthologs)
     ├── collect_degs.R                     # DEGs of every DE project -> results/all_degs.csv
+    ├── concordance.R                      # design table, between-dataset concordance, directional DEG overlap
     ├── meta_random_effects.R              # random-effects meta-analysis per gene (metafor)
+    ├── power.R                            # smallest detectable effect size per dataset
+    ├── signatures.R                       # pre-specified signatures: scores, Hedges g, meta per signature
+    ├── deconvolution.R                    # NNLS cell-type proportions (GSE216146 cells as reference)
     ├── plots.py                           # DEG counts, pairwise overlap, shared-DEG heatmap
     └── report.py
 ```
@@ -216,7 +224,7 @@ snakemake --use-conda --cores 2
 `01_prepare_scrna.R` reads the raw 10x counts and the authors' cell table from `$DATA/GSE216146`, leaves out
 choroid plexus and ependymal cells (their share follows the dissection: `plots/cell_composition.png`) and sums
 the counts of the remaining cells per sample; DESeq2 uses `~ batch + group` (the samples were sequenced in two
-batches, each with every group). The meta-analysis does not include this dataset yet.
+batches, each with every group). `celltype_de` repeats the DE per cell type on the same pseudobulk.
 
 ```bash
 cd analysis_from_geo_data/GSE216146
@@ -225,13 +233,18 @@ snakemake --use-conda --cores 2
 
 ### 8. `meta_analysis`: DEGs across datasets and meta-analysis
 
-Collects the DEGs of the five DE projects (same DEG rule as each project, read from its `de_summary.tsv`)
+Collects the DEGs of the six DE projects (same DEG rule as each project, read from its `de_summary.tsv`)
 into `results/all_degs.csv`: one row per gene and dataset where it is a DEG, with symbol, Entrez ID, Ensembl ID,
 log2FC, statistic (Wald or moderated t), p-value and padj. Genes are matched across datasets and species by
 the mouse Ensembl ID (rat genes through their 1:1 ortholog from Ensembl Compara 104; `results/gene_map.csv`).
 `results/pairwise_overlap.csv` tests the DEG overlap of each pair of datasets (hypergeometric), and
-`results/meta_random_effects.csv` combines the log2FC of every gene tested in at least two datasets in a
-random-effects model (metafor). Run it after the DE projects:
+`results/meta_random_effects.csv` combines the log2FC of every gene tested in at least three datasets in a
+random-effects model (metafor), with the Knapp-Hartung test, a replication requirement, a permutation null and
+leave-one-dataset-out. Before pooling, `concordance` compares the datasets directly (design table, Spearman
+correlation of the DE statistic, directional DEG overlap); `power` gives the smallest effect each dataset could
+detect; `signatures` scores pre-specified gene signatures (`data/signatures.tsv`); and `deconvolution` estimates
+the cell-type composition of every sample by NNLS, with the GSE216146 PBS cells as reference. Run it after the DE
+projects:
 
 ```bash
 cd meta_analysis
@@ -259,6 +272,10 @@ rat annotation):
   to the preranked GSEA, which treats genes as independent and is at null level in several datasets (audit AUD-02).
 - **Sensitivity models** (`robustness`, `sensitivity` in each config): the DE model refitted with marker scores,
   mitochondrial fraction, PCs or cell-type fractions as covariates.
+- **Summary panel** (`summary_panel`, since 2026-12-16): a one-page figure per project (PCA, volcano, heatmap,
+  GO BP and KEGG NES, with the camera and composition results as captions), shown first in its report.
+- **Per-cell-type DE** (`celltype_de`, GSE216146 only): the same DESeq2 model on the pseudobulk of each cell type,
+  which separates a change inside the cells from a change in cell-type composition.
   Edge and node tables are written for Cytoscape.
 
 Outputs go to `results/` (tables) and `plots/` (PCA, density, boxplot, dispersion, Cook's distance, volcano,
