@@ -8,10 +8,10 @@ their overlap between datasets.
 | Dataset | Project | Animals | Sex | Chemo | Treatment regimen | Interval from last dose to tissue collection | DEGs (up / down) |
 |---|---|---|---|---|---|---|---|
 | GSE295281 | [`../bulk_rna_seq_tximport`](../bulk_rna_seq_tximport) | C57BL/6J mouse (Jackson), 12 weeks at start | female | Doxorubicin + cyclophosphamide (AC), then paclitaxel (T); saline control | DOX 2 mg/kg + CYP 50 mg/kg i.p., once weekly ×4 (days 1, 7, 14, 21); then PTX 5 mg/kg i.p., once weekly ×4 (days 28, 35, 42, 49) | 31 days (derived) <sup>1</sup> | 194 / 295 |
-| GSE178812 | [`../analysis_from_geo_data/GSE178812`](../analysis_from_geo_data/GSE178812) | C57BL/6J mouse (Jackson), ~4 months at injection; euthanized at 5 months | male | Doxorubicin (+/− MitoQ); sham = PBS | Single dose of 10 mg/kg i.p. | ~1 month (derived) <sup>2</sup> | 5 / 37 |
-| GSE236404 | [`../analysis_from_geo_data/GSE236404`](../analysis_from_geo_data/GSE236404) | Fischer 344 rat (NIA colonies), 6 months at start | male | Doxorubicin (+/− ABT-263) | DOX 2 mg/kg i.p., once weekly ×4 | Not reported for the RNA-seq rats; ≈ 3 weeks (derived estimate) <sup>3</sup> | 0 / 0 |
-| GSE267844 | [`../analysis_from_geo_data/GSE267844`](../analysis_from_geo_data/GSE267844) | *Rattus norvegicus*; strain and age not reported | male (derived) <sup>7</sup> | Docetaxel (Qilu) (+/− edaravone dexborneol) <sup>4</sup> | DTX 3 mg/kg i.p., once weekly ×4 | Not reported | 0 / 0 |
-| GSE325554 | [`../analysis_from_geo_data/GSE325554`](../analysis_from_geo_data/GSE325554) | p16-3MR mouse (genetic background and supplier not reported), 3 months at start; GEO: 9–10 months at collection | male | Paclitaxel (vehicle: DMSO + saline); GCV or ABT-263 after the protocol | PTX 5 mg/kg/day i.p., two 5-day cycles separated by 7 days (17 days from first to last dose, derived) | ≈ 6 months <sup>5</sup> | 3 / 1 |
+| GSE178812 | [`../analysis_from_geo_data/GSE178812`](../analysis_from_geo_data/GSE178812) | C57BL/6J mouse (Jackson), ~4 months at injection; euthanized at 5 months | male | Doxorubicin; sham = PBS | Single dose of 10 mg/kg i.p. | ~1 month (derived) <sup>2</sup> | 5 / 37 |
+| GSE236404 | [`../analysis_from_geo_data/GSE236404`](../analysis_from_geo_data/GSE236404) | Fischer 344 rat (NIA colonies), 6 months at start | male | Doxorubicin | DOX 2 mg/kg i.p., once weekly ×4 | Not reported for the RNA-seq rats; ≈ 3 weeks (derived estimate) <sup>3</sup> | 0 / 0 |
+| GSE267844 | [`../analysis_from_geo_data/GSE267844`](../analysis_from_geo_data/GSE267844) | *Rattus norvegicus*; strain and age not reported | male (derived) <sup>4</sup> | Docetaxel (Qilu) | DTX 3 mg/kg i.p., once weekly ×4 | Not reported | 0 / 0 |
+| GSE325554 | [`../analysis_from_geo_data/GSE325554`](../analysis_from_geo_data/GSE325554) | p16-3MR mouse (genetic background and supplier not reported), 3 months at start; GEO: 9–10 months at collection | male | Paclitaxel (vehicle: DMSO + saline) | PTX 5 mg/kg/day i.p., two 5-day cycles separated by 7 days (17 days from first to last dose, derived) | ≈ 6 months <sup>5</sup> | 3 / 1 |
 | GSE216146 | [`../analysis_from_geo_data/GSE216146`](../analysis_from_geo_data/GSE216146) | C57BL/6J mouse (Jackson), 9 weeks | female | Cisplatin (PBS control) | 2.3 mg/kg i.p., days 1–5 and 11–15, with 5 days of rest in between | 7 days (derived) <sup>6</sup> | 308 / 226 |
 
 **Notes**
@@ -20,11 +20,10 @@ their overlap between datasets.
 
 1. Last injection on day 49, euthanasia on day 80; same cohort.
 2. From age at injection (~4 months) to age at euthanasia (5 months); exact number of days not reported.
-3. Fig. 1a: last DOX dose at the start of week 4, euthanasia at week 7. Text: 1 week after the last ABT-263 dose + 2 weeks.
-4. The DTX-ED group also received edaravone dexborneol 3 mg/kg i.p. daily for 14 days, starting 3 days after the end of DTX.
+3. Fig. 1a (experiment timeline): last DOX dose at the start of week 4, euthanasia at week 7.
+4. Neither the GEO record nor any linked article states the sex of the GSE267844 rats. It is inferred from the expression data: the Y-linked genes *Eif2s3y* and *Kdm5d* are expressed in all six samples (control and docetaxel), which is expected in males. *Ddx3y*, *Uty* and *Xist* are not in the deposited FPKM table, so only two genes support the inference.
 5. The text says "6 months after the PTX protocol"; it is unclear whether this counts from the start or the end of the protocol.
 6. Last dose on day 15, collection on the "22nd day from the first" injection; the day-counting convention may shift this by ±1 day.
-7. Neither the GEO record nor any linked article states the sex of the GSE267844 rats. It is inferred from the expression data: the Y-linked genes *Eif2s3y* and *Kdm5d* are expressed in all six samples (control and docetaxel), which is expected in males. *Ddx3y*, *Uty* and *Xist* are not in the deposited FPKM table, so only two genes support the inference.
 
 Nothing is refitted here: the workflow reads each project's `results/top_table.csv` and
 `results/de_summary.tsv` and applies the same DEG rule as that project (`deg_criterion`, `deg_cutoff`,
