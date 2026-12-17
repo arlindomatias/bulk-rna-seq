@@ -239,7 +239,10 @@ Stage 6 done in part (2026-12-16): per-project summary panel (P1) at the top of 
 of section 8 are deferred.
 Stage 7 done in part (2026-12-16): env pins for every env file, annotation snapshot table in every report appendix,
 no personal paths in the reports, raw logs untracked. The download rules with checksums (AUD-22) are prepared as
-patches in `proposals/download_rules/` but not applied, because they would rerun every project.: inclusion criteria, GSE216146 in the
+patches in `proposals/download_rules/` but not applied, because they would rerun every project.
+Stage 8 in part (2026-12-17): cell-type-resolved pseudobulk of GSE216146 (the vascular signal is partly composition,
+partly a change inside endothelial cells), pre-specified signatures across the six datasets (none replicates), and
+the minimum detectable effect of each dataset. Deconvolution of the bulk datasets is still open.: inclusion criteria, GSE216146 in the
 meta-analysis, concordance step, Knapp-Hartung primary rule with replication, permutation null and
 leave-one-dataset-out.
 

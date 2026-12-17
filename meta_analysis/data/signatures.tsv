@@ -1,0 +1,641 @@
+signature	gene	source
+DAM_up	Apoe	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Trem2	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Tyrobp	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Lpl	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Cst7	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Axl	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Itgax	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Spp1	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Cd9	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Ccl6	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Cd68	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Clec7a	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Ctsd	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Ctsb	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Ctsz	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Csf1	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Cd63	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Cd52	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Fth1	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Lyz2	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	B2m	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Gusb	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Hif1a	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Igf1	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Gpnmb	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Cd74	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	H2-D1	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	H2-K1	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Timp2	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Ank	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Ldha	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Plin2	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Fabp5	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Cadm1	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Anxa5	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Lgals3	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Lgals1	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Mif	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Cstb	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Ctsl	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Ctsa	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Apoc1	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Gm2a	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+DAM_up	Cd83	Keren-Shaul et al. 2017, Cell, PMID 28602351 (DAM-up genes of Fig. 3/Table S3; commonly used subset) [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	P2ry12	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	P2ry13	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Tmem119	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Cx3cr1	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Csf1r	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Hexb	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Cst3	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Sall1	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Olfml3	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Siglech	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Gpr34	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Selplg	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Tgfbr1	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Mertk	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Marcks	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Ctsf	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Serinc3	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Jun	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Fos	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Egr1	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Bin1	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Homeostatic_microglia	Sparc	Keren-Shaul et al. 2017, Cell, PMID 28602351 (homeostatic genes down in DAM); Butovsky et al. 2014, Nat Neurosci, PMID 24316888 (microglia signature); commonly used subset [curated subset; not checked against the published supplementary table]
+Pan_reactive_astrocytes	Lcn2	Liddelow et al. 2017, Nature, PMID 28099414 (pan-reactive, Fig. 1); Zamanian et al. 2012, J Neurosci, PMID 22553043 [curated subset; not checked against the published supplementary table]
+Pan_reactive_astrocytes	Steap4	Liddelow et al. 2017, Nature, PMID 28099414 (pan-reactive, Fig. 1); Zamanian et al. 2012, J Neurosci, PMID 22553043 [curated subset; not checked against the published supplementary table]
+Pan_reactive_astrocytes	S1pr3	Liddelow et al. 2017, Nature, PMID 28099414 (pan-reactive, Fig. 1); Zamanian et al. 2012, J Neurosci, PMID 22553043 [curated subset; not checked against the published supplementary table]
+Pan_reactive_astrocytes	Timp1	Liddelow et al. 2017, Nature, PMID 28099414 (pan-reactive, Fig. 1); Zamanian et al. 2012, J Neurosci, PMID 22553043 [curated subset; not checked against the published supplementary table]
+Pan_reactive_astrocytes	Hspb1	Liddelow et al. 2017, Nature, PMID 28099414 (pan-reactive, Fig. 1); Zamanian et al. 2012, J Neurosci, PMID 22553043 [curated subset; not checked against the published supplementary table]
+Pan_reactive_astrocytes	Cxcl10	Liddelow et al. 2017, Nature, PMID 28099414 (pan-reactive, Fig. 1); Zamanian et al. 2012, J Neurosci, PMID 22553043 [curated subset; not checked against the published supplementary table]
+Pan_reactive_astrocytes	Cd44	Liddelow et al. 2017, Nature, PMID 28099414 (pan-reactive, Fig. 1); Zamanian et al. 2012, J Neurosci, PMID 22553043 [curated subset; not checked against the published supplementary table]
+Pan_reactive_astrocytes	Osmr	Liddelow et al. 2017, Nature, PMID 28099414 (pan-reactive, Fig. 1); Zamanian et al. 2012, J Neurosci, PMID 22553043 [curated subset; not checked against the published supplementary table]
+Pan_reactive_astrocytes	Cp	Liddelow et al. 2017, Nature, PMID 28099414 (pan-reactive, Fig. 1); Zamanian et al. 2012, J Neurosci, PMID 22553043 [curated subset; not checked against the published supplementary table]
+Pan_reactive_astrocytes	Serpina3n	Liddelow et al. 2017, Nature, PMID 28099414 (pan-reactive, Fig. 1); Zamanian et al. 2012, J Neurosci, PMID 22553043 [curated subset; not checked against the published supplementary table]
+Pan_reactive_astrocytes	Aspg	Liddelow et al. 2017, Nature, PMID 28099414 (pan-reactive, Fig. 1); Zamanian et al. 2012, J Neurosci, PMID 22553043 [curated subset; not checked against the published supplementary table]
+Pan_reactive_astrocytes	Vim	Liddelow et al. 2017, Nature, PMID 28099414 (pan-reactive, Fig. 1); Zamanian et al. 2012, J Neurosci, PMID 22553043 [curated subset; not checked against the published supplementary table]
+Pan_reactive_astrocytes	Gfap	Liddelow et al. 2017, Nature, PMID 28099414 (pan-reactive, Fig. 1); Zamanian et al. 2012, J Neurosci, PMID 22553043 [curated subset; not checked against the published supplementary table]
+A1_astrocytes	H2-T23	Liddelow et al. 2017, Nature, PMID 28099414 (A1-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A1_astrocytes	Serping1	Liddelow et al. 2017, Nature, PMID 28099414 (A1-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A1_astrocytes	H2-D1	Liddelow et al. 2017, Nature, PMID 28099414 (A1-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A1_astrocytes	Ggta1	Liddelow et al. 2017, Nature, PMID 28099414 (A1-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A1_astrocytes	Iigp1	Liddelow et al. 2017, Nature, PMID 28099414 (A1-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A1_astrocytes	Gbp2	Liddelow et al. 2017, Nature, PMID 28099414 (A1-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A1_astrocytes	Fbln5	Liddelow et al. 2017, Nature, PMID 28099414 (A1-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A1_astrocytes	Ugt1a1	Liddelow et al. 2017, Nature, PMID 28099414 (A1-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A1_astrocytes	Fkbp5	Liddelow et al. 2017, Nature, PMID 28099414 (A1-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A1_astrocytes	Psmb8	Liddelow et al. 2017, Nature, PMID 28099414 (A1-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A1_astrocytes	Srgn	Liddelow et al. 2017, Nature, PMID 28099414 (A1-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A1_astrocytes	Amigo2	Liddelow et al. 2017, Nature, PMID 28099414 (A1-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A2_astrocytes	Clcf1	Liddelow et al. 2017, Nature, PMID 28099414 (A2-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A2_astrocytes	Tgm1	Liddelow et al. 2017, Nature, PMID 28099414 (A2-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A2_astrocytes	Ptx3	Liddelow et al. 2017, Nature, PMID 28099414 (A2-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A2_astrocytes	S100a10	Liddelow et al. 2017, Nature, PMID 28099414 (A2-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A2_astrocytes	Sphk1	Liddelow et al. 2017, Nature, PMID 28099414 (A2-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A2_astrocytes	Cd109	Liddelow et al. 2017, Nature, PMID 28099414 (A2-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A2_astrocytes	Ptgs2	Liddelow et al. 2017, Nature, PMID 28099414 (A2-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A2_astrocytes	Emp1	Liddelow et al. 2017, Nature, PMID 28099414 (A2-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A2_astrocytes	Slc10a6	Liddelow et al. 2017, Nature, PMID 28099414 (A2-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A2_astrocytes	Tm4sf1	Liddelow et al. 2017, Nature, PMID 28099414 (A2-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A2_astrocytes	B3gnt5	Liddelow et al. 2017, Nature, PMID 28099414 (A2-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+A2_astrocytes	Cd14	Liddelow et al. 2017, Nature, PMID 28099414 (A2-specific, Fig. 1; Zamanian 2012 PMID 22553043) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Mbp	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Plp1	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Mog	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Mag	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Mobp	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Mal	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Cldn11	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Cnp	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Opalin	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Ermn	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Gjb1	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Ugt8a	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Gsn	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Trf	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Aspa	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Ndrg1	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Anln	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Tmem278	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Cryab	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Apod	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Qdpr	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Enpp6	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Fa2h	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Gpr37	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Pllp	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Tspan2	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Sirt2	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Cyp51	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Bcas1	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Klk6	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Mature_oligodendrocyte_myelin	Cd9	Zhang et al. 2014, J Neurosci, PMID 25186741 (myelinating-oligodendrocyte enriched genes; commonly used subset) [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Dcx	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Sox11	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Sox4	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Neurod1	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Neurod2	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Neurod6	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Calb2	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Eomes	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Prox1	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Stmn1	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Tubb3	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Nes	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Sox2	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Ascl1	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Mki67	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Tbr1	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Nnat	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Rbfox3	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Tubb2b	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Dpysl3	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Sema3c	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Igfbpl1	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Ncam1	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Elavl4	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Stmn2	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Neurogenesis_immature_neurons	Gap43	A priori adult hippocampal neurogenesis markers (Dcx, Sox11, Neurod1, Neurod2, Neurod6, Calb2, Eomes/Tbr2, Prox1, Stmn1, Tubb3, Nes, Sox2, Ascl1, Mki67); no single source, curated by the authors; Zhang 2014 PMID 25186741 for cell-type context [curated subset; not checked against the published supplementary table]
+Ribosomal_proteins_control	Rpl3	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl4	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl5	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl6	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl7	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl7a	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl8	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl9	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl10	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl10a	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl11	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl12	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl13	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl13a	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl14	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl15	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl17	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl18	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl18a	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl19	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl21	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl22	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl23	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl23a	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl24	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl26	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl27	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl27a	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl28	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl29	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl30	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl31	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl32	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl34	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl35	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl35a	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl36	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl37	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl37a	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpl38	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps2	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps3	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps3a1	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps4x	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps5	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps6	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps7	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps8	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps9	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps10	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps11	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps12	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps13	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps14	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps15	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps15a	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps16	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps17	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps18	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps19	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps20	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps21	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps23	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps24	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps25	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps26	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps27	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps27a	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps28	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rps29	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rpsa	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rplp0	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rplp1	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+Ribosomal_proteins_control	Rplp2	Technical control: cytosolic ribosomal protein genes (Rpl/Rps; KEGG mmu03010 / MSigDB Hallmark-style, commonly used subset)
+SenMayo_senescence	Acvr1b	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ang	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Angpt1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Angptl4	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Areg	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Axl	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Bex3	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Bmp2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Bmp6	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	C3	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ccl1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ccl2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ccl20	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ccl24	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ccl26	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ccl3	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ccl4	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ccl5	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ccl7	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ccl8	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Cd55	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Cd9	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Csf1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Csf2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Csf2rb	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ctnnb1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ctsb	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Cxcl1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Cxcl10	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Cxcl12	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Cxcl16	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Cxcl2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Cxcl3	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Cxcr2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Dkk1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Edn1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Egf	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Egfr	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ereg	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Esm1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ets2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Fas	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Fgf1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Fgf2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Fgf7	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Gdf15	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Gem	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Gmfg	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Hgf	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Hmgb1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Icam1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Icam5	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Igf1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Igfbp1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Igfbp2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Igfbp3	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Igfbp4	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Igfbp5	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Igfbp6	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Igfbp7	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Il10	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Il13	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Il15	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Il18	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Il1a	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Il1b	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Il2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Il6	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Il6st	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Il7	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Inha	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Iqgap2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Itga2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Itpka	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Jun	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Kitl	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Lcp1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Mif	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Mmp10	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Mmp12	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Mmp13	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Mmp14	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Mmp2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Mmp3	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Mmp9	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Nap1l4	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Nrg1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Pappa	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Pecam1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Pgf	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Pigf	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Plat	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Plau	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Plaur	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ptbp1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ptger2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Ptges	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Rps6ka5	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Scamp4	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Selplg	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Sema3f	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Serpinb3c	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Serpine1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Serpine2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Spp1	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Spx	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Timp2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Tnf	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Tnfrsf11b	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Tnfrsf1a	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Tnfrsf1b	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Tubgcp2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Vegfa	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Vegfc	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Vgf	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Wnt16	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+SenMayo_senescence	Wnt2	Saul et al. 2022, Nat Commun, PMID 35974106; MSigDB mouse set SAUL_SEN_MAYO
+Interferon_response	Adar	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	B2m	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Batf2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Bst2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	C1s1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Casp1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Casp8	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ccrl2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Cd47	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Cd74	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Cmpk2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Cmtr1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Cnp	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Csf1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Cxcl10	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Cxcl11	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ddx60	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Dhx58	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Eif2ak2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Elf1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Epsti1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Gbp3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Gmpr	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Helz2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Herc6	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ifi27	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ifi30	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ifi35	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ifi44	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ifi44l	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ifih1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ifit2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ifit3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ifitm1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ifitm2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ifitm3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Il15	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Il4ra	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Il7	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Irf1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Irf2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Irf7	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Irf9	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Isg15	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Isg20	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Lamp3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Lap3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Lgals3bp	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Lpar6	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ly6e	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Mov10	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Mvb12a	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Mx2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ncoa7	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Nmi	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Nub1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Oas1a	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Oasl1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ogfr	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Parp12	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Parp14	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Parp9	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Plscr1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Pnpt1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Procr	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Psma3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Psmb8	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Psmb9	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Psme1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Psme2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ripk2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Rnf31	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Rsad2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Rtp4	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Samd9l	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Sell	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Slc25a28	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Sp110	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Stat2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Tap1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Tdrd7	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Tent5a	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Tmem140	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Trafd1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Trim12c	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Trim14	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Trim21	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Trim25	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Trim26	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Txnip	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Uba7	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Ube2l6	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Usp18	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+Interferon_response	Wars1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_INTERFERON_ALPHA_RESPONSE
+OXPHOS_control	Abcb7	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Acaa1a	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Acaa2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Acadm	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Acadsb	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Acadvl	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Acat1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Aco2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Afg3l2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Aifm1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	AK157302	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Alas1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Aldh6a1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp1b1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp5f1a	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp5f1b	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp5f1c	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp5f1d	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp5f1e	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp5mc1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp5mc3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp5me	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp5mf	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp5pb	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp5pd	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp5pf	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp5po	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp6ap1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp6v0b	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp6v0c	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp6v0e	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp6v1c1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp6v1d	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp6v1e1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp6v1f	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp6v1g1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Atp6v1h	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Bax	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Bckdha	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Bdh2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Casp7	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox10	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox11	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox15	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox17	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox4i1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox5a	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox5b	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox6a1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox6b1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox6c	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox7a2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox7a2l	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox7b	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox7c	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cox8a	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cpt1a	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cs	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cyb5a	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cyb5r3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Cyc1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Decr1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Dlat	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Dld	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Dlst	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ech1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Echs1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Eci1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Etfa	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Etfb	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Etfdh	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Fdx1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Fh1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Fxn	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Glud1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Gm10053	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Got2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Gpi1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Gpx4	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Grpel1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Hadha	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Hadhb	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Hccs	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Hsd17b10	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Hspa9	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Htra2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Idh1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Idh2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Idh3a	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Idh3b	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Idh3g	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Immt	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Iscu	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ldha	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ldhb	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Lrpprc	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Maob	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mdh1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mdh2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mfn2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mgst3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mpc1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mrpl11	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mrpl15	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mrpl34	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mrpl35	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mrps11	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mrps12	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mrps15	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mrps22	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mrps30	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mtrf1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mtrr	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Mtx2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufa1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufa2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufa3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufa4	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufa5	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufa6	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufa7	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufa8	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufa9	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufab1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufb2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufb3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufb5	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufb6	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufb7	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufb8	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufc1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufc2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufs1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufs2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufs3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufs4	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufs6	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufs7	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufs8	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufv1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ndufv2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Nnt	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Nqo2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Oat	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Ogdh	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Opa1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Oxa1l	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Pdha1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Pdhb	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Pdhx	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Pdk4	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Pdp1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Phb2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Phyh	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Pmpca	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Polr2f	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Por	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Prdx3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Retsat	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Rhot1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Rhot2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Sdha	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Sdhb	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Sdhc	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Sdhd	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Slc25a11	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Slc25a12	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Slc25a20	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Slc25a3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Slc25a4	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Slc25a5	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Sucla2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Suclg1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Supv3l1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Surf1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Tcirg1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Timm10	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Timm13	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Timm17a	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Timm50	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Timm8b	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Timm9	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Tomm22	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Tomm70a	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Uqcr10	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Uqcr11	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Uqcrb	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Uqcrc1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Uqcrc2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Uqcrfs1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Uqcrh	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Uqcrq	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Vdac1	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Vdac2	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION
+OXPHOS_control	Vdac3	Liberzon et al. 2015, Cell Syst, PMID 26771021; MSigDB mouse Hallmark set HALLMARK_OXIDATIVE_PHOSPHORYLATION

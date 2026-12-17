@@ -1,0 +1,7 @@
+cell_type	cells_min	cells_max	cells_per_sample	analysed	genes_tested	genes_filtered	deg_up	deg_down	padj_lt_0.05	wt_degs	wt_degs_in_filtered	wt_degs_tested	wt_degs_deg_same_direction	spearman_wt_vs_ct
+Endothelial	84	246	84–246	TRUE	4719	8516	27	24	76	534	242	183	18	0.6082
+Microglia	233	809	233–809	TRUE	8217	10193	93	51	369	534	214	142	57	0.6385
+Astrocyte	152	437	152–437	TRUE	4188	10011	21	14	66	534	203	77	13	0.6862
+Oligodendrocyte	276	650	276–650	TRUE	8637	10223	133	98	521	534	233	176	77	0.7609
+OPC	32	169	32–169	TRUE	435	8685	6	0	38	534	185	14	1	0.6315
+Neuron	60	140	60–140	TRUE	2456	6155	160	8	169	534	181	106	9	0.5819

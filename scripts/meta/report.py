@@ -72,6 +72,32 @@ dcols = [c for c in ["dataset", "species", "treatment", "drug_class", "sex", "ag
                      "platform", "method", "n_per_group", "genes_tested", "deg_up", "deg_down"] if c in design]
 r.table(design[dcols], "Design of each dataset (`results/design_table.tsv`; DEGs from each `de_summary.tsv`).")
 
+# ---------------------------------------------------------------- power
+power_path = getattr(inp, "power", None)
+if power_path:
+    pw = pd.read_csv(power_path, sep="\t")
+    pa = pw[pw["expression_decile"].astype(str) == "all"].copy()
+    r.h2("What each dataset could detect")
+    lfc_cut = pa["lfc_cutoff"].iloc[0] if "lfc_cutoff" in pa else 0.5
+    best = pa.sort_values("median_MDE_strict").iloc[0]
+    worst = pa.sort_values("median_MDE_strict").iloc[-1]
+    r.md(f"""
+"No DEG" is not "no effect". For every tested gene, the standard error of its log2FC gives the smallest change
+the dataset could detect with 80% power (`MDE = (z(1 - alpha/2) + z(0.8)) x SE`; for limma the SE implied by the
+moderated-t p-value). The strict alpha is the largest raw p-value that reached padj < 0.05 in the dataset, or
+Bonferroni when no gene did. At that level the median detectable |log2FC| ranges from
+{best['median_MDE_strict']:.2f} ({best['dataset']}) to {worst['median_MDE_strict']:.2f} ({worst['dataset']}); the
+share of genes whose MDE is below the DEG cutoff of {lfc_cut} goes from {pa['frac_MDE_strict_below_lfc_cutoff'].max():.0%}
+down to {pa['frac_MDE_strict_below_lfc_cutoff'].min():.0%}. Datasets without DEGs therefore exclude large changes,
+not moderate ones, and low-expressed genes could only be detected with very large changes everywhere.
+""")
+    r.figure(inp.power_plot, "Median minimum detectable |log2FC| (strict alpha, 80% power) by expression decile; "
+             f"dashed line: the DEG cutoff {lfc_cut}.", width="70%", code=["power"])
+    r.table(pa[[c for c in ["dataset", "n_per_group", "genes", "median_SE", "median_MDE_nominal",
+                            "median_MDE_strict", "frac_MDE_strict_below_lfc_cutoff", "alpha_strict",
+                            "alpha_strict_source"] if c in pa]],
+            "Detectable effect per dataset (`results/power.tsv` has the values per expression decile).", digits=3)
+
 # ---------------------------------------------------------------- concordance
 r.h2("Concordance between datasets")
 pos = conc_g.sort_values("spearman_stat", ascending=False).iloc[0]
@@ -106,6 +132,42 @@ r.table(piv, "Gene-set-level concordance: Spearman of the signed camera scores (
         digits=3)
 r.table(ovl[ovl["n"] > 0].sort_values("p_value"), "DEG overlap by direction, pairs with at least one shared DEG "
         "(`results/overlap_directional.tsv` has every test).", digits=3, collapsed=True)
+
+# ---------------------------------------------------------------- signatures
+sig_meta_path = getattr(inp, "sig_meta", None)
+if sig_meta_path:
+    sm_ = pd.read_csv(sig_meta_path, sep="\t")
+    se_ = pd.read_csv(inp.sig_effects, sep="\t")
+    bio = sm_[sm_["class"] != "control"] if "class" in sm_ else sm_[~sm_["signature"].str.endswith("_control")]
+    ctrl = sm_[~sm_.index.isin(bio.index)]
+    n_sig = int((bio["padj"] < 0.05).sum())
+    lowest = bio.sort_values("p_knha").iloc[0]
+    strong = se_[(se_["p"] < 0.05) & ~se_["signature"].str.endswith("_control")]
+    r.h2("Pre-specified gene signatures")
+    r.md(f"""
+A few gene signatures chosen before looking at the data, relevant to chemotherapy-induced cognitive impairment
+(senescence, microglial activation, reactive astrocytes, myelin, neurogenesis, interferon response), plus ribosomal
+and OXPHOS genes as technical controls (`data/signatures.tsv`). Each sample gets the mean z-score of the log
+expression of the signature's genes (genes matched across species by key; a signature needs at least 5 genes in a
+dataset); the group difference is a standardized effect (Hedges g) from the project's own model (covariates
+included), and the datasets are combined with a random-effects model (Knapp-Hartung, BH over the
+{len(bio)} biological signatures). Few tests and no gene-level cutoff make this more sensitive than DEG overlap.
+
+**{n_sig} of {len(bio)} signatures** have padj < 0.05. The lowest p is {lowest['signature']} (pooled g
+{lowest['g']:.2f}, p {lowest['p_knha']:.2g}). {len(strong)} dataset-level effects reach p < 0.05
+({", ".join(sorted(set(strong["dataset"]))) or "none"}), so single-dataset effects exist but do not
+replicate across datasets.
+
+Sources: SenMayo, interferon-alpha and OXPHOS are the published mouse gene sets from MSigDB (`SAUL_SEN_MAYO`,
+Hallmark). The microglia, astrocyte, myelin and neurogenesis lists are curated subsets of the cited papers and have
+not been checked against their supplementary tables; read them as exploratory.
+""")
+    r.figure(inp.sig_plot, "Hedges g (95% CI) of each signature in each dataset and the pooled random-effects "
+             "estimate; technical controls in the shaded block.", width="85%", code=["signatures"])
+    cols = [c for c in ["signature", "k", "n_genes", "g", "ci_lb", "ci_ub", "p_knha", "padj", "I2", "n_same_sign"]
+            if c in sm_]
+    r.table(sm_[cols], "Random-effects meta-analysis of the signatures (`results/signature_meta.tsv`; per-dataset "
+            "effects in `results/signature_effects.tsv`).", digits=3)
 
 # ---------------------------------------------------------------- DEG table
 r.h2("DEG table")
@@ -229,6 +291,10 @@ r.appendix(
         ("results/pairwise_overlap.csv", "Pairwise DEG overlap ignoring direction (former table)"),
         ("results/meta_random_effects.csv", "Random-effects meta-analysis of every gene in >= min_datasets datasets"),
         ("results/meta_permutation.tsv", "Permutation null of the meta-analysis"),
+        ("results/power.tsv", "Minimum detectable |log2FC| per dataset and expression decile"),
+        ("results/signature_scores.tsv", "Signature score of every sample"),
+        ("results/signature_effects.tsv", "Signature effect (Hedges g) per dataset"),
+        ("results/signature_meta.tsv", "Random-effects meta-analysis of the signatures"),
         ("results/meta_lodo.tsv", "Leave-one-dataset-out meta-analysis"),
         ("plots/concordance.png", "Concordance heatmaps"),
         ("plots/meta_volcano.png", "Meta-analysis volcano"),

@@ -30,6 +30,8 @@ SUMMARIES = [f"{d['project']}/results/de_summary.tsv" for d in DATASETS.values()
 CAMERA_KEGG = [f"{d['project']}/results/camera_KEGG.csv" for d in DATASETS.values()]
 CAMERA_GO = [f"{d['project']}/results/camera_GO_BP.csv" for d in DATASETS.values()]
 COLDATA = [f"{d['project']}/data/colData.csv" for d in DATASETS.values()]
+EXPRESSION = [f"{d['project']}/results/" + ("log2_normalized_counts.csv" if d["method"].startswith("limma")
+                                             else "normalized_counts.csv") for d in DATASETS.values()]
 
 
 def settings(*keys):
@@ -44,6 +46,8 @@ rule all:
         "results/pairwise_overlap.csv",
         "results/meta_random_effects.csv",
         "results/concordance_genes.tsv",
+        "results/power.tsv",
+        "results/signature_meta.tsv",
         "reports/report.html",
 
 
@@ -134,6 +138,53 @@ rule concordance:
 
 
 # ------------------------------------------------------------
+# Power: minimum detectable |log2FC| per dataset and expression decile (audit stage 8).
+# ------------------------------------------------------------
+rule power:
+    input:
+        top_tables=TOP_TABLES,
+        summaries=SUMMARIES,
+        coldata=COLDATA,
+    output:
+        table="results/power.tsv",
+        plot="plots/power.png",
+    params:
+        settings=settings("datasets"),
+    conda:
+        ENV
+    log:
+        "logs/power.log",
+    script:
+        "../scripts/meta/power.R"
+
+
+# ------------------------------------------------------------
+# A-priori signatures (senescence, microglia, astrocytes, myelin, neurogenesis, interferon; technical controls):
+# per-sample scores, Hedges g per dataset, random-effects meta per signature (audit stage 8).
+# ------------------------------------------------------------
+rule signatures:
+    input:
+        signatures="data/signatures.tsv",
+        gene_map="results/gene_map.csv",
+        expression=EXPRESSION,
+        coldata=COLDATA,
+        summaries=SUMMARIES,
+    output:
+        scores="results/signature_scores.tsv",
+        effects="results/signature_effects.tsv",
+        meta="results/signature_meta.tsv",
+        plot="plots/signatures.png",
+    params:
+        settings=settings("datasets"),
+    conda:
+        ENV_META
+    log:
+        "logs/signatures.log",
+    script:
+        "../scripts/meta/signatures.R"
+
+
+# ------------------------------------------------------------
 # Random-effects meta-analysis per gene (metafor), on log2FC / lfcSE of every dataset.
 # ------------------------------------------------------------
 rule meta_random_effects:
@@ -195,11 +246,17 @@ rule report:
         overlap_dir=rules.concordance.output.overlap,
         design=rules.concordance.output.design,
         conc_plot=rules.concordance.output.plot,
+        power=rules.power.output.table,
+        power_plot=rules.power.output.plot,
+        sig_effects=rules.signatures.output.effects,
+        sig_meta=rules.signatures.output.meta,
+        sig_plot=rules.signatures.output.plot,
         session=["reports/sessionInfo.txt", "reports/sessionInfo_metafor.txt"],
         config="config.yaml",
         envs=["envs/limma.yaml", "envs/metafor.yaml", "envs/report.yaml"],
         scripts=["../scripts/html_report.py", "../scripts/annotation_snapshots.py"],
-        code=["../scripts/meta/plots.py", "../scripts/meta/concordance.R"],
+        code=["../scripts/meta/plots.py", "../scripts/meta/concordance.R", "../scripts/meta/power.R",
+              "../scripts/meta/signatures.R"],
     output:
         html="reports/report.html",
     params:

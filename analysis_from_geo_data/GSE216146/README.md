@@ -82,6 +82,34 @@ though, rises more than the endothelial share. Choroid plexus genes (*Ttr*, *Fol
 even without choroid plexus cells, probably ambient RNA from CN2 (38% choroid plexus cells). Neurons are few
 (4.6–7.0% of the cells used), as usual in single-cell suspensions of adult brain.
 
+## Cell-type-resolved pseudobulk (rule `celltype_de`)
+
+Separates a change in cell composition from a cell-intrinsic expression change (audit AUD-15).
+`scripts/de/07_celltype_de.R` reads the same raw files, cells, samples and symbol update as `prepare`, sums the
+counts per sample **and** major cell type (sparse, no dense full matrix) and, for each type of
+`celltype_de.cell_types` in `config.yaml`, runs DESeq2 `~ batch + group` with the project filter, apeglm shrinkage
+and the repository DEG rule (`padj < 0.05`, `|apeglm log2FC| > 0.5`). A type is analysed only if every sample has
+at least `celltype_de.min_cells` cells (20). Composition: quasi-binomial GLM of the cell counts per sample
+(type vs the other cells used, `~ batch + group`), BH-adjusted over the cell types.
+Outputs: `results/celltype/<type>_top_table.csv`, `results/celltype_summary.tsv` (DEGs per type and agreement
+with the whole-tissue DEGs), `results/celltype_composition_test.tsv`, `plots/celltype_de.png`.
+
+### Current result
+
+- DEGs (up / down in CIS): Endothelial 27 / 24, Microglia 93 / 51, Astrocyte 21 / 14, Oligodendrocyte 133 / 98,
+  OPC 6 / 0, Neuron 160 / 8 (cells per sample from 32 to 809; OPC and Neuron have the fewest, so few genes pass
+  the filter).
+- Spearman correlation of the whole-tissue and cell-type log2FC of the 534 whole-tissue DEGs (those tested in the
+  type): 0.58-0.76 (Oligodendrocyte 0.76, Endothelial 0.61, Microglia 0.64).
+- Composition (CIS vs PBS): endothelial share 7.2% -> 11.6% (ratio 1.6, p = 0.16, BH 0.53); no cell type is
+  significant after BH (smallest p: progenitor 0.022, fibroblast 0.036, unadjusted); with n = 3 per group the test
+  has little power.
+- Endothelial question: within endothelial cells the pan-endothelial markers do not change (*Pecam1* -0.01, *Cldn5*
+  -0.04, *Flt1* 0.00 log2FC), so their small whole-tissue increase (0.2-0.5) is explained by the larger endothelial
+  share. *Vwf* (1.7), *Adm* (1.5), *Depp1* and *Sult1a1* rise inside endothelial cells (padj < 0.05), so the
+  vascular signal has a cell-intrinsic part as well; *Cxcl12* (+2.9) is a DEG in oligodendrocytes, not
+  endothelium. Not every whole-tissue DEG can be assigned: only 14-183 of them are tested per type.
+
 ## Running
 
 ```bash

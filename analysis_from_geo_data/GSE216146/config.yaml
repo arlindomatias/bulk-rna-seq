@@ -113,4 +113,12 @@ sensitivity:
     description: "Endothelial cell fraction as a covariate (composition, audit AUD-15)"
     covariates: [frac_Endothelial]
 
+# ---- Cell-type-resolved pseudobulk (rule celltype_de, scripts/de/07_celltype_de.R; audit AUD-15) ----
+# Kept outside `scrna:` so that the params of rule prepare do not change.
+celltype_de:
+  cell_types: [Endothelial, Microglia, Astrocyte, Oligodendrocyte, OPC, Neuron]   # values of cell_type_column
+  min_cells: 20          # a cell type is analysed only if every sample of both groups has >= min_cells cells
+  heatmap_top_n: 15      # figure panel C: the top whole-tissue DEGs (by padj) ...
+  heatmap_genes: [Vwf, Cxcl12, Adm, Cryab, Pecam1, Cldn5, Flt1]   # ... plus these genes
+
 seed: 123

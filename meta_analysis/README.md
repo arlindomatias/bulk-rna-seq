@@ -27,6 +27,11 @@ more datasets. With the primary rule (genes in >= 3 datasets, Knapp-Hartung test
 >= 2 studies) there is **no meta DEG**; the former z-test rule gives 8 genes, about what the permutation null gives
 (`results/meta_permutation.tsv`). See `reports/report.html`.
 
+**Signatures and power (2026-12-17).** Nine pre-specified signatures (senescence, microglia, astrocytes, myelin,
+neurogenesis, interferon) plus two technical controls are scored in every dataset (`results/signature_*.tsv`); none
+is consistent across datasets. `results/power.tsv` gives the smallest |log2FC| each dataset could detect: datasets
+without DEGs exclude large changes, not moderate ones.
+
 ## Outputs
 
 | File | Contents |

@@ -323,6 +323,25 @@ if pv:
         pid = os.path.basename(f).split(".")[0]
         r.figure(f, f"KEGG {pid}: {names.get(pid, '')}.")
 
+# ---------------------------------------------------------------- cell types (single-cell pseudobulk projects)
+ct_sum = read_input("celltype_summary", sep="\t")
+if len(ct_sum):
+    ct_comp = read_input("celltype_composition", sep="\t")
+    r.h2("Cell-type-resolved differential expression")
+    r.md("""
+The whole-tissue pseudobulk mixes cell types, so a DEG can come from a change in cell proportions or from a
+change inside cells. Here each major cell type is summed per sample and tested separately with the same model
+and DEG rule; the composition test compares cell-type proportions between groups (quasi-binomial GLM with the same
+covariates, BH over types). The Spearman column compares the whole-tissue and cell-type log2FC of the whole-tissue
+DEGs tested in that type: a gene that changes inside one cell type keeps its fold change there, while a pure
+composition effect does not.
+""")
+    r.figure(f"{P}/celltype_de.png", "Cell-type composition, DEGs per cell type and log2FC of selected whole-tissue "
+             "DEGs in each cell type.", optional=True, code=["celltype_de"])
+    r.table(ct_sum, "DEGs per cell type (`results/celltype_summary.tsv`; tables in `results/celltype/`).", digits=3)
+    if len(ct_comp):
+        r.table(ct_comp, "Cell-type proportions by group (`results/celltype_composition_test.tsv`).", digits=3)
+
 # ---------------------------------------------------------------- camera
 r.h2("Correlation-aware gene-set tests")
 if len(cam_kegg):
