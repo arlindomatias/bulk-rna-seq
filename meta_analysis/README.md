@@ -5,13 +5,14 @@ their overlap between datasets.
 
 **Report:** [arlindomatias.github.io/bulk-rna-seq/meta_analysis/reports/report.html](https://arlindomatias.github.io/bulk-rna-seq/meta_analysis/reports/report.html)
 
-| Dataset | Project | Species | Method |
-|---|---|---|---|
-| GSE295281 | [`../bulk_rna_seq_tximport`](../bulk_rna_seq_tximport) | mouse | DESeq2 |
-| GSE178812 | [`../analysis_from_geo_data/GSE178812`](../analysis_from_geo_data/GSE178812) | mouse | DESeq2 |
-| GSE236404 | [`../analysis_from_geo_data/GSE236404`](../analysis_from_geo_data/GSE236404) | rat | limma-trend |
-| GSE267844 | [`../analysis_from_geo_data/GSE267844`](../analysis_from_geo_data/GSE267844) | rat | limma-trend (FPKM) |
-| GSE325554 | [`../analysis_from_geo_data/GSE325554`](../analysis_from_geo_data/GSE325554) | mouse | DESeq2 (Visium hippocampus pseudobulk) |
+| Dataset | Project | Animals | Chemo | Treatment regimen | Tissue collected after last dose | DEGs (up / down) |
+|---|---|---|---|---|---|---:|---:|
+| GSE295281 | [`../bulk_rna_seq_tximport`](../bulk_rna_seq_tximport) | C57BL/6J mouse (Jackson), female, 12 weeks at start | Doxorrubicina + ciclofosfamida (AC), depois paclitaxel (T); controle salina | DOX 2 mg/kg + CYP 50 mg/kg i.p., 1×/semana ×4 (dias 1, 7, 14, 21); depois PTX 5 mg/kg i.p., 1×/semana ×4 (dias 28, 35, 42, 49) | 31 dias (derived; última injeção no dia 49, eutanásia no dia 80; mesma coorte) | 194 / 295 |
+| GSE178812 | [`../analysis_from_geo_data/GSE178812`](../analysis_from_geo_data/GSE178812) | C57BL/6J mouse (Jackson), male, ~4 months at injection; euthanized at 5 months | Doxorrubicina (+/− MitoQ); sham = PBS | Dose única de 10 mg/kg i.p.; MitoQ 250 µM na água por 4 semanas logo após | ~1 mês (derived; de 4 para 5 meses de idade; número exato de dias não informado) | 5 / 37 |
+| GSE236404 | [`../analysis_from_geo_data/GSE236404`](../analysis_from_geo_data/GSE236404) | Fischer 344 rat (NIA colonies), male, 6 months at start | Doxorrubicina (+/− ABT-263) | Dox 2 mg/kg i.p., 1×/semana ×4; ABT-263 12 mg/kg por gavagem, 5 dias seguidos a cada 2 semanas | Não informado para os ratos do RNA-seq. Estimativa derivada: ≈ 3 semanas (Fig. 1a: última Dox no início da semana 4, eutanásia na semana 7; texto: 1 semana após o último ABT + 2 semanas) | 0 / 0 |
+| GSE267844 | [`../analysis_from_geo_data/GSE267844`](../analysis_from_geo_data/GSE267844) | *Rattus norvegicus*; linhagem, sexo e idade não informados | Docetaxel (Qilu); DTX-ED também recebe edaravona dexborneol 3 mg/kg i.p./dia ×14 dias, começando 3 dias após o fim do DTX | 3 mg/kg i.p., 1×/semana ×4 | Não informado | 0 / 0 |
+| GSE325554 | [`../analysis_from_geo_data/GSE325554`](../analysis_from_geo_data/GSE325554) | p16-3MR mouse (genetic background and supplier not reported), male, 3 months at start; GEO: 9–10 months at collection | Paclitaxel (veículo DMSO + salina); GCV ou ABT-263 após o protocolo | 5 mg/kg/dia i.p., 2 ciclos de 5 dias com intervalo de 7 dias (17 dias do primeiro ao último, derived) | ≈ 6 meses (texto diz "6 months after the PTX protocol"; não esclarece se conta do início ou do fim) | 3 / 1 |
+| GSE216146 | [`../analysis_from_geo_data/GSE216146`](../analysis_from_geo_data/GSE216146) | C57BL/6J mouse (Jackson), female, 9 weeks | Cisplatina (controle PBS) | 2.3 mg/kg i.p., dias 1–5 e 11–15, com 5 dias de descanso | 7 dias (derived; última dose no dia 15, coleta no "22nd day from the first" injection; convenção de contagem de dias pode mudar isso em ±1) | 308 / 226 |
 
 Nothing is refitted here: the workflow reads each project's `results/top_table.csv` and
 `results/de_summary.tsv` and applies the same DEG rule as that project (`deg_criterion`, `deg_cutoff`,
