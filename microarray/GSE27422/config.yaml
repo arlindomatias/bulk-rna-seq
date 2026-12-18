@@ -1,0 +1,104 @@
+# ============================================================
+# Dataset configuration (GSE27422). The scripts in ../scripts/microarray/ are dataset-agnostic: everything
+# that differs between datasets is here.
+# ============================================================
+
+dataset: GSE27422
+title: "Cyclophosphamide (CTX) vs untreated, mouse peripheral blood leukocytes, days 1, 2 and 5"
+
+# Raw GenePix files (.gpr.gz, one per slide) and the GEO SOFT file (sample annotation, platform table and the
+# authors' normalized log-ratios, used as a check). Raw files are heavy and stay under $DATA/<raw_subdir>; the
+# tar is downloaded and extracted there only when that folder is missing. The SOFT file is kept in data/.
+input:
+  geo_accession: GSE27422
+  raw_tar_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27422/suppl/GSE27422_RAW.tar
+  raw_subdir: GSE27422/GSE27422_RAW
+  series_soft_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27422/soft/GSE27422_family.soft.gz
+  series_soft: data/GSE27422_family.soft.gz
+  # GEO publishes every slide twice: GSM "_a" and "_b" carry the same .gpr file and are the two duplicate
+  # spots of each probe ("technical replicates"). One slide = one array = one mouse.
+  slide_pattern: "^(GSM[0-9]+)_(.+)_([ab])\\.gpr\\.gz$"
+  keep_suffix: a
+
+# Two-colour design with a common reference: sample (Cy5, red) vs pool of untreated bone marrow (Cy3, green).
+# M = log2(sample / reference); every array has the same reference, so group differences of M are log2FC.
+arrays:
+  sample_channel: R          # Cy5
+  reference_channel: G       # Cy3
+  # Spot weights from the GenePix flags: spots flagged below this value (-50: bad -100, not found -75) get 0.
+  flag_cutoff: -50
+  background: normexp        # limma backgroundCorrect(method = ...)
+  background_offset: 50
+  within: printtiploess      # normalizeWithinArrays(method = ...): one loess per print-tip block
+  between: scale             # normalizeBetweenArrays on M (none | scale | quantile)
+  # Probe IDs that are not genes: alignment/control spots and empty spots (regular expressions on the ID).
+  control_patterns: ["alignement_grids", "^$"]
+  empty_pattern: "^$"        # empty spots: their A-values set the intensity filter
+  ndups: 2                   # each probe is spotted twice per slide (duplicateCorrelation)
+
+# GEO sample title -> group label (valid R names). First matching pattern wins.
+groups:
+  patterns:
+    CTRL: "^Control"
+    CTX_D1: "1 day"
+    CTX_D2: "2 days"
+    CTX_D5: "5 days"
+  reference: CTRL
+  levels: [CTRL, CTX_D1, CTX_D2, CTX_D5]
+  descriptions:
+    CTRL: "untreated"
+    CTX_D1: "1 day after cyclophosphamide (83 mg/kg i.p.)"
+    CTX_D2: "2 days after cyclophosphamide"
+    CTX_D5: "5 days after cyclophosphamide"
+  colors:
+    CTRL: "#3399FF"
+    CTX_D1: "#CC0000"
+    CTX_D2: "#FF8C00"
+    CTX_D5: "#7B3294"
+
+# Arrays (sample ids = GSM of the "_a" file) removed from the analysis.
+exclude_samples: []
+
+# A probe is kept when its average log2 intensity A is above the 95th percentile of the empty spots in at least
+# min_samples arrays (smallest group size) and it has an Entrez ID.
+filter:
+  empty_quantile: 0.95
+  min_samples: 3
+
+# Contrasts tested (limma contrasts.fit). Positive log2FC = higher in the treated group.
+contrasts:
+  CTX_D1: "CTX_D1 - CTRL"
+  CTX_D2: "CTX_D2 - CTRL"
+  CTX_D5: "CTX_D5 - CTRL"
+# Contrast used for the STRING network and pathview maps (the paper's main time point: day 1).
+primary_contrast: CTX_D1
+
+de:
+  # limma eBayes. trend: the residual SD falls with intensity A (r = -0.66 on 2026-11-21), so the prior
+  # variance follows A (limma-trend); robust: protects against probes with outlying variances.
+  trend: true
+  robust: true
+  padj: 0.05             # FDR cutoff
+  pvalue_fallback: 0.01  # unadjusted p, used only when no probe of a contrast has padj < padj (exploratory)
+  lfc: 1                 # minimum |log2FC| (2-fold, the usual microarray cutoff)
+
+plots:
+  heatmap_max_genes: 60
+  # Genes the paper highlights (Th17 / inflammatory / danger signals); plotted over time when present.
+  marker_genes: [Il6, Il1b, Il17a, Il23a, Tlr2, Tlr4, S100a8, S100a9, Ccr2, Cxcr4, Ifng, Foxp3, Il10, Tgfb1]
+
+enrichment:
+  orgdb: org.Mm.eg.db
+  organism_kegg: mmu
+  species_name: Mus musculus
+  min_gs_size: 10
+  max_gs_size: 500
+  pvalue_cutoff: 0.05
+  gsea_plot_top_n: 3
+  pathview_top_n: 3
+  string_version: "12.0"
+  string_species: 10090
+  string_score: 700
+  string_cache: cache/string
+
+seed: 123

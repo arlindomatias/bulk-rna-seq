@@ -1,0 +1,214 @@
+# ============================================================
+# Two-colour microarray (GenePix): GSE27422
+# Peripheral blood leukocytes of DBA/2 mice, untreated vs 1, 2 and 5 days after cyclophosphamide (CTX).
+# Common-reference design (sample Cy5 vs pooled bone marrow Cy3), MICROCRIBI Mouse 13K oligo array with every
+# probe spotted twice. limma: normexp + print-tip loess, duplicateCorrelation, one contrast per time point.
+# Scripts: ../scripts/microarray/ (dataset-agnostic); everything specific to the dataset is in config.yaml.
+#
+# Requires Snakemake 9 and the DATA environment variable (raw .gpr files under $DATA/<input.raw_subdir>).
+# Usage (from this folder):
+#   conda activate genomic-variants        # Snakemake 9
+#   snakemake -n --use-conda               # dry-run
+#   snakemake --use-conda --cores 2
+#
+# R environment `microarray` (envs/microarray.yaml, pinned by envs/microarray.linux-64.pin.txt);
+# report: envs/report.yaml. kegg_annotation and enrichment need internet (KEGG REST, STRING, pathview).
+# ============================================================
+
+configfile: "config.yaml"
+
+ENV = "envs/microarray.yaml"
+ENV_REPORT = "envs/report.yaml"
+S = "../scripts/microarray"
+KEGG_ORG = config["enrichment"]["organism_kegg"]
+CONTRASTS = list(config["contrasts"])
+
+
+rule all:
+    input:
+        "results/de_summary.tsv",
+        expand("results/de_{contrast}.csv", contrast=CONTRASTS),
+        expand("results/GSEA_GO_{contrast}.csv", contrast=CONTRASTS),
+        expand("results/GSEA_KEGG_{contrast}.csv", contrast=CONTRASTS),
+        "results/enrichment_STRING.csv",
+        "reports/report.html",
+
+
+# ------------------------------------------------------------
+# 01: GenePix files + GEO SOFT -> RGList, array sheet, probe annotation, GEO normalized values.
+# Downloads the raw tar into $DATA and the SOFT file into data/ only when they are missing.
+# ------------------------------------------------------------
+rule prepare:
+    output:
+        rg="data/rg_raw.rds",
+        coldata="data/colData.csv",
+        annotation="data/probe_annotation.csv",
+        geo_values="data/geo_values.csv",
+        arrays="results/arrays.tsv",
+    conda:
+        ENV
+    log:
+        "logs/prepare.log",
+    script:
+        f"{S}/01_prepare_genepix.R"
+
+
+# ------------------------------------------------------------
+# 02: normalization, probe filter, QC plots and limma for every contrast in config `contrasts:`
+# ------------------------------------------------------------
+rule differential:
+    input:
+        rg=rules.prepare.output.rg,
+        coldata=rules.prepare.output.coldata,
+        geo_values=rules.prepare.output.geo_values,
+    output:
+        fit="data/fit.rds",
+        tables=expand("results/de_{contrast}.csv", contrast=CONTRASTS),
+        f_test="results/de_any_time.csv",
+        summary="results/de_summary.tsv",
+        filter_summary="results/probe_filter.tsv",
+        geo_check="results/geo_value_check.tsv",
+        normalized="results/normalized_M.csv",
+        ma_arrays="plots/ma_arrays.png",
+        boxplot="plots/boxplot_M.png",
+        intensity_filter="plots/intensity_filter.png",
+        pca="plots/pca.png",
+        sample_dist="plots/sample_distances.png",
+        mean_variance="plots/mean_variance.png",
+        duplicate_spots="plots/duplicate_spots.png",
+        volcano=expand("plots/volcano_{contrast}.png", contrast=CONTRASTS),
+        ma="plots/MAplot.png",
+        pvalues="plots/pvalue_histogram.png",
+        deg_counts="plots/deg_counts.png",
+        deg_overlap="plots/deg_overlap.png",
+        heatmap="plots/heatmap.png",
+        logfc_heatmap="plots/logfc_heatmap.png",
+        markers="plots/marker_genes.png",
+    conda:
+        ENV
+    log:
+        "logs/differential.log",
+    script:
+        f"{S}/02_differential_expression.R"
+
+
+# KEGG gene–pathway table downloaded once (same rule as bulk-rna-seq). Delete cache/kegg/ to refresh.
+rule kegg_annotation:
+    output:
+        link=f"cache/kegg/{KEGG_ORG}_link_pathway.tsv",
+        names=f"cache/kegg/{KEGG_ORG}_list_pathway.tsv",
+    params:
+        url="https://rest.kegg.jp",
+        org=KEGG_ORG,
+    log:
+        "logs/kegg_annotation.log",
+    shell:
+        """
+        (date -Iseconds
+         curl -fsS --retry 5 --retry-all-errors --retry-delay 30 -m 1800 \\
+             -o {output.link}.part {params.url}/link/{params.org}/pathway
+         curl -fsS --retry 5 --retry-all-errors --retry-delay 30 -m 600 \\
+             -o {output.names}.part {params.url}/list/pathway/{params.org}
+         test -s {output.link}.part && test -s {output.names}.part
+         mv {output.link}.part {output.link}
+         mv {output.names}.part {output.names}
+         wc -l {output.link} {output.names}) > {log} 2>&1
+        """
+
+
+# ------------------------------------------------------------
+# 03: GSEA GO/KEGG per contrast (moderated t), NES comparison, pathview and STRING (primary contrast)
+# ------------------------------------------------------------
+rule enrichment:
+    input:
+        tables=rules.differential.output.tables,
+        kegg_link=rules.kegg_annotation.output.link,
+        kegg_names=rules.kegg_annotation.output.names,
+    output:
+        go=expand("results/GSEA_GO_{contrast}.csv", contrast=CONTRASTS),
+        kegg=expand("results/GSEA_KEGG_{contrast}.csv", contrast=CONTRASTS),
+        dot_go=expand("plots/dotplot_GO_{contrast}.png", contrast=CONTRASTS),
+        dot_kegg=expand("plots/dotplot_KEGG_{contrast}.png", contrast=CONTRASTS),
+        compare_go="plots/gsea_comparison_GO.png",
+        compare_kegg="plots/gsea_comparison_KEGG.png",
+        gsea_primary="plots/gsea_primary.png",
+        string="results/enrichment_STRING.csv",
+        edges="results/edges_PPI.csv",
+        nodes="results/nodes_PPI.csv",
+        ppi="plots/rede_PPI.png",
+        string_plot="plots/enrichment_STRING.png",
+        session="reports/sessionInfo.txt",
+    conda:
+        ENV
+    log:
+        "logs/enrichment.log",
+    script:
+        f"{S}/03_enrichment.R"
+
+
+# ------------------------------------------------------------
+# Report: HTML summary of the whole analysis (plots/ + results/)
+# ------------------------------------------------------------
+rule report:
+    input:
+        coldata=rules.prepare.output.coldata,
+        arrays=rules.prepare.output.arrays,
+        summary=rules.differential.output.summary,
+        tables=rules.differential.output.tables,
+        f_test=rules.differential.output.f_test,
+        filter_summary=rules.differential.output.filter_summary,
+        geo_check=rules.differential.output.geo_check,
+        plots=[f for k, f in rules.differential.output.items() if str(f).endswith(".png")]
+        + [f for k, f in rules.enrichment.output.items() if str(f).endswith(".png")],
+        go=rules.enrichment.output.go,
+        kegg=rules.enrichment.output.kegg,
+        string=rules.enrichment.output.string,
+        edges=rules.enrichment.output.edges,
+        nodes=rules.enrichment.output.nodes,
+        session=rules.enrichment.output.session,
+        config=["config.yaml"],
+        envs=["envs/microarray.yaml", "envs/report.yaml"],
+        scripts=[f"{S}/report.py", "../scripts/html_report.py"],
+        code=[f"{S}/02_differential_expression.R", f"{S}/03_enrichment.R"],
+    output:
+        html="reports/report.html",
+    params:
+        title=f"{config['dataset']}: cyclophosphamide and peripheral blood leukocyte gene expression",
+        subtitle=config["title"],
+        paper="""
+Moschella F, Valentini M, Aricò E, Macchia I, Sestili P, D'Urso MT, Alessandri C, Belardelli F, Proietti E.
+*Unraveling cancer chemoimmunotherapy mechanisms by gene and protein expression profiling of responses to
+cyclophosphamide.* Cancer Res 71 (2011) 3528–39,
+[doi:10.1158/0008-5472.CAN-10-4523](https://doi.org/10.1158/0008-5472.CAN-10-4523), PMID 21444678.
+""",
+        design="""
+Peripheral blood leukocytes (PBL) of **DBA/2 mice**, untreated or 1, 2 and 5 days after a single
+intraperitoneal dose of **cyclophosphamide (CTX, 83 mg/kg)**. The paper profiled bone marrow, spleen and blood
+of tumour-bearing mice; this series (part of SuperSeries GSE27440) is the blood part.
+
+Each mouse was hybridized on one **two-colour spotted oligonucleotide array** (MICROCRIBI Mouse 13K, Operon
+v1.1; GPL13209) against a **common reference** (a pool of untreated bone-marrow RNA): sample in Cy5 (red),
+reference in Cy3 (green), scanned on a GenePix 4200A and quantified with GenePix Pro 6.0. Every probe is
+printed **twice** on each slide (same block, 15 rows apart).
+""",
+        geo_note="""
+GEO lists **30 samples**, but they are **15 slides**: each slide appears twice ("Technical Replicate 1" and
+"2", files `_a` and `_b`), and both GSMs carry the **same** `.gpr` file; their VALUE columns are the first and
+second spot of each probe. "Two replicates per array" in the GEO design means these duplicate spots, not
+separate hybridizations. Day 5 has 3 slides (replicate D2 is missing). Treating the 30 GSMs as independent
+samples would double the sample size and give false precision; here each slide is one array, and the duplicate
+spots enter the model through `duplicateCorrelation`.
+""",
+        paper_analysis="""
+The authors normalized each array with LOWESS on background-subtracted intensities in BRB-ArrayTools
+(log2 Cy5/Cy3, the GEO VALUE column) and reported genes modulated early and transiently by CTX: danger
+signals, pattern-recognition receptors, inflammatory mediators, growth factors, cytokines, chemokines and
+their receptors, and a T helper 17 (Th17)-related signature; they concluded that about **day 1** after CTX is
+the best time for adoptive immunotherapy.
+""",
+    conda:
+        ENV_REPORT
+    log:
+        "logs/report.log",
+    script:
+        f"{S}/report.py"

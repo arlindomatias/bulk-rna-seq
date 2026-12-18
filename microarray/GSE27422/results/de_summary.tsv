@@ -1,0 +1,5 @@
+contrast	comparison	arrays	probes_tested	genes_tested	padj_cutoff	deg_criterion	deg_cutoff	lfc_cutoff	deg_up	deg_down	genes_up	genes_down	padj_only	duplicate_correlation
+CTX_D1	CTX_D1 - CTRL	8	10326	9846	0.05	padj	0.05	1	65	29	65	29	834	0.3348
+CTX_D2	CTX_D2 - CTRL	8	10326	9846	0.05	padj	0.05	1	30	122	30	121	1195	0.3348
+CTX_D5	CTX_D5 - CTRL	7	10326	9846	0.05	padj	0.05	1	9	21	9	20	189	0.3348
+any	F-test, all contrasts	15	10326	9846	0.05	padj	0.05	NA	NA	NA	NA	NA	1905	0.3348
