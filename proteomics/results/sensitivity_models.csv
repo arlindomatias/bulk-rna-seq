@@ -1,0 +1,8 @@
+"specification","proteins","P_below_0.01","expected_by_chance","min_FDR","top_protein","DE_proteins","r_logFC_with_main"
+"Main model",4654,24,47,0.0594542451747973,"Antkmt",0,1
+"Reference: median of pairwise ratios",4654,27,47,0.0585571054522168,"Antkmt",0,0.999899200717652
+"Quantile normalization",4654,26,47,0.0448984037888005,"Antkmt",1,0.988129655659287
+"Only proteins quantified in all samples",3596,15,36,0.868371018169618,"Vamp1",0,1
+"Multiple imputation, pooled",4654,9,47,0.929992042571217,"Cdh8",0,0.797886202907981
+"One weight per batch",4654,29,47,0.00889121311013136,"Antkmt",1,0.922508101774278
+"Protein-mass trend removed",4654,29,47,0.245423723696535,"Antkmt",0,0.934896424381629

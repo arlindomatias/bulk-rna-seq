@@ -1,4 +1,4 @@
-# Differential abundance (limma), plots and enrichment (scripts/*.R)
+# Differential abundance, diagnostics, gene set tests and plots (scripts/*.R)
 name: limma
 channels:
   - conda-forge
@@ -11,11 +11,9 @@ dependencies:
   - r-ggplot2=4.0.4
   - r-ggrepel=0.9.8
   - r-pheatmap=1.0.13
-  - r-ggridges=0.5.7          # enrichplot::ridgeplot (suggested dependency)
-  - r-gridextra=2.3.1         # enrichplot::gseaplot2(pvalue_table = TRUE) (suggested dependency)
   - bioconductor-limma=3.68.5
   - bioconductor-enhancedvolcano=1.28.2
-  - bioconductor-clusterprofiler=4.18.4
-  - bioconductor-enrichplot=1.30.5
-  - bioconductor-dose=4.4.0
+  - bioconductor-fgsea=1.36.2
+  - bioconductor-annotationdbi=1.72.0
+  - bioconductor-go.db=3.22.0
   - bioconductor-org.mm.eg.db=3.22.0

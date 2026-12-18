@@ -1,7 +1,6 @@
 # Parameters for the ACT vs Sham hippocampal proteomics analysis.
 # Paths are relative to the project root (proteomics/).
 
-dataset: ijms-730741
 title: "Hippocampus proteome (McElroy et al. 2020)"
 
 groups:
@@ -19,21 +18,27 @@ results_dir: results                     # CSV tables
 plots_dir: plots                         # PDF + PNG figures
 reports_dir: reports                     # report.html and sessionInfo.txt
 
-seed: 42                                 # imputation and GSEA permutations
+seed: 42                                 # imputation, GSEA permutations and point jitter
 
 preprocessing:
-  min_valid_per_group: 3                 # keep proteins quantified in >= n replicates of some group
+  min_valid_total: 6                     # keep proteins quantified in >= n of the 8 samples
+  n_imputations: 50                      # sensitivity only: multiple imputation, pooled with Rubin's rules
   impute_shift: 1.8                      # MinProb: mean shift (in SD) of the imputation distribution
   impute_width: 0.3                      # MinProb: width (in SD) of the imputation distribution
 
 de:
-  fdr_cutoff: 0.05                       # BH FDR, used if any protein passes it
-  nominal_cutoff: 0.01                   # unadjusted P, fallback when nothing passes FDR
+  fdr_cutoff: 0.05                       # BH FDR; there is no fallback to unadjusted P
   logfc_cutoff: 0.5                      # |log2FC|
+  n_labels: 10                           # proteins named in the volcano plot (smallest P)
 
 enrichment:
   min_gs_size: 10
   max_gs_size: 500
-  pvalue_cutoff: 0.05                    # BH-adjusted, GSEA and ORA
+  pvalue_cutoff: 0.05                    # BH FDR
   run_kegg: true                         # the first run downloads the tables from rest.kegg.jp
   kegg_cache: cache/kegg                 # gene-pathway tables (git-ignored); delete to update
+  follow_up_sets:                        # GO sets shown per animal (hypothesis only, see the report)
+    - GO:0006325                         # chromatin organization
+    - GO:0003682                         # chromatin binding
+    - GO:0042393                         # histone binding
+    - GO:0003677                         # DNA binding

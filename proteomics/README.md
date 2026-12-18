@@ -1,32 +1,54 @@
-# Proteomics: chemotherapy-induced changes in the mouse hippocampal proteome
+# Proteomics: the mouse hippocampal proteome after chemotherapy
 
-Reproducible Snakemake + R workflow for the differential abundance analysis of public label-free proteomics data
-on chemotherapy-induced cognitive impairment ("chemobrain"). It is an **independent re-analysis** of the raw
-MaxQuant iBAQ intensities published with McElroy et al. (2020), from the supplementary table to differential
-abundance, gene set enrichment and an HTML report.
+Reproducible Snakemake + R workflow that compares the hippocampal proteome of mice treated with ACT chemotherapy
+(doxorubicin + cyclophosphamide, then paclitaxel) and sham-treated mice. It is an independent re-analysis of the public
+label-free data of McElroy et al. (2020), a model of chemotherapy-induced cognitive impairment ("chemobrain").
 
 **Report:** [Hippocampal proteome: ACT vs Sham](https://arlindomatias.github.io/proteomics/reports/report.html)
 
-The companion repository [bulk-rna-seq](https://github.com/arlindomatias/bulk-rna-seq) analyzes the
-hippocampal transcriptome in the same chemotherapy model (AC-T, GSE295281) with the same conventions and report
-layout.
+## Results in brief
 
-## Dataset
+- **No protein and no gene set differs between the groups at FDR < 0.05** (4,654 proteins; 4,432 GO and KEGG sets). The
+  smallest protein FDR is 0.059 (Antkmt). It passes the cutoff in 2 of 6 alternative analyses, but permuted labels also
+  give single proteins like this one.
+- **This does not mean that chemotherapy has no effect.** With 4 animals per group, only changes of about 2.3 log2 units
+  (5-fold) are detected reliably. About 15 animals per group would be needed to detect a 2-fold change.
+- **Fold changes follow protein mass**, and the same trend appears between animals of the same group. Differences in
+  sets of small proteins, such as the respiratory chain or the ribosome, cannot be assigned to the treatment.
+- **Hypothesis for later studies:** chromatin and DNA-binding proteins tend to be lower in ACT. This has no support at the
+  FDR level, and a difference in protein extraction could produce it.
 
-- **Study:** McElroy T, Brown T, Kiffer F, Wang J, Byrum SD, Oberley-Deegan RE, Allen AR. Assessing the effects
-  of redox modifier MnTnBuOE-2-PyP 5+ on cognition and hippocampal physiology following doxorubicin,
-  cyclophosphamide, and paclitaxel treatment. *Int J Mol Sci* 2020;21(5):1867.
-  [doi:10.3390/ijms21051867](https://doi.org/10.3390/ijms21051867), PMID 32182883.
-- **Samples:** hippocampus of 4-month-old female C57BL/6 mice, about four weeks after ACT chemotherapy
-  (doxorubicin + cyclophosphamide, then paclitaxel) or sham treatment. n = 4 per group.
-- **Input:** Table S1 of the supplementary file (`data/ijms-730741-SI.xlsx`): MaxQuant protein groups with raw
-  iBAQ intensities per sample.
-  The file is inside <https://www.mdpi.com/1422-0067/21/5/1867/s1> (zip); SHA-256
-  `920fda61dda149de6cd05481bc9fa4605dc62e3bac6524246baa79de448aad2e`.
-- **Raw data:** the mass spectrometry files are in PRIDE
-  ([PXD017271](https://www.ebi.ac.uk/pride/archive/projects/PXD017271)); they are not used here.
-- **Scope:** only **ACT vs Sham** (effect of chemotherapy). The study's MnBuOE groups are excluded on purpose, and
-  the authors' normalized values and statistics are not used.
+The [report](https://arlindomatias.github.io/proteomics/reports/report.html) has the figures, tables and limitations.
+
+## Data
+
+| | |
+|---|---|
+| Study | McElroy T, Brown T, Kiffer F, Wang J, Byrum SD, Oberley-Deegan RE, Allen AR. *Int J Mol Sci* 2020;21(5):1867. [doi:10.3390/ijms21051867](https://doi.org/10.3390/ijms21051867), PMID 32182883 |
+| Samples | Hippocampus of 4-month-old female C57BL/6 mice, about four weeks after ACT or sham treatment; n = 4 per group |
+| Input | Table S1 of the [supplementary file](https://www.mdpi.com/1422-0067/21/5/1867/s1): MaxQuant protein groups with raw iBAQ intensities. Stored as `data/ijms-730741-SI.xlsx`, SHA-256 `920fda61dda149de6cd05481bc9fa4605dc62e3bac6524246baa79de448aad2e` |
+| Raw files | PRIDE [PXD017271](https://www.ebi.ac.uk/pride/archive/projects/PXD017271); only their acquisition dates are used, to define the batches |
+| Scope | ACT vs Sham only. The MnBuOE groups of the study are excluded on purpose, and the authors' normalized values and statistics are not used |
+
+The companion repository [bulk-rna-seq](https://github.com/arlindomatias/bulk-rna-seq) analyzes the hippocampal transcriptome in
+the same chemotherapy model (GSE295281).
+
+## Methods
+
+1. **Filter.** iBAQ = 0 is a missing value. A protein needs at least 6 observed values in the 8 samples.
+2. **Normalization.** log2, then each sample is centered on the median of the proteins quantified in all samples, so that the
+   reference does not depend on the depth of the sample.
+3. **Differential abundance.** `limma` on the observed values, without imputation: `~ group + batch`, `eBayes(trend = TRUE)`.
+   The batch is the replicate pair (1-2 vs 3-4), acquired in different weeks. A protein is called with FDR < 0.05 and
+   |log2FC| > 0.5; unadjusted P values are never used.
+4. **Sensitivity.** Other normalizations, only complete proteins, 50 imputations pooled with Rubin's rules, batch weights, and
+   removal of the trend with protein mass.
+5. **Gene sets.** `limma::camera` on GO and KEGG, which takes the correlation between proteins into account, before and after
+   removing the mass trend.
+6. **Permuted labels.** The whole analysis is repeated with all 17 balanced splits that do not match the treatment, to show how
+   many results appear by chance.
+
+All parameters are in [`config/config.yaml`](config/config.yaml).
 
 ## Workflow
 
@@ -37,61 +59,35 @@ KEGG REST ──► kegg_annotation ──► cache/kegg/ ───────�
 
 | Rule | Script | What it does |
 |---|---|---|
-| `prepare` | `scripts/prepare.sh` | Extracts annotation + raw iBAQ of the Sham and ACT samples from Table S1 |
-| `kegg_annotation` | `scripts/kegg_annotation.sh` | Downloads the KEGG gene-pathway tables once into `cache/kegg/`; date and checksums in `data/kegg_release.tsv` |
-| `limma_analysis` | `scripts/ACT_mcelroy_limma_ijms730741.R` | Filtering, normalization, imputation, limma, sensitivity analysis, QC/DE plots, GSEA and ORA |
-| `report` | `scripts/report.py` | Self-contained HTML report (built with `scripts/html_report.py`, the same builder as bulk-rna-seq) |
-
-### Methods
-
-- **Missing values:** iBAQ = 0 is treated as missing. Proteins need ≥ 3 valid values in at least one group.
-- **Normalization:** log2, then median centering per sample.
-- **Imputation:** left-censored, MinProb-like draws from N(mean − 1.8 SD, 0.3 SD) per sample, with a fixed seed.
-- **Batch:** replicates 1–2 and 3–4 differ strongly in depth in both groups. The replicate pair is a blocking
-  factor in the model (`~ 0 + group + batch`); PCA and heatmap show the batch-corrected matrix
-  (`limma::removeBatchEffect`, visualization only).
-- **Differential abundance:** `limma` with `eBayes(trend = TRUE)`, contrast ACT − Sham (positive log2FC = higher in
-  ACT). Calls use `FDR < 0.05` and `|log2FC| > 0.5`; when no protein passes FDR, the unadjusted `P < 0.01` is used
-  instead and the calls are reported as exploratory.
-- **Sensitivity analysis:** the same model without imputation, to flag calls that depend on imputed values.
-- **Enrichment:** GSEA on GO (BP, CC, MF) and KEGG (`mmu`) with clusterProfiler, proteins ranked by
-  sign(log2FC) × −log10(P); ORA of the up/down sets with the identified proteome as background.
-
-All parameters (paths, seed, filter, imputation, cutoffs, enrichment settings, group colors) are in
-[`config/config.yaml`](config/config.yaml).
-
-### Current results
-
-- 5,514 protein groups, 5,200 tested after filtering.
-- No protein passes FDR < 0.05. With the exploratory cutoff (P < 0.01, |log2FC| > 0.5): **29 up and 9 down** in
-  ACT; 20 of these 38 calls hold without imputation.
-- GSEA: **104 GO terms and 12 KEGG pathways** (padj < 0.05). Enriched in ACT: mitochondrial inner membrane and
-  oxidative phosphorylation, ribosome / synaptic translation, G-protein activity, and neurodegeneration pathways.
-  Lower in ACT: chromatin organization and binding.
-
-The terms near the cutoff depend on the version of the software and of the annotation: another version can add or drop
-terms without any change in the protein results.
-
-See the [report](https://arlindomatias.github.io/proteomics/reports/report.html) for figures, tables and caveats.
-
-## Repository layout
+| `prepare` | `scripts/prepare.sh` | Extracts annotation and raw iBAQ of the Sham and ACT samples from Table S1 |
+| `kegg_annotation` | `scripts/kegg_annotation.sh` | Downloads the KEGG gene-pathway tables once; date and checksums go to `data/kegg_release.tsv` |
+| `limma_analysis` | `scripts/ACT_mcelroy_limma_ijms730741.R` | Steps 1 to 6 above, with tables and figures |
+| `report` | `scripts/report.py` | Self-contained HTML report (builder: `scripts/html_report.py`) |
 
 | Folder | Contents |
 |---|---|
-| `config/` | `config.yaml` with all parameters |
-| `data/` | Input supplementary file and the prepared table (`processed.csv`) |
-| `scripts/` | All code: preparation (Bash), analysis (R), report (Python) |
-| `results/` | Result tables only (`.csv`) |
-| `plots/` | All figures (PDF for print, PNG embedded in the report) |
-| `reports/` | `report.html` (self-contained) and `sessionInfo.txt` |
-| `env/` | Conda environments (`<name>.yaml` creates the environment `<name>`) and their `<name>.linux-64.pin.txt` locks |
+| `config/` | `config.yaml`, all parameters |
+| `data/` | Input file and the prepared table |
+| `scripts/` | All code |
+| `results/` | Result tables (`.csv`) |
+| `plots/` | Figures (PDF and PNG) |
+| `reports/` | `report.html` and `sessionInfo.txt` |
+| `env/` | Conda environments and their exact `*.linux-64.pin.txt` locks |
+
+| Table in `results/` | Contents |
+|---|---|
+| `ACT_vs_Sham_limma_all.csv` | Every tested protein |
+| `ACT_vs_Sham_limma_DE.csv` | Proteins that pass the cutoffs (empty in the current run) |
+| `sensitivity_models.csv` | The comparison with other methodological choices |
+| `gene_sets_camera.csv` | GO and KEGG sets |
+| `follow_up_sets.csv` | Chromatin and DNA-binding sets |
+| `permuted_labels.csv` | Results with real and permuted labels |
+| `run_summary.csv` | Key numbers read by the report |
 
 ## Running
 
-Requirements: Linux (x86-64), Conda and Snakemake 9 (tested with 9.24.0). Each rule creates its own environment with `--use-conda`
-(`prepare`, `limma`, `report`); exact versions are in `env/*.linux-64.pin.txt` (R 4.5.3, limma 3.68.5,
-clusterProfiler 4.18.4). The first run downloads the KEGG tables from `rest.kegg.jp`
-(`enrichment.run_kegg: false` in the config skips this and the KEGG GSEA).
+Requirements: Linux (x86-64), Conda and Snakemake 9 (tested with 9.24.0). Each rule creates its own environment. The first run
+downloads the KEGG tables (`enrichment.run_kegg: false` in the config skips them).
 
 ```bash
 git clone https://github.com/arlindomatias/proteomics.git
@@ -100,8 +96,8 @@ snakemake -n                                             # dry run
 snakemake --cores 1 --use-conda --conda-frontend conda   # full run (drop --conda-frontend if mamba is installed)
 ```
 
-Git does not keep file times, so on a fresh clone Snakemake schedules every step. To rebuild only the report from the
-committed tables and figures:
+Git does not keep file times, so on a fresh clone Snakemake schedules every step. To rebuild only the report from the committed
+tables and figures:
 
 ```bash
 snakemake --cores 1 --use-conda --conda-frontend conda kegg_annotation
@@ -109,16 +105,9 @@ snakemake --touch --cores 1
 snakemake --cores 1 --use-conda --conda-frontend conda --rerun-triggers mtime --force reports/report.html
 ```
 
-After the KEGG tables are in `cache/kegg/`, the R script also runs on its own: `Rscript scripts/ACT_mcelroy_limma_ijms730741.R [config/config.yaml]`.
+## Citation and license
 
-## Data and citation
+Please cite McElroy et al. (2020), [doi:10.3390/ijms21051867](https://doi.org/10.3390/ijms21051867), when using these data.
 
-The proteomics data come from the open-access supplementary material of McElroy et al. (2020),
-[doi:10.3390/ijms21051867](https://doi.org/10.3390/ijms21051867). Please cite the original authors when using
-these data.
-
-## License
-
-[MIT](LICENSE) © 2026 Arlindo César Matias Pereira. The license covers the code and the analysis outputs of this
-repository; the input data (`data/ijms-730741-SI.xlsx`) belong to the original authors and keep the license of
-the source article ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+Code and analysis outputs: [MIT](LICENSE) © 2026 Arlindo César Matias Pereira. The input file belongs to the original authors
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
