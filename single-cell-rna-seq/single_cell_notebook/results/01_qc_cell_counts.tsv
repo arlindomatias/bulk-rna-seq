@@ -1,0 +1,7 @@
+biosample	pathology	cells_before	min_genes	max_genes_quantile	mt_outlier	max_pct_ribo	doublet	max_genes_cutoff	mt_cutoff	cells_after	condition	median_genes	median_counts	median_pct_mt
+D20-6407	PN	1265.0	0.0	26.0	228.0	23.0	0.0	4782.7	28.48	988.0	Control	2136.5	5417.5	8.733002
+D21-2746	PN	2772.0	0.0	56.0	278.0	54.0	0.0	4238.8	9.26	2384.0	Control	2301.0	5930.5	3.4841719
+D21-2747	PN	1952.0	0.0	40.0	210.0	52.0	0.0	4426.4	11.06	1650.0	Control	2497.5	6948.0	4.239852
+D20-6409	CN	1930.0	0.0	40.0	251.0	48.0	0.0	4611.0	36.52	1591.0	Chemotherapy	1510.0	3837.0	11.926605
+D21-2750	CN	2709.0	0.0	55.0	264.0	78.0	0.0	4373.7	11.31	2312.0	Chemotherapy	2275.5	6173.0	3.8177652
+D21-2751	CN	1110.0	0.0	23.0	138.0	42.0	0.0	4667.0	11.41	907.0	Chemotherapy	2674.0	7638.0	4.562738

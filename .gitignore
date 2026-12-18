@@ -69,6 +69,12 @@ CLAUDE*
 # ---- Snakemake state and conda envs (regenerated) --------
 .snakemake/
 
-# ---- Python bytecode -------------------------------------
+# ---- Python and Jupyter ----------------------------------
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+.virtual_documents/
+.venv/
+*.pkl
+*.loom
+*.h5

@@ -1,0 +1,7 @@
+biosample	median_velocity_pseudotime	median_velocity_confidence	median_unspliced_frac	condition	batch
+D20-6407	0.742	0.813	0.437	Control	D20
+D20-6409	0.69	0.833	0.448	Chemotherapy	D20
+D21-2746	0.792	0.884	0.305	Control	D21
+D21-2747	0.738	0.9	0.324	Control	D21
+D21-2750	0.722	0.924	0.322	Chemotherapy	D21
+D21-2751	0.713	0.923	0.336	Chemotherapy	D21

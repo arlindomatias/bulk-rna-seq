@@ -1,0 +1,31 @@
+# Main environment of the project: the analysis stack of notebooks 01 to 09 (kernel `single-cell`).
+# 10_velocity uses velocity.yaml, because scVelo needs incompatible versions.
+name: single-cell
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - scanpy
+  - anndata
+  - harmonypy
+  - umap-learn<0.6   # 0.6.0 rejects the non-contiguous kNN arrays scanpy 1.12 passes (TypingError in neighbors)
+  - python-igraph
+  - leidenalg
+  - celltypist
+  - pydeseq2
+  - decoupler-py
+  - gseapy
+  - pyyaml   # config.yaml
+  - pandas
+  - numpy
+  - scipy
+  - statsmodels   # composition test (04)
+  - matplotlib
+  - seaborn
+  - ipykernel
+  - setuptools<81   # senepy imports pkg_resources (removed in setuptools 81)
+  - pip
+  - pip:
+      - senepy==1.0.1   # senescence hubs (07_senescence)
+      - liana==2.1.1    # cell-cell communication (08_cell_communication)

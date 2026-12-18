@@ -8,21 +8,11 @@ notebooks, configuration and README.
 |---|---|---|---|
 | [`single_cell_notebook/`](single_cell_notebook) | [GSE216146](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE216146) | Cisplatin vs control mouse brain: QC, Harmony integration, CellTypist annotation, composition, pseudobulk DE, GSEA incl. SenMayo, senescence scores (SenePy, SenMayo), cell-cell communication (LIANA+), pseudotime and RNA velocity of oligodendrocyte maturation | Complete (10 notebooks) |
 
-## Environment
+## Running
 
-```bash
-cd single-cell-rna-seq
-conda env create -f environment.yaml
-conda activate single-cell
-python -m ipykernel install --user --name single-cell
-```
-
-`environment.yaml` provides the analysis stack (scanpy, harmonypy, leidenalg, celltypist, pydeseq2,
-decoupler, gseapy, statsmodels; senepy and liana via pip). The analyses are run as Jupyter notebooks.
-A project may add its own environment in `<project>/envs/` when a tool needs incompatible versions
-(e.g. `single_cell_notebook/envs/velocity.yaml` for scVelo).
-
-Raw data are not versioned. They are read from the directory in the `DATA` environment variable.
+Each project is self-contained: its notebooks, helper functions, configuration and conda environments are inside its folder, and its
+README explains how to run it. There is no pipeline. Raw data are not versioned: they are read from the folder in the `DATA`
+environment variable.
 
 ## License
 

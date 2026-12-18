@@ -1,0 +1,33 @@
+gene	n_cell_types	cell_types	mean_log2FC	flag
+Ttr	6	Astrocyte, BAM, Endothelial, Microglia, Neuron, OPC	3.5747303778838977	ambient,other_type
+AY036118	5	Astrocyte, BAM, Microglia, OPC, Oligodendrocyte	-3.975517763648221	technical
+Lars2	5	Astrocyte, BAM, Endothelial, Microglia, OPC	-2.3751845447365616	technical
+Gm42418	5	Astrocyte, BAM, Endothelial, Microglia, Oligodendrocyte	-2.2224337944191044	technical
+Rbm3	4	Astrocyte, Endothelial, Microglia, OPC	0.9620896656334819	
+Ldha	3	Choroid plexus, Endothelial, Oligodendrocyte	0.9068560467709772	
+Ctsf	2	Microglia, Oligodendrocyte	0.6112319061176459	
+Aldoc	2	OPC, Oligodendrocyte	1.0777397477224675	
+Hist1h4d	2	Microglia, Oligodendrocyte	-1.506835266565259	
+Hist2h2aa1	2	Choroid plexus, Oligodendrocyte	1.979688699551983	
+Hsp90b1	2	Astrocyte, Oligodendrocyte	-0.6203355500838693	
+Htra1	2	OPC, Oligodendrocyte	1.1408187041921127	
+Fkbp5	2	Microglia, Oligodendrocyte	1.5086642251505247	
+Fth1	2	Endothelial, OPC	0.6808084648925035	
+Gm34455	2	Microglia, Oligodendrocyte	0.8878266372907581	
+Hist1h1e	2	Microglia, Oligodendrocyte	-1.1846485561480615	
+Klf4	2	Endothelial, Oligodendrocyte	0.3273821888459689	stress
+Klf13	2	Microglia, Oligodendrocyte	0.5628013233668485	
+Itih3	2	Astrocyte, Oligodendrocyte	-0.09212296767048472	
+Itgb8	2	Astrocyte, Oligodendrocyte	-0.6727066388054608	
+Mbp	2	Endothelial, OPC	0.9539286748617806	
+Pkm	2	Endothelial, Oligodendrocyte	0.7198992562002546	
+Man2b1	2	Microglia, Oligodendrocyte	0.6931924161273357	
+Mat2a	2	Astrocyte, Oligodendrocyte	0.5339116752584012	
+Psap	2	OPC, Oligodendrocyte	0.760197219097135	
+Pnpla2	2	Microglia, Oligodendrocyte	0.8083558393528105	
+Srebf1	2	Astrocyte, Oligodendrocyte	0.5383865475222291	
+Ptgds	2	Microglia, OPC	1.1668290573849744	ambient,other_type
+Sult1a1	2	Endothelial, Microglia	1.3429513303612892	
+mt-Co1	2	Microglia, OPC	0.606795456707061	
+mt-Co3	2	Microglia, OPC	0.5750856455133557	
+mt-Cytb	2	Microglia, OPC	0.5159995882818127	

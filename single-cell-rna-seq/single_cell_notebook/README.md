@@ -52,9 +52,8 @@ step. Raw data are not versioned; they are read from the folder in the `DATA` en
 | [`09_pseudotime`](notebooks/09_pseudotime.ipynb) | Trajectory from newly formed to mature oligodendrocytes; exports the lineage for RNA velocity | PAGA, diffusion pseudotime |
 | [`10_velocity`](notebooks/10_velocity.ipynb) | RNA velocity of the same lineage as an independent check of the 09 direction (separate environment) | scVelo (stochastic model) |
 
-Each notebook reads the checkpoint of an earlier step from `results/` and writes its own. Every key figure is saved
-to `results/plots/`, and a selection is copied to [`figures/`](figures) by
-[`scripts/export_figures.py`](scripts/export_figures.py).
+Each notebook reads the checkpoint of an earlier step from `data/` and writes its own. Tables are in [`results/`](results) and
+figures in [`plots/`](plots); both names start with the number of the notebook.
 
 ## Results
 
@@ -74,15 +73,15 @@ After QC, 9,832 cells and 19,941 genes remain.
 >   cells are not more activated, but the filter trims the high-ribosomal cells, so ribosome/translation changes in
 >   microglia are probably under-estimated.
 
-![QC after filtering](figures/01_qc_violin_after.png)
+![QC after filtering](plots/01_qc_violin_after.png)
 
 The tissue is hippocampus plus choroid plexus: the data contain dentate gyrus granule neurons, DG neuroblasts and
 Cajal-Retzius cells. Twelve cell types were annotated. Every cluster matches the authors' labels (agreement >= 0.9,
 pericyte/fibroblast 0.77). A small low-quality microglia cluster (104 cells) is labelled and excluded from the
 downstream steps.
 
-![Cell types](figures/03_umap_cell_type.png)
-![Marker genes](figures/03_dotplot_markers_by_cell_type.png)
+![Cell types](plots/03_umap_cell_type.png)
+![Marker genes](plots/03_dotplot_markers_by_cell_type.png)
 
 Choroid plexus transcripts (*Ttr*) are detected in about 55 % of all cells, and more in the cisplatin samples. This is
 ambient RNA, so these genes are flagged in the differential expression rather than reported as hits.
@@ -98,7 +97,7 @@ dissection may contribute. Two other apparent changes are artefacts:
 - **Mature neurons** seem to decrease mainly because of QC. The mitochondrial cut removes many neurons (46 % in
   controls, 62 % with cisplatin), and before QC their proportions barely differ between conditions.
 
-![Composition per sample](figures/04_proportions_by_condition.png)
+![Composition per sample](plots/04_proportions_by_condition.png)
 
 ### Differential expression and enrichment
 
@@ -107,7 +106,7 @@ are not flagged; the flags cover ambient RNA, genes >= 20x higher in another cel
 and rRNA-overlap artefacts. Clean hits (padj < 0.05, |log2FC| >= 0.5): oligodendrocytes 194, microglia 80,
 endothelium 35, astrocytes 27, OPC 14.
 
-![Volcano plots](figures/05_volcano_overview.png)
+![Volcano plots](plots/05_volcano_overview.png)
 
 - **Endothelium** shows the clearest response to cisplatin. The p53 target *Phlda3* and the activation genes *Vwf*,
   *Vcam1*, *Igfbp3* and *Adm* go up. In GSEA, the **SenMayo senescence set is enriched in endothelial cells**
@@ -115,8 +114,8 @@ endothelium 35, astrocytes 27, OPC 14.
 - **Hallmarks** (FDR < 0.05): the p53 pathway goes up in endothelium, microglia and oligodendrocytes. Microglia also
   show an inflammatory profile: interferon, TNF/NF-kB, IL-6/JAK/STAT3 and complement go up.
 
-![SenMayo NES](figures/06_senmayo_nes.png)
-![Hallmark heatmap](figures/06_hallmark_heatmap.png)
+![SenMayo NES](plots/06_senmayo_nes.png)
+![Hallmark heatmap](plots/06_hallmark_heatmap.png)
 
 ### Senescence scores
 
@@ -126,7 +125,7 @@ signature, high-scoring microglia rise from 6.7 % to 14.4 % (p = 0.026). The thr
 types, because signatures built in other tissues and ages transfer badly to the brain. The SenePy results should
 therefore be read as exploratory.
 
-![Fraction of high-score cells](figures/07_frac_high_per_sample.png)
+![Fraction of high-score cells](plots/07_frac_high_per_sample.png)
 
 ### Cell-cell communication
 
@@ -137,7 +136,7 @@ and the receptor (in the receiver) change in the same direction. These interacti
 - **Integrin and extracellular-matrix signalling to oligodendrocytes, down:** *Vcam1*, *Col4a1* and *Timp2* ->
   *Itgb1* complexes.
 
-![Concordant ligand-receptor changes](figures/08_de_interactions_top.png)
+![Concordant ligand-receptor changes](plots/08_de_interactions_top.png)
 
 ### Oligodendrocyte maturation: pseudotime and RNA velocity
 
@@ -154,8 +153,8 @@ RNA velocity (scVelo stochastic model) gives an independent ordering:
 - The dynamical model reverses the direction, a known failure mode in near-steady-state populations, so it is kept
   only as a check.
 
-![Pseudotime](figures/09_umap_pseudotime.png)
-![RNA velocity](figures/10_velocity_stream.png)
+![Pseudotime](plots/09_umap_pseudotime.png)
+![RNA velocity](plots/10_velocity_stream.png)
 
 ## Limitations
 
@@ -174,8 +173,10 @@ RNA velocity (scVelo stochastic model) gives an independent ordering:
 ## How to run
 
 ```bash
-# main environment (repository root)
-conda env create -f ../environment.yaml
+cd single-cell-rna-seq/single_cell_notebook
+
+# main environment
+conda env create -f envs/single-cell.yaml
 conda activate single-cell
 python -m ipykernel install --user --name single-cell
 
@@ -198,11 +199,11 @@ single_cell_notebook/
 ├── config.yaml            parameters for all notebooks (paths, samples, thresholds, models)
 ├── notebooks/             01_qc ... 10_velocity
 ├── scripts/sc_utils.py    shared functions (loading, QC, pseudobulk, tests, plots, gene sets)
-├── scripts/export_figures.py
-├── resources/             small tracked gene sets (SenMayo, with source)
-├── envs/velocity.yaml     environment for 10_velocity
-├── figures/               key figures shown above
-└── results/               checkpoints, tables and plots (generated, not versioned)
+├── data/                  SenMayo gene set (with source); .h5ad checkpoints (not versioned)
+├── results/               tables; de/, enrichment/ and communication/ hold one file per cell type or analysis
+├── plots/                 all figures
+├── envs/                  single-cell.yaml (01 to 09) and velocity.yaml (10)
+└── cache/                 downloaded gene sets (not versioned)
 ```
 
 ## References

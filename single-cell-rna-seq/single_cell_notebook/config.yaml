@@ -5,16 +5,15 @@
 
 paths:
   data_dir: ${DATA}                                # raw GEO files (read-only)
-  # Analysis input: GEO counts files (inside data_dir). The author h5ad
-  # (GSE216146_chemo_brain.h5ad.gz) is not used.
+  # Analysis input: GEO counts files (inside data_dir).
   counts_mtx: GSE216146_expression_matrix.mtx.gz   # cells x genes, integer UMI counts
   genes_tsv: GSE216146_genes.tsv.gz                # row order = mtx columns
   cell_metadata_tsv: GSE216146_cell_metadata.tsv.gz  # row order = mtx rows
   author_h5ad_gz: GSE216146_chemo_brain.h5ad.gz   # authors' object: only its spliced/unspliced layers, for 09/10
-  results_dir: results                             # git-ignored
-  plots_dir: results/plots
-  tables_dir: results/tables
-  figures_dir: figures                             # tracked copies of key plots
+  objects_dir: data                                # .h5ad checkpoints (git-ignored)
+  results_dir: results                             # tables, also in de/, enrichment/ and communication/
+  plots_dir: plots
+  cache_dir: cache                                 # downloaded gene sets (git-ignored)
 
 # Samples and conditions
 samples:
@@ -151,8 +150,8 @@ pseudobulk:
 
 # 06_enrichment: gseapy prerank per cell type on the 05 DE statistic
 enrichment:
-  libraries: [GO_Biological_Process_2025, KEGG_2019_Mouse, MSigDB_Hallmark_2020]   # Enrichr, cached in results/gene_sets/
-  custom_gmt: [resources/SAUL_SEN_MAYO.mouse.gmt]  # SenMayo (Saul et al. 2022)
+  libraries: [GO_Biological_Process_2025, KEGG_2019_Mouse, MSigDB_Hallmark_2020]   # Enrichr, cached in cache/gene_sets/
+  custom_gmt: [data/SAUL_SEN_MAYO.mouse.gmt]  # SenMayo (Saul et al. 2022)
   organism: Mouse
   rank_by: stat                                    # DESeq2 Wald statistic
   exclude_flagged: true                            # drop genes flagged in 05 (ambient, other_type, stress, technical)
@@ -165,7 +164,7 @@ enrichment:
 
 # 07_senescence: per-cell senescence scores, tested per sample
 senescence:
-  senmayo_gmt: resources/SAUL_SEN_MAYO.mouse.gmt
+  senmayo_gmt: data/SAUL_SEN_MAYO.mouse.gmt
   senepy_species: Mouse                            # SenePy hubs from Tabula Muris Senis (cell_type signatures, v2)
   # Matched SenePy signatures (merged, genes in >= matched_overlap signatures); other types get only the universal one
   matched:
@@ -214,7 +213,7 @@ pseudotime:
   n_dynamic_genes: 40
   formula: "~ batch + condition"
   min_cells_per_sample: 20
-  velocity_input: 09_lineage_velocity_input.h5ad   # in results/, read by 10_velocity
+  velocity_input: 09_lineage_velocity_input.h5ad   # in data/, read by 10_velocity
 
 # 10_velocity (kernel `velocity`, env envs/velocity.yaml)
 velocity:
@@ -225,11 +224,3 @@ velocity:
   check_dynamical: true                            # also run the dynamical model and report it as a check
   n_jobs: 4
   formula: "~ batch + condition"
-
-# Figures copied (downscaled) from results/plots/ to the tracked figures/ folder by scripts/export_figures.py
-readme_figures:
-  max_width: 1800
-  files: [01_qc_violin_after, 03_umap_cell_type, 03_dotplot_markers_by_cell_type, 04_proportions_by_condition,
-          05_volcano_overview, 06_senmayo_nes, 06_hallmark_heatmap, 07_frac_high_per_sample,
-          08_de_interactions_top, 09_umap_pseudotime, 10_velocity_stream]
-

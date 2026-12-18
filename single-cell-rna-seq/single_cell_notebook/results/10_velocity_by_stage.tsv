@@ -1,0 +1,4 @@
+stage	velocity_pseudotime	dpt_pseudotime	root_cells	end_points	velocity_confidence
+Newly formed oligodendrocyte	0.524	0.356	0.246	0.0	0.96
+Oligodendrocyte 1	0.401	0.533	0.199	0.019	0.946
+Oligodendrocyte 2	0.862	0.591	0.027	0.257	0.849

@@ -31,7 +31,7 @@ def load_config(path: str | Path | None = None) -> dict:
             raise ValueError(f"paths.{key}: environment variable not set ({value})")
         p = Path(expanded)
         cfg["paths"][key] = p if p.is_absolute() else PROJECT_ROOT / p
-    for key in ("results_dir", "plots_dir", "tables_dir", "figures_dir"):
+    for key in ("objects_dir", "results_dir", "plots_dir", "cache_dir"):
         cfg["paths"][key].mkdir(parents=True, exist_ok=True)
     return cfg
 
@@ -42,7 +42,7 @@ def setup_plotting() -> None:
 
 
 def save_fig(fig: plt.Figure, cfg: dict, name: str) -> Path:
-    """Save a figure as PNG in results/plots/ and return the path."""
+    """Save a figure as PNG in plots/ and return the path."""
     out = cfg["paths"]["plots_dir"] / f"{name}.png"
     fig.savefig(out, dpi=300, bbox_inches="tight")
     return out
@@ -347,12 +347,12 @@ def write_gmt(sets: dict, path: str | Path) -> None:
 
 
 def load_gene_sets(cfg: dict) -> dict:
-    """Enrichr libraries (downloaded once, cached as GMT in results/gene_sets/) plus custom GMT files.
+    """Enrichr libraries (downloaded once, cached as GMT in cache/gene_sets/) plus custom GMT files.
     Returns {library: {set: [GENES]}} with upper-case symbols, so mouse genes match Enrichr's upper-case sets."""
     import gseapy as gp
 
     e = cfg["enrichment"]
-    cache = cfg["paths"]["results_dir"] / "gene_sets"
+    cache = cfg["paths"]["cache_dir"] / "gene_sets"
     cache.mkdir(exist_ok=True)
     libs = {}
     for name in e["libraries"]:
@@ -398,9 +398,9 @@ def senepy_signatures(cfg: dict, cell_types) -> tuple[dict, dict]:
 
 
 def decompress_author_h5ad(cfg: dict) -> Path:
-    """Decompress the authors' h5ad.gz from $DATA into results/ once (only used for spliced/unspliced, 09/10)."""
+    """Decompress the authors' h5ad.gz from $DATA into data/ once (only used for spliced/unspliced, 09/10)."""
     src = cfg["paths"]["data_dir"] / cfg["paths"]["author_h5ad_gz"]
-    dst = cfg["paths"]["results_dir"] / src.name.removesuffix(".gz")
+    dst = cfg["paths"]["objects_dir"] / src.name.removesuffix(".gz")
     if not dst.exists():
         tmp = dst.with_name(dst.name + ".part")
         with gzip.open(src, "rb") as fin, open(tmp, "wb") as fout:

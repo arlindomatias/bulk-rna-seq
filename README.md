@@ -38,7 +38,7 @@ The single-cell results are described in the [project README](single-cell-rna-se
 
 Each project folder has `data/`, `results/` (tables), `plots/`, `envs/` (conda environments with exact locks) and `reports/`, plus its own
 `Snakefile` and `config.yaml`. The scripts are in [`scripts/`](scripts) and contain nothing specific to a dataset. The single-cell
-project is made of notebooks and has its own layout.
+project is made of notebooks: it is self-contained, with its helper functions inside it and no pipeline.
 
 ```bash
 git clone https://github.com/arlindomatias/omics-analyses.git

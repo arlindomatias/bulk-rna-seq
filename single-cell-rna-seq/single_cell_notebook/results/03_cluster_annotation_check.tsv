@@ -1,0 +1,17 @@
+	cells	ct_class_majority	ct_class_majority_frac	ct_conf_median	MajorCellType_majority	MajorCellType_majority_frac	median_genes	cell_type	fine	celltypist	agree
+0	1215	Astrocyte	0.9909465020576131	0.99731666	Astrocyte	0.9958847736625515	2230.0	Astrocyte	Astrocyte	Astrocyte	True
+1	712	Oligodendrocyte	1.0	1.0	Oligodendrocyte	1.0	2616.5	Oligodendrocyte	Oligodendrocyte 1	Oligodendrocyte	True
+2	1532	Oligodendrocyte	0.9993472584856397	1.0	Oligodendrocyte	1.0	2626.0	Oligodendrocyte	Oligodendrocyte 2	Oligodendrocyte	True
+3	1732	Microglia	0.9976905311778291	0.9999696	Microglia	0.9994226327944573	2508.0	Microglia	Microglia (IEG-high)	Microglia	True
+4	831	Microglia	0.9879663056558363	0.9972613	Microglia	0.9987966305655837	1817.0	Microglia	Microglia (homeostatic)	Microglia	True
+5	104	Microglia	0.75	0.013316598	Immune	0.9903846153846154	625.0	Low-quality microglia	Low-quality microglia	Microglia	True
+6	877	Endothelial	0.9908779931584949	0.99995303	Endothelial	0.8962371721778791	2197.0	Endothelial	Endothelial	Endothelial	True
+7	488	OPC	0.9733606557377049	0.9985962	OPC	0.9979508196721312	3018.0	OPC	OPC	OPC	True
+8	158	Neuron	0.8354430379746836	0.63289183	Neuron	1.0	1851.0	Neuron	DG granule neuron	Neuron	True
+9	1516	Choroid plexus	0.9135883905013192	0.5108573	Choroid Plexus	0.9993403693931399	1407.5	Choroid plexus	Choroid plexus epithelium	Choroid plexus	True
+10	90	Neuroblast	0.9888888888888889	0.992588	Progenitor	0.9888888888888889	1974.0	Neuroblast	DG neuroblast (immature neuron)	Neuroblast	True
+11	71	Neuron	1.0	0.9565829	Neuron	1.0	1768.0	Neuron	Cajal-Retzius cell	Neuron	True
+12	82	Mural	0.7073170731707317	0.9993019	Pericyte	0.7682926829268293	1617.5	Mural/Fibroblast	Pericyte/fibroblast	Mural	True
+13	252	Oligodendrocyte	1.0	1.0	Oligodendrocyte	1.0	3068.0	Oligodendrocyte	Newly formed oligodendrocyte	Oligodendrocyte	True
+14	100	BAM	0.98	0.9999547	Immune	1.0	1782.0	BAM	Border-associated macrophage	BAM	True
+15	72	Ependymal	0.9861111111111112	0.9999981	Ependymal	1.0	3387.0	Ependymal	Ependymal	Ependymal	True

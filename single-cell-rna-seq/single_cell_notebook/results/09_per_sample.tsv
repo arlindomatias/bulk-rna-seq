@@ -1,0 +1,7 @@
+biosample	median_pseudotime	frac_Newly formed oligodendrocyte	frac_Oligodendrocyte 1	frac_Oligodendrocyte 2	condition	batch
+D20-6407	0.554	0.094	0.272	0.634	Control	D20
+D20-6409	0.548	0.098	0.402	0.5	Chemotherapy	D20
+D21-2746	0.567	0.104	0.201	0.695	Control	D21
+D21-2747	0.565	0.121	0.248	0.631	Control	D21
+D21-2750	0.569	0.068	0.353	0.579	Chemotherapy	D21
+D21-2751	0.56	0.12	0.301	0.579	Chemotherapy	D21

@@ -1,0 +1,10 @@
+cell_type	design	n_Control	n_Chemotherapy	cells	genes_tested	up	down	flagged_sig
+Astrocyte	~ batch + condition	3	3	1215	9595	20	7	4
+BAM	~ batch + condition	2	3	94	1153	2	2	7
+Choroid plexus	~ batch + condition	3	3	1516	6226	2	0	0
+Endothelial	~ batch + condition	3	3	877	8489	20	15	6
+Microglia	~ batch + condition	3	3	2563	10084	48	32	8
+Mural/Fibroblast	~ batch + condition	2	2	68	947	0	0	0
+Neuron	~ batch + condition	3	2	225	3889	1	0	1
+OPC	~ batch + condition	3	3	488	7751	12	2	5
+Oligodendrocyte	~ batch + condition	3	3	2496	10111	98	96	24

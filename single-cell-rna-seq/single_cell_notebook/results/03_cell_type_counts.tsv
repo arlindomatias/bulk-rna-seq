@@ -1,0 +1,7 @@
+condition	biosample	Astrocyte	BAM	Choroid plexus	Endothelial	Ependymal	Low-quality microglia	Microglia	Mural/Fibroblast	Neuroblast	Neuron	OPC	Oligodendrocyte
+Control	D20-6407	167	6	29	84	7	22	277	6	16	49	71	254
+Control	D21-2746	331	20	88	244	21	15	781	23	28	69	151	613
+Control	D21-2747	187	26	139	84	16	14	488	14	29	33	75	545
+Chemotherapy	D20-6409	247	21	207	169	9	35	343	20	9	63	132	336
+Chemotherapy	D21-2750	169	15	937	165	6	10	469	11	3	11	34	482
+Chemotherapy	D21-2751	114	12	116	131	13	8	205	8	5	4	25	266
