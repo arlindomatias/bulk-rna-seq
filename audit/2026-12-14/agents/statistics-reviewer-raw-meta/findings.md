@@ -1,11 +1,11 @@
-# A3b findings: raw processing, meta-analysis, cross-dataset questions
+# statistics-reviewer-raw-meta findings: raw processing, meta-analysis, cross-dataset questions
 
 Scripts and outputs: m.py (weights), null.py (vectorised REML + permutations + simulations), sens.R (GSE295281 checks),
 path.R -> gobp_nes.csv (GO BP fgsea on all six datasets). All in this folder. null.py and m.py run from
 bulk-rna-seq/ (null.py) or meta_analysis/ (m.py). The vectorised REML matches results/meta_random_effects.csv
 (99% of |log10 p| differences < 0.002; the largest estimate difference is 0.13, an isolated convergence case).
 
-[SCI-101] Agent: A3b | Severity: Critical | Confidence: High
+[SCI-101] Agent: statistics-reviewer-raw-meta | Severity: Critical | Confidence: High
 Category: interpretation
 Projects affected: meta_analysis (shared scripts/meta/meta_random_effects.R, report.py, plots.py)
 Location: results/meta_random_effects.csv (meta_deg); scripts/meta/report.py "Random-effects meta-analysis" text
@@ -14,7 +14,7 @@ Evidence: m.py; null.py ("obs metaDEG by k [22, 3, 1, 3] null mean [14.7 3.3 0.8
 Recommendation: require k >= 3 (better: present k = n_all as primary) and a replication condition (same sign and nominal p < 0.05 in >= 2 studies, or LOO robust); report max study weight; add the permutation FDR to the report; rephrase the report ("small but consistent changes that no single study detected" is not supported: the three genes are k=2, two of them fail LOO).
 Related: SCI-102, SCI-103
 
-[SCI-102] Agent: A3b | Severity: High | Confidence: High
+[SCI-102] Agent: statistics-reviewer-raw-meta | Severity: High | Confidence: High
 Category: method
 Projects affected: meta_analysis
 Location: scripts/meta/meta_random_effects.R (fit_rma test="z"; BH over mixed k=2..5); meta_analysis/config.yaml min_datasets: 2; report.py robustness text
@@ -23,7 +23,7 @@ Evidence: null.py output "REML p_hk padj<.05 0", "sim tau 0.1 k 5 type I z 0.106
 Recommendation: say plainly that no gene is significant under HKSJ; treat the z-based list as a ranking; or use a model that borrows tau2 across genes (empirical-Bayes prior on tau, e.g. bayesmeta with a half-normal prior, or metagen with a pooled tau) instead of per-gene REML.
 Related: SCI-101
 
-[SCI-103] Agent: A3b | Severity: High | Confidence: High
+[SCI-103] Agent: statistics-reviewer-raw-meta | Severity: High | Confidence: High
 Category: interpretation
 Projects affected: meta_analysis, all DE reports (the shared "chemobrain" framing)
 Location: meta_analysis report (no cross-dataset concordance beyond DEG overlap)
@@ -31,15 +31,15 @@ Description: The datasets do not show a shared transcriptomic signature, and at 
 Evidence: path.R output (gobp_nes.csv). Own fgsea run (GO BP, 15-500 genes, Wald/t statistic, mouse keys).
 Recommendation: add a concordance section (gene-level and NES correlation matrices) BEFORE the pooled results; present a design table (dose, schedule, time to tissue, age, sex, region, platform); describe the pooled estimate as "average across heterogeneous chemotherapy exposures in rodent hippocampus", not a chemobrain signature.
 
-[SCI-104] Agent: A3b | Severity: Medium | Confidence: High
+[SCI-104] Agent: statistics-reviewer-raw-meta | Severity: Medium | Confidence: High
 Category: method
 Projects affected: meta_analysis
 Location: scripts/meta/plots.py "pairwise overlap"; results/pairwise_overlap.csv
-Description: (adds to A1 hand-off) Direction is ignored, 10 tests are uncorrected, and DEG sets mix FDR and p<0.01 lists. GSE295281-GSE178812 is reported p = 0.039 although 3 of its 5 shared genes are discordant (Bonferroni 0.39). Direction-specific tests with BH over pairs x directions leave only GSE178812-GSE236404 down (4 genes, BH 0.005); GSE295281-GSE236404 down is 0.098, up 0.14. The universe (keys tested in both) is correct.
+Description: (adds to code-reviewer hand-off) Direction is ignored, 10 tests are uncorrected, and DEG sets mix FDR and p<0.01 lists. GSE295281-GSE178812 is reported p = 0.039 although 3 of its 5 shared genes are discordant (Bonferroni 0.39). Direction-specific tests with BH over pairs x directions leave only GSE178812-GSE236404 down (4 genes, BH 0.005); GSE295281-GSE236404 down is 0.098, up 0.14. The universe (keys tested in both) is correct.
 Evidence: directional hypergeometric on all_degs.csv/gene_map.csv.
 Recommendation: up-up/down-down/discordant tests with BH, plus a threshold-free measure (Spearman/RRHO2).
 
-[SCI-105] Agent: A3b | Severity: Medium | Confidence: High
+[SCI-105] Agent: statistics-reviewer-raw-meta | Severity: Medium | Confidence: High
 Category: method
 Projects affected: meta_analysis (inputs from GSE236404, GSE267844)
 Location: meta_random_effects.R (yi = log2FoldChange, sei = lfcSE, normal z)
@@ -47,16 +47,16 @@ Description: Effects are not the same estimand. limma uses difference of mean lo
 Evidence: null.py "t-adjusted limma SE"; limma logs (prior df).
 Recommendation: inflate sei to match the t p-value (se = |lfc|/qnorm(p/2)); use a smaller pseudocount or cpm-like prior for FPKM, or a standardized effect (Hedges g) as sensitivity; note the unshrunk MLE choice.
 
-[SCI-106] Agent: A3b | Severity: Medium | Confidence: Medium (XO is inferred)
+[SCI-106] Agent: statistics-reviewer-raw-meta | Severity: Medium | Confidence: Medium (XO is inferred)
 Category: data
 Projects affected: raw_reads_processing, bulk_rna_seq_tximport, meta_analysis
 Location: SRR33247678 (Saline, mouse 300); CLAUDE.md note "Check QC plots before excluding"
 Description: The Xist-negative sample is not a male and not a label swap: it looks like a 39,X (XO) female, a known sporadic aneuploidy in C57BL/6 colonies. No Y genes (Ddx3y, Eif2s3y 0 TPM), and X-escapee dosage is that of a single X: Eif2s3x 0.63x of the other females (z -6.6), Kdm6a 0.74x (z -4.2), Kdm5c 0.75x (z -4.0), Ddx3x 0.78x. X monosomy has its own brain-expression and cognition effects; it is in the control group (n=6). Sensitivity: excluding it, DEGs 670 -> 649 with only 572 in common (15% of the list changes); Wald statistics r = 0.98.
 Evidence: tpm_gene.tsv ratios; sens.R.
 Recommendation: document as probable XO, decide on exclusion with the user, report both versions (the CLAUDE.md note already asks for that; no report does).
-Related: A2 profile
+Related: data-auditor profile
 
-[SCI-107] Agent: A3b | Severity: Medium | Confidence: High
+[SCI-107] Agent: statistics-reviewer-raw-meta | Severity: Medium | Confidence: High
 Category: decision to reconsider
 Projects affected: meta_analysis
 Location: meta_analysis/config.yaml datasets; CLAUDE.md "not GSE216146 yet"
@@ -64,7 +64,7 @@ Description: There are no written inclusion/exclusion criteria (species, region,
 Evidence: null.py "with 216146 ... metaDEG 21 kept of 29 21".
 Recommendation: pre-specify criteria in config/report, add GSE216146, run leave-one-dataset-out for the whole list, not only per gene.
 
-[SCI-108] Agent: A3b | Severity: Low | Confidence: High
+[SCI-108] Agent: statistics-reviewer-raw-meta | Severity: Low | Confidence: High
 Category: docs
 Projects affected: raw_reads_processing, bulk_rna_seq_tximport (report)
 Location: raw_reads_processing Snakefile salmon_index/salmon_quant; reports
@@ -72,7 +72,7 @@ Description: No trimming and no decoys are acceptable here but not justified/qua
 Evidence: sens.R; FastQC per-base quality.
 Recommendation: state the decoy limitation and no-trimming rationale in the report; add the comparison with the deposited matrix as a QC step. tximport use (countsFromAbundance = "no" + DESeqDataSetFromTximport) is correct.
 
-[SCI-109] Agent: A3b | Severity: Low | Confidence: High
+[SCI-109] Agent: statistics-reviewer-raw-meta | Severity: Low | Confidence: High
 Category: decision to reconsider
 Projects affected: meta_analysis
 Location: CLAUDE.md "Remaining meta-analysis steps" 3-5

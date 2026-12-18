@@ -1,4 +1,4 @@
-# A1 hand-off: DE / enrichment / meta logic as implemented
+# code-reviewer hand-off: DE / enrichment / meta logic as implemented
 
 ## Sample table and design (scripts/de/00_common.R)
 - group = factor(labels[condition], levels = c(reference, treatment)); rows with NA group dropped; arranged by group, sample_id; exclude_samples removed. Character covariates -> factor.

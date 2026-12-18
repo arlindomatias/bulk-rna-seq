@@ -10,7 +10,7 @@ all <- run(rep(TRUE,nrow(s))); ex <- run(s$run!="SRR33247678")
 cat("full", length(deg(all)), "excl XO", length(deg(ex)), "shared", length(intersect(deg(all),deg(ex))), "\n")
 cm <- intersect(rownames(all),rownames(ex)); cat("stat cor", cor(all[cm,"stat"], ex[cm,"stat"], use="c"), "\n")
 # comparison with the authors' deposited count matrix
-a <- read.csv(gzfile(file.path(S,"A2/dl/authors.csv.gz")), check.names=FALSE)
+a <- read.csv(gzfile(file.path(S,"data-auditor/dl/authors.csv.gz")), check.names=FALSE)
 cat(names(a), sep="\n")
 m <- as.matrix(a[,-(1:2)]); rownames(m) <- a[["Ensembl Gene ID"]]; m <- m[!duplicated(rownames(m)),]
 mine <- txi$counts; rownames(mine) <- sub("\\..*","",rownames(mine)); com <- intersect(rownames(m), rownames(mine))

@@ -1,4 +1,4 @@
-# Panel proposal (agent A4b)
+# Panel proposal (agent figure-reviewer-raw-meta)
 
 Principle: panels are redrawn from `results/` and `data/*.rds` tables (never stitched PNGs), so fonts stay
 constant. Width 180 mm (7.1 in), 7-8 pt text at final size, 300 dpi PNG (~2100 px) plus PDF. Bold panel letters

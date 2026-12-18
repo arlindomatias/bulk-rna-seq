@@ -1,4 +1,4 @@
-# A4a - Panel proposal (shared by the six DE projects)
+# figure-reviewer-de - Panel proposal (shared by the six DE projects)
 
 Goal: ~30 loose PNGs per project -> 6 main composite figures plus a supplement.
 Build the panels in R from ggplot objects, not by gluing PNGs.

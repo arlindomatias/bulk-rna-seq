@@ -1,5 +1,5 @@
 import pandas as pd,numpy as np,re
-S='audit/2026-12-14/agents/A2'
+S='audit/2026-12-14/agents/data-auditor'
 def geo(acc):
     out=[];cur=None
     for l in open(f'{S}/geo/{acc}_soft.txt',errors='replace'):

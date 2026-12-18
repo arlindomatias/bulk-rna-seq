@@ -28,17 +28,17 @@ independent re-runs of the critical checks (`verification/`).
 
 | Agent | Role | Finding prefix |
 |---|---|---|
-| A1 | Code & pipeline (8 Snakefiles, `scripts/de`, `scripts/raw`, `scripts/meta`, `html_report.py`) | COD |
-| A2 | Data & metadata (inputs, sample sheets, identifiers, library QC, sex, confounders) | DAT |
-| A3a | Scientific/statistical review of the six DE projects | SCI-0xx |
-| A3b | Scientific/statistical review of raw processing, meta-analysis and cross-dataset questions | SCI-1xx |
-| A4a | Figures of the six DE projects + panel proposal | VIS-0xx |
-| A4b | Raw QC and meta figures, figure presentation in the HTML reports + panel proposal | VIS-1xx |
-| A5 | Reproducibility (dry-runs, environments), report numbers vs tables, repository conventions | REP |
+| code-reviewer | Code & pipeline (8 Snakefiles, `scripts/de`, `scripts/raw`, `scripts/meta`, `html_report.py`) | COD |
+| data-auditor | Data & metadata (inputs, sample sheets, identifiers, library QC, sex, confounders) | DAT |
+| statistics-reviewer-de | Scientific/statistical review of the six DE projects | SCI-0xx |
+| statistics-reviewer-raw-meta | Scientific/statistical review of raw processing, meta-analysis and cross-dataset questions | SCI-1xx |
+| figure-reviewer-de | Figures of the six DE projects + panel proposal | VIS-0xx |
+| figure-reviewer-raw-meta | Raw QC and meta figures, figure presentation in the HTML reports + panel proposal | VIS-1xx |
+| reproducibility-checker | Reproducibility (dry-runs, environments), report numbers vs tables, repository conventions | REP |
 | Orchestrator | Plan, hand-offs, independent re-runs of critical findings, de-duplication, this report | AUD |
 
-Order: phase 1 (A1, A2, A4a, A4b, A5 in parallel) → phase 2 (A3a, A3b, reading A1's description of what the
-code actually does and A2's data profile) → orchestrator verification and consolidation.
+Order: phase 1 (code-reviewer, data-auditor, figure-reviewer-de, figure-reviewer-raw-meta, reproducibility-checker in parallel) → phase 2 (statistics-reviewer-de, statistics-reviewer-raw-meta, reading code-reviewer's description of what the
+code actually does and data-auditor's data profile) → orchestrator verification and consolidation.
 
 **Severity scale**
 
@@ -104,11 +104,11 @@ The orchestrator re-ran the agents' check scripts in a separate folder (outputs 
 
 | Finding | Re-run | Result |
 |---|---|---|
-| AUD-01 (thalamic confound, GSE295281) | `A3a/checks/wg.R`, `thal.R` | Reproduced exactly. Score > 0 in all 6 saline, < 0 in all 5 AC-T. Down DEGs: median within-group r = 0.48 (48% with r > 0.5) vs 0.00 (10%) for all genes. Up DEGs: 33% with r < −0.5. `~ score + group`: padj < 0.05 2,350 → 21; 4 of 662 non-marker DEGs kept. |
+| AUD-01 (thalamic confound, GSE295281) | `statistics-reviewer-de/checks/wg.R`, `thal.R` | Reproduced exactly. Score > 0 in all 6 saline, < 0 in all 5 AC-T. Down DEGs: median within-group r = 0.48 (48% with r > 0.5) vs 0.00 (10%) for all genes. Up DEGs: 33% with r < −0.5. `~ score + group`: padj < 0.05 2,350 → 21; 4 of 662 non-marker DEGs kept. |
 | AUD-01, follow-up (user: GEO says hippocampus; treated brains lose tissue) | `verification/within.R` | GEO extract protocol: "Hippocampal samples were collected from coronal slices using a 0.2mm tissue punch". Within saline only (n = 6): down DEGs median r = 0.62 with the thalamic score (61% > 0.5), up DEGs −0.43, expression-matched genes −0.03; down DEGs vs hippocampal score −0.54. Within AC-T (n = 5): 0.39 / −0.15 / 0.00. The axis exists without drug, so it is composition; its group shift may still be treatment-caused. (In `within.txt` the group means are printed in the order ACT, Saline.) |
-| AUD-02 (GSEA null level) | `A3a/checks/rob.R g178` | Reproduced for GSE178812: 21 significant KEGG sets observed vs relabelling median 18 (max 93, 39% of relabellings ≥ observed); camera/fry: 0 sets. |
-| AUD-03 (mito share, GSE236404) | `A3a/checks/mito.R` | Reproduced: ribosome NES −2.87 → +2.69, OXPHOS −2.10 → +2.31 with mt share as covariate. **Nuance added by the orchestrator:** with PC1 as covariate the direction stays negative (−2.13 / −1.58). The correct conclusion is "the direction is not robust to the choice of nuisance covariate", not "it reverses". |
-| AUD-04 (meta null) | `A3b/checks/null.py` | Reproduced: SE-stratified permutation 19.0 meta DEGs on average vs 29 observed (P(null ≥ obs) = 0.02: some real excess, but ~65% of the list expected by chance); HKSJ: 0 genes; 24 of 29 with one study ≥ 50% weight; without GSE295281 only 9 meta DEGs. |
+| AUD-02 (GSEA null level) | `statistics-reviewer-de/checks/rob.R g178` | Reproduced for GSE178812: 21 significant KEGG sets observed vs relabelling median 18 (max 93, 39% of relabellings ≥ observed); camera/fry: 0 sets. |
+| AUD-03 (mito share, GSE236404) | `statistics-reviewer-de/checks/mito.R` | Reproduced: ribosome NES −2.87 → +2.69, OXPHOS −2.10 → +2.31 with mt share as covariate. **Nuance added by the orchestrator:** with PC1 as covariate the direction stays negative (−2.13 / −1.58). The correct conclusion is "the direction is not robust to the choice of nuisance covariate", not "it reverses". |
+| AUD-04 (meta null) | `statistics-reviewer-raw-meta/checks/null.py` | Reproduced: SE-stratified permutation 19.0 meta DEGs on average vs 29 observed (P(null ≥ obs) = 0.02: some real excess, but ~65% of the list expected by chance); HKSJ: 0 genes; 24 of 29 with one study ≥ 50% weight; without GSE295281 only 9 meta DEGs. |
 | AUD-05 (stale figures) | timestamps, log, table | Confirmed: `reactome.png`/`wikipathways.png` 2026-11-19 02:33, STRING table 05:38 with no RCTM/WikiPathways rows, log "skipping plot". |
 | AUD-10 (cnet colours) | figure | Confirmed on `GSE178812/plots/cnet_kegg.png`: positive fold change is blue, negative red. |
 | AUD-09 (MA mask) | code | Confirmed: `02_differential_expression_and_qc.R:239-240` colours by `sig_col < sig_cut` only. |
@@ -172,7 +172,7 @@ The orchestrator re-ran the agents' check scripts in a separate folder (outputs 
 | AUD-41 | all 6 DE | No DE/enrichment caption names the contrast or the group sizes. | VIS-109 |
 | AUD-42 | all 8 | 12 env files without pin lock (`report.yaml` everywhere, `qc`, `salmon`, `sratools`, `tximport`). | REP-005 |
 | AUD-43 | all 6 DE, meta | KEGG/org.db snapshot dates only in logs; STRING results fetched live; a rerun is not byte-identical. | REP-007, COD-016 |
-| AUD-44 | GSE178812 | Choroid-plexus content varies 100× between samples (not group-aligned: adds variance, not bias). Lowered from Medium by A3a. | DAT-007 (→ Low in effect, kept here for the caveat) |
+| AUD-44 | GSE178812 | Choroid-plexus content varies 100× between samples (not group-aligned: adds variance, not bias). Lowered from Medium by statistics-reviewer-de. | DAT-007 (→ Low in effect, kept here for the caveat) |
 | AUD-45 | all 6 DE | Seven-plus redundant figures per report and no summary figure (see section 8). | VIS-113, VIS-017 |
 
 ### 4.4 Low and Cosmetic (grouped)
@@ -193,11 +193,11 @@ The orchestrator re-ran the agents' check scripts in a separate folder (outputs 
 
 | Topic | Agents | Resolution |
 |---|---|---|
-| Stale GSE236404 figures | A1 Critical, A5 High | **High.** Tables and conclusions are correct; two report figures mislead (scale: "misleading claim in report" = High). |
-| Mito share in GSE236404 | A2 High, A3a Critical | **Critical**, with the orchestrator's nuance (direction depends on the covariate: flips with mt share, not with PC1) and AUD-02 (null-level GSEA). |
-| Excel-date genes | A2 High, A1 Medium | **Medium**: no DEG affected; undocumented gene loss. |
-| Choroid plexus in GSE178812 | A2 Medium, A3a Low | A3a accepted: not group-aligned (score p = 0.64); the group-aligned problem is meningeal (AUD-14). |
-| PolyG in Read 2 | A4b hand-off | A3a/A3b: no material effect on Salmon; documentation and label issue only. |
+| Stale GSE236404 figures | code-reviewer Critical, reproducibility-checker High | **High.** Tables and conclusions are correct; two report figures mislead (scale: "misleading claim in report" = High). |
+| Mito share in GSE236404 | data-auditor High, statistics-reviewer-de Critical | **Critical**, with the orchestrator's nuance (direction depends on the covariate: flips with mt share, not with PC1) and AUD-02 (null-level GSEA). |
+| Excel-date genes | data-auditor High, code-reviewer Medium | **Medium**: no DEG affected; undocumented gene loss. |
+| Choroid plexus in GSE178812 | data-auditor Medium, statistics-reviewer-de Low | statistics-reviewer-de accepted: not group-aligned (score p = 0.64); the group-aligned problem is meningeal (AUD-14). |
+| PolyG in Read 2 | figure-reviewer-raw-meta hand-off | statistics-reviewer-de/statistics-reviewer-raw-meta: no material effect on Salmon; documentation and label issue only. |
 | Duplicates merged | — | COD-002 = DAT-002 = VIS-005; COD-004 = VIS-004; COD-001 = REP-001 (+ VIS-013 = REP-004); COD-006 = DAT-001; COD-007 = DAT-005; COD-019 = VIS-019; VIS-025 = VIS-108 = REP-013 (part). |
 
 ## 6. User decisions (2026-12-14)
@@ -260,7 +260,7 @@ while the file is missing (so `-F` cannot delete raw data), and `download_proven
 
 ## 7. Missing analyses worth doing
 
-Merged from `agents/A3a/missing_analyses.md` and `agents/A3b/missing_analyses.md` (both have implementation
+Merged from `agents/statistics-reviewer-de/missing_analyses.md` and `agents/statistics-reviewer-raw-meta/missing_analyses.md` (both have implementation
 sketches following the repository conventions). Effort: S ≤ 1 day, M 2–4 days, L > 1 week.
 
 | Rank | Analysis | Why it matters here | Effort | Scope |
@@ -290,7 +290,7 @@ model (sex is fully confounded with regimen: the only female bulk dataset is AC-
 
 ## 8. Figure panels
 
-Full proposals: `agents/A4a/panels.md` (DE projects) and `agents/A4b/panels.md` (raw QC, meta, report layout).
+Full proposals: `agents/figure-reviewer-de/panels.md` (DE projects) and `agents/figure-reviewer-raw-meta/panels.md` (raw QC, meta, report layout).
 Panels are to be redrawn from tables with `patchwork` (already pinned) / matplotlib `subplot_mosaic`, not
 stitched from PNGs, at 180 mm width.
 
@@ -354,13 +354,13 @@ DEG rule and the sample exclusion; stage 4 changes what the reports claim.
 
 | Agent | Files |
 |---|---|
-| A1 | `agents/A1/findings.md`, `config_map.md` (config key → code → projects), `de_logic.md` (what the DE code actually does) |
-| A2 | `agents/A2/findings.md`, `profile.md`, `samples_<project>.tsv`, `GSE178812_excel_dates.tsv` |
-| A3a | `agents/A3a/findings.md`, `missing_analyses.md` |
-| A3b | `agents/A3b/findings.md`, `missing_analyses.md` |
-| A4a | `agents/A4a/findings.md`, `panels.md` |
-| A4b | `agents/A4b/findings.md`, `panels.md` |
-| A5 | `agents/A5/findings.md`, `report_vs_tables.md` |
+| code-reviewer | `agents/code-reviewer/findings.md`, `config_map.md` (config key → code → projects), `de_logic.md` (what the DE code actually does) |
+| data-auditor | `agents/data-auditor/findings.md`, `profile.md`, `samples_<project>.tsv`, `GSE178812_excel_dates.tsv` |
+| statistics-reviewer-de | `agents/statistics-reviewer-de/findings.md`, `missing_analyses.md` |
+| statistics-reviewer-raw-meta | `agents/statistics-reviewer-raw-meta/findings.md`, `missing_analyses.md` |
+| figure-reviewer-de | `agents/figure-reviewer-de/findings.md`, `panels.md` |
+| figure-reviewer-raw-meta | `agents/figure-reviewer-raw-meta/findings.md`, `panels.md` |
+| reproducibility-checker | `agents/reproducibility-checker/findings.md`, `report_vs_tables.md` |
 | Orchestrator | `verification/*.txt` (re-runs of `wg.R`, `thal.R`, `mito.R`, `rob.R g178`, `null.py`) and `verification/within.R` + `within.txt` (within-group composition test, AUD-01 follow-up) |
 
 Check scripts are in `agents/<agent>/checks/`; paths were made relative to the repository root, and some

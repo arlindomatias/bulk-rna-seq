@@ -1,4 +1,4 @@
-# Data profile (A2) — for the statistical reviewer
+# Data profile (data-auditor) — for the statistical reviewer
 
 Genes: raw/input -> tested -> Entrez (KEGG GSEA) ; STRING = DEGs mapped / DEGs. Library = sum of the input values.
 Per-sample tables: samples_<project>.tsv.

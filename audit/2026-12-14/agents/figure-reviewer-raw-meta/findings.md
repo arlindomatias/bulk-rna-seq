@@ -1,8 +1,8 @@
-# A4b findings: raw-read QC, meta-analysis and report presentation
+# figure-reviewer-raw-meta findings: raw-read QC, meta-analysis and report presentation
 
 Paths are relative to .. Helper: `scan_reports.py`, output `scan.txt`.
 
-[VIS-101] Agent: A4b | Severity: Medium | Confidence: High
+[VIS-101] Agent: figure-reviewer-raw-meta | Severity: Medium | Confidence: High
 Category: visual
 Projects affected: raw_reads_processing
 Location: scripts/raw/qc_plots.py:157-171; scripts/raw/report.py:106-108; plots/fastqc_adapter_content.png
@@ -10,7 +10,7 @@ Description: The "adapter content" figure takes the maximum over all FastQC adap
 Evidence: fastqc_data.txt of SRR33247676/77/78_2: position 1 PolyG = 4.07 / 4.97 / 3.25 %, Illumina Universal at position 90 = 1.2-1.6 %; top overrepresented sequence = G x50 (3.64 / 4.43 / 2.91 %). The same reads make the 100% GC spike in fastqc_gc_content.png (~1.5-2.8%), which is also not explained.
 Recommendation: Plot PolyG separately (second line style or panel), rename, and explain in the report (NextSeq two-colour "no signal = G"; effect on Salmon; why no trimming).
 
-[VIS-102] Agent: A4b | Severity: Medium | Confidence: High
+[VIS-102] Agent: figure-reviewer-raw-meta | Severity: Medium | Confidence: High
 Category: visual
 Projects affected: meta_analysis
 Location: scripts/meta/plots.py:129-133; plots/meta_volcano.png
@@ -18,7 +18,7 @@ Description: Grey points are labelled "not significant" although many have meta 
 Evidence: results/meta_random_effects.csv: padj<0.05 = 219, meta_deg = 29, so 190 padj-significant genes are drawn as "not significant". (CLAUDE.md step 2 quotes 392 for the three-dataset run.)
 Recommendation: Three classes: meta DEG, padj<0.05 with |log2FC|<=0.5, not significant.
 
-[VIS-103] Agent: A4b | Severity: Medium | Confidence: High
+[VIS-103] Agent: figure-reviewer-raw-meta | Severity: Medium | Confidence: High
 Category: visual
 Projects affected: meta_analysis
 Location: scripts/meta/plots.py:80-95, 99-119; plots/deg_counts.png, shared_degs_lfc.png; report.py:94,149
@@ -26,7 +26,7 @@ Description: Exploratory (nominal p<0.01) DEGs of GSE236404 (169) and GSE267844 
 Evidence: all_degs.csv grouped by dataset, deg_criterion; 22 of the DEG cells in the shared heatmap rows come from the exploratory datasets (20 + 2).
 Recommendation: Hatch/asterisk those datasets in both figures and state the criterion in the captions.
 
-[VIS-104] Agent: A4b | Severity: Medium | Confidence: High
+[VIS-104] Agent: figure-reviewer-raw-meta | Severity: Medium | Confidence: High
 Category: visual
 Projects affected: meta_analysis
 Location: scripts/meta/plots.py:100-118; report.py:149; plots/shared_degs_lfc.png
@@ -34,7 +34,7 @@ Description: A blank cell means either "tested, not a DEG" or "not tested"; both
 Evidence: 71 blank cells: 58 tested but not DEG, 13 not tested (check against gene_map.csv).
 Recommendation: Colour every tested dataset from the top tables (or meta log2FC_* columns), mark DEGs with a symbol, hatch untested.
 
-[VIS-105] Agent: A4b | Severity: Low | Confidence: High
+[VIS-105] Agent: figure-reviewer-raw-meta | Severity: Low | Confidence: High
 Category: visual
 Projects affected: meta_analysis
 Location: scripts/meta/plots.py:157-185; plots/meta_forest.png
@@ -42,7 +42,7 @@ Description: Forest plot lacks study weights, k, the pooled estimate/CI as numbe
 Evidence: opened figure; code draws `ms=3` for every study, offsets[-1] for the pooled row.
 Recommendation: See panels.md P3-E (metafor-style weights, columns, alternating bands).
 
-[VIS-106] Agent: A4b | Severity: Low | Confidence: High
+[VIS-106] Agent: figure-reviewer-raw-meta | Severity: Low | Confidence: High
 Category: visual
 Projects affected: meta_analysis
 Location: scripts/meta/plots.py:124
@@ -50,7 +50,7 @@ Description: Dataset palette is not colour-blind safe and studies differ by colo
 Evidence: Machado-2009 simulation, CIELAB distance: deutan GSE178812 vs GSE325554 = 8; protan GSE295281 vs GSE236404 = 6 (30.6 normal).
 Recommendation: Okabe-Ito colours plus one marker shape per dataset.
 
-[VIS-107] Agent: A4b | Severity: Low | Confidence: High
+[VIS-107] Agent: figure-reviewer-raw-meta | Severity: Low | Confidence: High
 Category: missing analysis
 Projects affected: meta_analysis
 Location: meta report, "Overlap between datasets"
@@ -58,7 +58,7 @@ Description: Pairwise overlap (10 pairs) is only a wide table; no figure shows o
 Evidence: scan.txt: the section has one figure (shared log2FC) and no overlap figure.
 Recommendation: 5x5 pairwise heatmap (or UpSet) from results/pairwise_overlap.csv.
 
-[VIS-108] Agent: A4b | Severity: Medium | Confidence: High
+[VIS-108] Agent: figure-reviewer-raw-meta | Severity: Medium | Confidence: High
 Category: visual
 Projects affected: GSE236404, GSE267844 (shared: scripts/de/)
 Location: scripts/de/report.py:147-148; scripts/de/02_differential_expression_limma.R:289-302; plots/sample_weights.png
@@ -66,7 +66,7 @@ Description: arrayWeights is off, yet both reports embed "Figure 5", a bar chart
 Evidence: config.yaml `array_weights: false` in both; opened GSE236404 sample_weights.png (all bars 1.00).
 Recommendation: Embed the figure only when `de.array_weights` is true.
 
-[VIS-109] Agent: A4b | Severity: Medium | Confidence: High
+[VIS-109] Agent: figure-reviewer-raw-meta | Severity: Medium | Confidence: High
 Category: docs
 Projects affected: all 6 DE projects (shared scripts/de/report.py)
 Location: scripts/de/report.py:130-260
@@ -74,7 +74,7 @@ Description: No DE/enrichment figure caption names the contrast, n, or the signi
 Evidence: scan.txt, captions of all DE reports.
 Recommendation: Build captions from trt, ref, group counts, sig_col/sig_cut.
 
-[VIS-110] Agent: A4b | Severity: Low | Confidence: High
+[VIS-110] Agent: figure-reviewer-raw-meta | Severity: Low | Confidence: High
 Category: reproducibility
 Projects affected: all 8 (scripts/html_report.py), mainly 6 DE
 Location: scripts/html_report.py:269-290
@@ -82,7 +82,7 @@ Description: PNGs are embedded at native size (up to 3900x5400 and 2700x7200) bu
 Evidence: scan.txt; 33 report.html blobs = 388 MB uncompressed in history, pack 190 MB. PIL test: images 71 MB now, 61 MB at 1720 px, 27 MB at 1720 px + 256-colour palette.
 Recommendation: Downscale/quantize inside Report.figure(); loading="lazy"; link to ../plots/.
 
-[VIS-111] Agent: A4b | Severity: Low | Confidence: High
+[VIS-111] Agent: figure-reviewer-raw-meta | Severity: Low | Confidence: High
 Category: visual
 Projects affected: all 8 (scripts/html_report.py)
 Location: scripts/html_report.py:290
@@ -90,7 +90,7 @@ Description: alt text of every image is the file name ("volcano.png"), useless f
 Evidence: scan.txt alt column.
 Recommendation: Use the plain-text caption as alt.
 
-[VIS-112] Agent: A4b | Severity: Low | Confidence: High
+[VIS-112] Agent: figure-reviewer-raw-meta | Severity: Low | Confidence: High
 Category: interpretation
 Projects affected: GSE267844 (shared scripts/de/report.py)
 Location: scripts/de/report.py:256-268
@@ -98,7 +98,7 @@ Description: "STRING functional enrichment" shows only the method sentence, then
 Evidence: enrichment_STRING_full.csv has only the header; report section ends after "Over-representation of the DEGs ...". 
 Recommendation: Print an explicit null-result sentence.
 
-[VIS-113] Agent: A4b | Severity: Low | Confidence: High
+[VIS-113] Agent: figure-reviewer-raw-meta | Severity: Low | Confidence: High
 Category: visual
 Projects affected: all 6 DE (shared report); raw
 Location: scripts/de/report.py section order; reports
@@ -106,14 +106,14 @@ Description: Up to 29 figures with no summary figure; the narrative starts with 
 Evidence: scan.txt.
 Recommendation: Summary panel first, secondary figures collapsed (panels.md).
 
-[VIS-114] Agent: A4b | Severity: Cosmetic | Confidence: High
+[VIS-114] Agent: figure-reviewer-raw-meta | Severity: Cosmetic | Confidence: High
 Category: visual
 Projects affected: raw_reads_processing vs bulk_rna_seq_tximport
 Location: scripts/raw/qc_plots.py:25-26; */config.yaml colors
 Description: Same samples use different group colours and names in linked reports (Saline #2a78d6 / AC-T #eb6834 vs Saline #3399FF / ACT #CC0000). In the raw report blue also means "mapped" and "protein coding", orange "lncRNA".
 Recommendation: One repository-wide control/treated pair.
 
-[VIS-115] Agent: A4b | Severity: Cosmetic | Confidence: High
+[VIS-115] Agent: figure-reviewer-raw-meta | Severity: Cosmetic | Confidence: High
 Category: visual
 Projects affected: raw_reads_processing
 Location: plots/*.png
@@ -121,7 +121,7 @@ Description: (a) adapter plot: "upper left" legend overlaps the Read 2 lines and
 Evidence: images opened.
 Recommendation: Move legend outside; annotate threshold in caption; median line.
 
-[VIS-116] Agent: A4b | Severity: Cosmetic | Confidence: High
+[VIS-116] Agent: figure-reviewer-raw-meta | Severity: Cosmetic | Confidence: High
 Category: visual
 Projects affected: meta_analysis
 Location: plots/meta_volcano.png, deg_counts.png, shared_degs_lfc.png

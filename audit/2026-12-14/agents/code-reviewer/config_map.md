@@ -1,4 +1,4 @@
-# A1 config map: key -> where used -> projects that set it
+# code-reviewer config map: key -> where used -> projects that set it
 Projects: TX=bulk_rna_seq_tximport, 178=GSE178812, 216=GSE216146, 236=GSE236404, 267=GSE267844, 325=GSE325554, META, RAW. ALL6 = TX,178,216,236,267,325.
 Scripts relative to scripts/.
 

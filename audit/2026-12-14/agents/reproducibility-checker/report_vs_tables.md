@@ -1,4 +1,4 @@
-# Report numbers vs tables (A5)
+# Report numbers vs tables (reproducibility-checker)
 Method: base64 images stripped from each report.html (strip.py), numbers recomputed with recompute.py / meta.py / pandas.
 DEG rule: padj<0.05 (or pvalue<0.01 when none) and |log2FC|>0.5.
 

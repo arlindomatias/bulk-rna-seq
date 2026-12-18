@@ -1,4 +1,4 @@
-# A3a: missing analyses, ranked by value / effort
+# statistics-reviewer-de: missing analyses, ranked by value / effort
 
 Effort: S <= 1 day, M 2-4 days, L > 1 week. All follow repo conventions: a Snakemake rule with `log:`, scripts in
 scripts/de/, dataset values in config.yaml, tables in results/, figures in plots/ with `# <figure>` markers,

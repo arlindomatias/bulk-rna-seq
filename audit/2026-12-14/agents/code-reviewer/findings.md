@@ -1,6 +1,6 @@
-# A1 (Code & Pipeline) findings
+# code-reviewer (Code & Pipeline) findings
 
-[COD-001] Agent: A1 | Severity: Critical | Confidence: High
+[COD-001] Agent: code-reviewer | Severity: Critical | Confidence: High
 Category: bug
 Projects affected: GSE236404 (shared scripts de/03_enrichment.R + all 6 Snakefiles can hit it)
 Location: scripts/de/03_enrichment.R:318-323 (also 68-216, 269-276, 343); */Snakefile rule enrichment (plots not declared as outputs)
@@ -8,7 +8,7 @@ Description: The GSE236404 report shows Reactome and WikiPathways dot plots that
 Evidence: results/enrichment_STRING_full.csv has 0 rows of category RCTM or WikiPathways; logs/enrichment.log: "No significant terms for RCTM; skipping plot." / "...WikiPathways; skipping plot."; plots/reactome.png and wikipathways.png mtime 2026-11-19 02:33, top_table.csv 05:35, enrichment_combined.png 05:38; reports/report.html contains alt="reactome.png" and alt="wikipathways.png". reactome.png shows ribosome/translation sets with 60-80 genes and FDR ~1e-5 (current DEG list: 169 genes, no Reactome term at all). Both PNGs are git-tracked (commit 76370ea).
 Recommendation: delete the two PNGs, rebuild the report; in 03 unlink every optional plot at start (or declare them as outputs with placeholders); check published page.
 
-[COD-002] Agent: A1 | Severity: High | Confidence: High
+[COD-002] Agent: code-reviewer | Severity: High | Confidence: High
 Category: bug
 Projects affected: all 6 (shared de/03)
 Location: scripts/de/03_enrichment.R:280-283; results/edges_PPI.csv; report.py:249-253
@@ -16,15 +16,15 @@ Description: Every PPI edge is written twice (STRINGdb get_interactions returns 
 Evidence: unique unordered (from,to) pairs vs rows: TX 235/470, 178 11/22, 216 493/986, 236 42/84, 267 3/6, 325 1/2. Reports print 470, 22, 986, 84...; GSE216146 README "986 edges", GSE236404 README and CLAUDE.md "84 edges".
 Recommendation: unique()/distinct on the sorted pair before writing; rerun enrichment + report; fix docs.
 
-[COD-003] Agent: A1 | Severity: High | Confidence: High
+[COD-003] Agent: code-reviewer | Severity: High | Confidence: High
 Category: reproducibility
 Projects affected: all 6
 Location: */Snakefile rules prepare/differential/enrichment (no config params or config.yaml input); scripts read snakemake@config
 Description: Changing analysis settings in config.yaml does not rerun the analysis, only the report. report.py then applies the new padj/lfc to the old top_table and GSEA/STRING results (mixed, internally inconsistent report). Also edits to the sourced scripts/de/00_common.R (deg_criterion, build_coldata) are invisible to Snakemake's code trigger (inference, confidence Medium for this part).
-Evidence: `snakemake -n --use-conda --configfile alt_config.yaml` in bulk_rna_seq_tximport with padj 0.01, lfc 1.0, exclude_samples [SRR33247678], string_score 400 -> "Job stats: report 1" only (reason: params changed). Scratch file A1/alt_config.yaml.
+Evidence: `snakemake -n --use-conda --configfile alt_config.yaml` in bulk_rna_seq_tximport with padj 0.01, lfc 1.0, exclude_samples [SRR33247678], string_score 400 -> "Job stats: report 1" only (reason: params changed). Scratch file code-reviewer/alt_config.yaml.
 Recommendation: pass the relevant config sections as params of prepare/differential/enrichment (or config.yaml as input), and 00_common.R as an input.
 
-[COD-004] Agent: A1 | Severity: High | Confidence: High
+[COD-004] Agent: code-reviewer | Severity: High | Confidence: High
 Category: interpretation
 Projects affected: all 6 (shared report.py, 02 scripts)
 Location: scripts/de/report.py:181-184; 02_deseq:200-207; 02_limma:227-233
@@ -32,7 +32,7 @@ Description: The report section "P-value diagnostics" says a well-behaved test g
 Evidence: code `ggplot(tt, aes(x = padj))`, title "FDR distribution", vs caption/text.
 Recommendation: plot raw pvalue.
 
-[COD-005] Agent: A1 | Severity: Medium | Confidence: High
+[COD-005] Agent: code-reviewer | Severity: Medium | Confidence: High
 Category: reproducibility
 Projects affected: all 6
 Location: scripts/de/03_enrichment.R:52 (seed = TRUE)
@@ -40,31 +40,31 @@ Description: config `seed` does not control the GSEA permutations. DOSE 4.4.0 GS
 Evidence: printed DOSE function; test: set.seed(123); set.seed(.Random.seed) == set.seed(999); set.seed(.Random.seed) == set.seed(10403).
 Recommendation: seed = FALSE and set.seed(cfg$seed) immediately before gseGO and GSEA.
 
-[COD-006] Agent: A1 | Severity: Medium | Confidence: High
+[COD-006] Agent: code-reviewer | Severity: Medium | Confidence: High
 Category: data
 Projects affected: GSE178812, meta_analysis
 Location: scripts/de/01_prepare_geo.R:23-63; GSE178812 results/top_table.csv
 Description: 22 gene symbols of the GEO xlsx are Excel date serials (Septin and March families, e.g. 44442 = 3-Sep). They stay as numbers, so they are missing from GO/KEGG GSEA, STRING and the meta-analysis. None is currently significant (min padj 0.63), but several are highly expressed (baseMean up to 21,668).
-Evidence: A1/x.py: SYMBOL matching ^4\d{4}$ -> 22 rows with dates 2021-03-01..2021-09-15 equivalents.
+Evidence: code-reviewer/x.py: SYMBOL matching ^4\d{4}$ -> 22 rows with dates 2021-03-01..2021-09-15 equivalents.
 Recommendation: convert serials back to Septin*/Marchf* in 01_prepare_geo.R and document.
 
-[COD-007] Agent: A1 | Severity: Medium | Confidence: High
+[COD-007] Agent: code-reviewer | Severity: Medium | Confidence: High
 Category: method
 Projects affected: GSE178812, GSE216146 (SYMBOL projects)
 Location: scripts/de/03_enrichment.R:46-57,144
 Description: Outdated symbols are not alias-mapped for GO/KEGG (the meta-analysis does it, enrichment does not), so they are silently outside every gene set.
-Evidence: A1/al.R: 178: 956 symbols not current in org.Mm (884 recoverable as alias, 22 of them in the top 500 |stat|, 1 DEG); 216: 747 not current (430 recoverable), 35 of 723 DEGs.
+Evidence: code-reviewer/al.R: 178: 956 symbols not current in org.Mm (884 recoverable as alias, 22 of them in the top 500 |stat|, 1 DEG); 216: 747 not current (430 recoverable), 35 of 723 DEGs.
 Recommendation: reuse the alias logic of gene_map.R in the prepare/enrichment step.
 
-[COD-008] Agent: A1 | Severity: Medium | Confidence: High
+[COD-008] Agent: code-reviewer | Severity: Medium | Confidence: High
 Category: bug
 Projects affected: meta_analysis
 Location: scripts/meta/collect_degs.R:74-96
 Description: If any dataset has zero DEGs the rule crashes: ifelse() on zero-length input returns logical(0), which bind_rows cannot combine with character (direction, symbol). GSE325554 has only 4 DEGs.
-Evidence: A1/e.R: "Can't combine `..1$direction` <character> and `..2$direction` <logical>."
+Evidence: code-reviewer/e.R: "Can't combine `..1$direction` <character> and `..2$direction` <logical>."
 Recommendation: dplyr::if_else or return NULL for empty sets.
 
-[COD-009] Agent: A1 | Severity: Medium | Confidence: High
+[COD-009] Agent: code-reviewer | Severity: Medium | Confidence: High
 Category: reproducibility
 Projects affected: GSE325554, GSE216146 (also GEO download projects)
 Location: GSE325554/Snakefile rule prepare (no input:); config input.raw_url

@@ -11,7 +11,7 @@ go <- go[!is.na(go$GOALL) & go$ONTOLOGYALL=="BP",]; sets <- lapply(split(go$ENSE
 set.seed(1)
 nes <- lapply(st, function(v){ r <- fgsea(sets, sort(v,decreasing=TRUE), minSize=15, maxSize=500, eps=1e-10, nproc=1); as.data.frame(r)[,c("pathway","NES","padj")] })
 P <- Reduce(function(a,b) merge(a,b,by="pathway",all=TRUE), lapply(names(nes), function(n) setNames(nes[[n]], c("pathway",paste0("NES_",n),paste0("padj_",n)))))
-write.csv(P, file.path("audit/2026-12-14/agents/A3b","gobp_nes.csv"), row.names=FALSE)
+write.csv(P, file.path("audit/2026-12-14/agents/statistics-reviewer-raw-meta","gobp_nes.csv"), row.names=FALSE)
 M <- as.matrix(P[,paste0("NES_",names(ds))]); colnames(M) <- names(ds)
 cat("GO BP NES spearman\n"); print(round(cor(M,use="pairwise",method="spearman"),2))
 G <- sapply(st, function(v) v[u]); cat("gene stat spearman\n"); print(round(cor(G,use="pairwise",method="spearman"),2))

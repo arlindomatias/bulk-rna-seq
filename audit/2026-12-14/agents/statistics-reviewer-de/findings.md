@@ -1,12 +1,12 @@
-# A3a findings: scientific / statistical review of the six DE projects
+# statistics-reviewer-de findings: scientific / statistical review of the six DE projects
 
-Paths relative to .. Scripts in this folder (A3a/): `rob.R` (label
+Paths relative to .. Scripts in this folder (statistics-reviewer-de/): `rob.R` (label
 permutation, camera, fry), `markers.py` (region/contamination marker scores), `thal.R`, `wg.R`, `thg.R`
 (GSE295281 thalamus checks), `mito.R` (GSE236404), `strip.py` (report prose). Repository not modified.
 
 ## Critical
 
-[SCI-001] Agent: A3a | Severity: Critical | Confidence: High
+[SCI-001] Agent: statistics-reviewer-de | Severity: Critical | Confidence: High
 Category: data / interpretation
 Projects affected: bulk_rna_seq_tximport (GSE295281); meta_analysis
 Location: bulk_rna_seq_tximport/results/{normalized_counts.csv, top_table.csv, GSEA_*}; reports/report.html (all DE/enrichment sections)
@@ -35,7 +35,7 @@ Recommendation: state the confound at the top of the report and README; add a re
 sensitivity result; treat GSE295281 DEGs as not interpretable for drug effect where they track the score.
 Related: SCI-012
 
-[SCI-002] Agent: A3a | Severity: Critical | Confidence: High
+[SCI-002] Agent: statistics-reviewer-de | Severity: Critical | Confidence: High
 Category: method / interpretation
 Projects affected: all 6 (shared scripts/de/03_enrichment.R, report.py); READMEs; conclusions of GSE236404, GSE267844, GSE325554, GSE178812
 Location: scripts/de/03_enrichment.R:46-57, 144-160 (preranked gseGO/GSEA); README "Results" of GSE267844 ("GSEA is more consistent"), GSE236404, GSE325554
@@ -64,7 +64,7 @@ GSEA when n allows) next to the preranked result; call preranked GSEA "descripti
 GSE236404/267844/325554/178812 READMEs and reports; new rule `enrichment_camera` writing
 results/camera_{GO,KEGG}.csv, config `enrichment.set_test: camera`.
 
-[SCI-003] Agent: A3a | Severity: Critical | Confidence: High
+[SCI-003] Agent: statistics-reviewer-de | Severity: Critical | Confidence: High
 Category: data / interpretation
 Projects affected: GSE236404; meta_analysis
 Location: analysis_from_geo_data/GSE236404 reports/report.html GSEA section; README.md "Results" ("Ribosome, oxidative phosphorylation ... lower in DOX"); CLAUDE.md GSE236404 note
@@ -84,7 +84,7 @@ Related: DAT-003, SCI-002
 
 ## High
 
-[SCI-004] Agent: A3a | Severity: High | Confidence: Medium
+[SCI-004] Agent: statistics-reviewer-de | Severity: High | Confidence: Medium
 Category: data / interpretation
 Projects affected: GSE178812; meta_analysis
 Location: analysis_from_geo_data/GSE178812/results/top_table.csv (down DEGs), STRING ("extracellular matrix" FDR 5e-9), GSEA (ECM, angiogenesis, coagulation down)
@@ -100,7 +100,7 @@ cannot be excluded.
 Recommendation: caveat in report/README; marker QC panel; do not interpret ECM/coagulation enrichment as
 hippocampal biology.
 
-[SCI-005] Agent: A3a | Severity: High | Confidence: High
+[SCI-005] Agent: statistics-reviewer-de | Severity: High | Confidence: High
 Category: interpretation
 Projects affected: all 6 (shared report.py) and project READMEs
 Location: scripts/de/report.py (no QC/limitations step before DE); README "Results" sections
@@ -115,7 +115,7 @@ group test; print a warning in the report when a set separates the groups.
 
 ## Medium
 
-[SCI-006] Agent: A3a | Severity: Medium | Confidence: High
+[SCI-006] Agent: statistics-reviewer-de | Severity: Medium | Confidence: High
 Category: data / interpretation
 Projects affected: GSE325554
 Location: results/region_spots.csv selection; top_table.csv; README.md "Results"
@@ -129,7 +129,7 @@ Evidence: markers.py; rob.R (g325).
 Recommendation: word as "no interpretable signal"; no GSEA/STRING figures or an explicit banner; exclude blood
 genes; meta-analysis leave-this-dataset-out.
 
-[SCI-007] Agent: A3a | Severity: Medium | Confidence: High
+[SCI-007] Agent: statistics-reviewer-de | Severity: Medium | Confidence: High
 Category: method
 Projects affected: all 6 (shared 02 scripts, deg_criterion)
 Location: scripts/de/02_differential_expression_and_qc.R (results(lfcThreshold = 0)); 00_common.R deg_criterion
@@ -142,7 +142,7 @@ baseMean 13-40.
 Recommendation: rank and filter on shrunk LFC, or offer `de.lfc_test: threshold`; at minimum describe the
 cut as descriptive.
 
-[SCI-008] Agent: A3a | Severity: Medium | Confidence: High
+[SCI-008] Agent: statistics-reviewer-de | Severity: Medium | Confidence: High
 Category: decision to reconsider
 Projects affected: GSE236404, GSE267844; meta_analysis
 Location: CLAUDE.md "No significant FDR -> unadjusted p < 0.01" (2026-11-19); GSE236404/267844 report Top genes, heatmap, STRING sections
@@ -158,7 +158,7 @@ Evidence: de_summary.tsv, top_table.csv p-value counts, enrichment_STRING_full.c
 Recommendation: keep the list as a ranked "candidate genes" table, but do not call it DEG, skip STRING when
 p < 0.01 hits do not exceed expectation, and exclude exploratory lists from meta overlap (or report separately).
 
-[SCI-009] Agent: A3a | Severity: Medium | Confidence: High
+[SCI-009] Agent: statistics-reviewer-de | Severity: Medium | Confidence: High
 Category: method
 Projects affected: GSE236404, GSE267844
 Location: scripts/de/02_differential_expression_limma.R; GSE267844/config.yaml (FPKM)
@@ -172,7 +172,7 @@ Evidence: input files; README statements "raw reads are only in SRA".
 Recommendation: make raw_reads_processing dataset-configurable (rat GENCODE/Ensembl reference, single-end Ion
 Torrent for GSE236404) and switch both to tximport + DESeq2 or voom. Also gives mapping/rRNA/mito QC.
 
-[SCI-010] Agent: A3a | Severity: Medium | Confidence: High
+[SCI-010] Agent: statistics-reviewer-de | Severity: Medium | Confidence: High
 Category: docs
 Projects affected: GSE216146 (report, README, root README via PMID)
 Location: analysis_from_geo_data/GSE216146/README.md:4; report.html "Study design"
@@ -181,7 +181,7 @@ Tsai LH, "Gamma entrainment using audiovisual stimuli alleviates chemobrain path
 Evidence: NCBI efetch of PMID 38446899.
 Recommendation: cite Kim et al. 2024; check the Snakefile report params for the same string.
 
-[SCI-011] Agent: A3a | Severity: Medium | Confidence: High
+[SCI-011] Agent: statistics-reviewer-de | Severity: Medium | Confidence: High
 Category: interpretation / missing analysis
 Projects affected: all 6
 Location: reports and READMEs
@@ -202,7 +202,7 @@ Evidence / current status:
 Recommendation: short "Comparison with the original study" report section fed by a small config/table of the
 authors' claims.
 
-[SCI-012] Agent: A3a | Severity: Medium | Confidence: Medium
+[SCI-012] Agent: statistics-reviewer-de | Severity: Medium | Confidence: Medium
 Category: interpretation
 Projects affected: meta_analysis (hand-off)
 Location: meta_analysis/results/meta_random_effects.csv (29 meta DEGs)
@@ -216,7 +216,7 @@ region-marker genes.
 
 ## Low
 
-[SCI-013] Agent: A3a | Severity: Low | Confidence: High
+[SCI-013] Agent: statistics-reviewer-de | Severity: Low | Confidence: High
 Category: method
 Projects affected: all 6
 Location: scripts/de/03_enrichment.R (gseGO ont="ALL", no simplify; STRING get_enrichment on up+down)
@@ -227,7 +227,7 @@ as findings.
 Recommendation: rrvgo/simplify or clusterProfiler::simplify; ORA per direction; drop KEGG "Human Diseases" class
 (config `enrichment.kegg_exclude_classes`).
 
-[SCI-014] Agent: A3a | Severity: Low | Confidence: High
+[SCI-014] Agent: statistics-reviewer-de | Severity: Low | Confidence: High
 Category: docs
 Projects affected: bulk_rna_seq_tximport
 Location: report "Study design"; Snakefile params
@@ -245,7 +245,7 @@ Recommendation: state both.
   adds variance only). The group-aligned problem is meningeal (SCI-004).
 - DAT-007-like Ctrl1/haemoglobin (GSE325554): confirmed (SCI-006).
 - COD-004/VIS-004 (padj histogram captioned as p-values): agree.
-- A4b PolyG: no evidence that it matters for DE (mapping 91.6-93.5% in all samples); not tested per group.
+- figure-reviewer-raw-meta PolyG: no evidence that it matters for DE (mapping 91.6-93.5% in all samples); not tested per group.
 
 ## Checks with no problem found
 - GSE295281 without SRR33247678: 567 of 662 DEGs retained (256 up / 415 down): result not driven by it.
@@ -257,4 +257,4 @@ Recommendation: state both.
 - Filtering thresholds and independent filtering with alpha = 0.05: appropriate.
 - GSE267844 report states correctly that fewer genes than expected pass p < 0.01 and that the paper's genes are
   not reproduced.
-- ~group designs: no other measured covariate (sex) is mixed within a dataset (A2 profile).
+- ~group designs: no other measured covariate (sex) is mixed within a dataset (data-auditor profile).
