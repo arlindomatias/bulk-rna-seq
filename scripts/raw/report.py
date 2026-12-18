@@ -103,9 +103,16 @@ r.figure(os.path.join(P, "fastqc_per_base_quality.png"),
 r.h3("GC content")
 r.figure(os.path.join(P, "fastqc_gc_content.png"),
          "Distribution of mean GC content per read.")
-r.h3("Adapter content")
+r.h3("Adapter, PolyG and PolyA content")
+r.md("""
+FastQC reports PolyG and PolyA tails in the same module as the sequencing adapters; they are shown separately
+here. The NextSeq 2000 uses two-colour chemistry, in which a cycle without signal is called as G, so PolyG marks
+reads whose signal was lost, not adapter sequence. Such reads are also consistent with the reads at 100% GC in the
+plot above. A read that is PolyG from its first cycle carries no transcript sequence.
+""")
 r.figure(os.path.join(P, "fastqc_adapter_content.png"),
-         "Share of reads with an adapter sequence at each position (highest adapter type).")
+         "Cumulative share of reads with an adapter (highest adapter type), a PolyG or a PolyA sequence up to each "
+         "position, by read. Same vertical scale in all panels.")
 
 # ---------------------------------------------------------------- Salmon
 r.h2("Quantification (Salmon)")

@@ -155,20 +155,31 @@ if fq:
     # </figure>
 
     # <figure name="fastqc_adapter_content">
-    # Adapter content (max over adapter types per position)
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.4), sharey=True)
-    for read, ax in zip((1, 2), axes):
-        for run in order:
-            if (run, read) not in fq:
-                continue
-            rows = fq[(run, read)][0]["Adapter Content"]
-            x = [pos_mid(r[0]) for r in rows]
-            ax.plot(x, [max(float(v) for v in r[1:]) for r in rows], color=GROUP_COL[group[run]], alpha=0.75, lw=1.2)
-        ax.set_title(f"Read {read}", loc="left", color=INK)
+    # FastQC reports PolyA and PolyG in the same module as the adapters, but they are not adapters:
+    # one row each, so a PolyG tail (no signal in two-colour chemistry) is not read as adapter.
+    def adapter_kind(column):
+        return column if column in ("PolyG", "PolyA") else "Adapter"
+
+    kinds = [("Adapter", "Adapter (%)"), ("PolyG", "PolyG (%)"), ("PolyA", "PolyA (%)")]
+    fig, axes = plt.subplots(3, 2, figsize=(11, 8.4), sharex="col", sharey=True)
+    for (kind, ylab), row_axes in zip(kinds, axes):
+        for read, ax in zip((1, 2), row_axes):
+            for run in order:
+                if (run, read) not in fq:
+                    continue
+                cols = fq[(run, read)][0]["Adapter Content#header"]
+                idx = [k for k, c in enumerate(cols) if k > 0 and adapter_kind(c) == kind]
+                if not idx:
+                    continue
+                rows = fq[(run, read)][0]["Adapter Content"]
+                ax.plot([pos_mid(r[0]) for r in rows], [max(float(r[k]) for k in idx) for r in rows],
+                        color=GROUP_COL[group[run]], alpha=0.75, lw=1.2)
+            ax.set_title(f"{kind}, read {read}", loc="left", color=INK)
+        row_axes[0].set_ylabel(ylab)
+    for ax in axes[-1]:
         ax.set_xlabel("Position in read (bp)")
-    axes[0].set_ylabel("Reads with adapter (%)")
-    axes[0].set_ylim(bottom=0)
-    group_legend(axes[1], loc="upper left")
+    axes[0][0].set_ylim(bottom=0)
+    group_legend(axes[0][1], loc="upper left")
     save(fig, "fastqc_adapter_content.png")
     # </figure>
 
