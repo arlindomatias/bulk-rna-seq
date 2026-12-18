@@ -86,7 +86,7 @@ Methods (all values in `config.yaml`):
 
 ```bash
 conda activate genomic-variants     # Snakemake 9
-export DATA=/mnt/sda2/HD/Datasets   # raw files under $DATA/GSE27422/GSE27422_RAW
+export DATA=/path/to/datasets   # raw files under $DATA/GSE27422/GSE27422_RAW
 snakemake -n --use-conda
 snakemake --use-conda --cores 2
 ```
