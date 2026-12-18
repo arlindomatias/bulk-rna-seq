@@ -4,7 +4,7 @@ Reproducible Snakemake + R workflow that compares the hippocampal proteome of mi
 (doxorubicin + cyclophosphamide, then paclitaxel) and sham-treated mice. It is an independent re-analysis of the public
 label-free data of McElroy et al. (2020), a model of chemotherapy-induced cognitive impairment ("chemobrain").
 
-**Report:** [Hippocampal proteome: ACT vs Sham](https://arlindomatias.github.io/proteomics/reports/report.html)
+**Report:** [Hippocampal proteome: ACT vs Sham](https://arlindomatias.github.io/omics-analyses/proteomics/reports/report.html)
 
 ## Results in brief
 
@@ -18,7 +18,7 @@ label-free data of McElroy et al. (2020), a model of chemotherapy-induced cognit
 - **Hypothesis for later studies:** chromatin and DNA-binding proteins tend to be lower in ACT. This has no support at the
   FDR level, and a difference in protein extraction could produce it.
 
-The [report](https://arlindomatias.github.io/proteomics/reports/report.html) has the figures, tables and limitations.
+The [report](https://arlindomatias.github.io/omics-analyses/proteomics/reports/report.html) has the figures, tables and limitations.
 
 ## Data
 
@@ -30,7 +30,7 @@ The [report](https://arlindomatias.github.io/proteomics/reports/report.html) has
 | Raw files | PRIDE [PXD017271](https://www.ebi.ac.uk/pride/archive/projects/PXD017271); only their acquisition dates are used, to define the batches |
 | Scope | ACT vs Sham only. The MnBuOE groups of the study are excluded on purpose, and the authors' normalized values and statistics are not used |
 
-The companion repository [bulk-rna-seq](https://github.com/arlindomatias/bulk-rna-seq) analyzes the hippocampal transcriptome in
+The folder [bulk-rna-seq](../bulk-rna-seq) analyzes the hippocampal transcriptome in
 the same chemotherapy model (GSE295281).
 
 ## Methods
@@ -59,20 +59,20 @@ KEGG REST ──► kegg_annotation ──► cache/kegg/ ───────�
 
 | Rule | Script | What it does |
 |---|---|---|
-| `prepare` | `scripts/prepare.sh` | Extracts annotation and raw iBAQ of the Sham and ACT samples from Table S1 |
-| `kegg_annotation` | `scripts/kegg_annotation.sh` | Downloads the KEGG gene-pathway tables once; date and checksums go to `data/kegg_release.tsv` |
-| `limma_analysis` | `scripts/ACT_mcelroy_limma_ijms730741.R` | Steps 1 to 6 above, with tables and figures |
-| `report` | `scripts/report.py` | Self-contained HTML report (builder: `scripts/html_report.py`) |
+| `prepare` | `../scripts/proteomics/prepare.sh` | Extracts annotation and raw iBAQ of the Sham and ACT samples from Table S1 |
+| `kegg_annotation` | `../scripts/proteomics/kegg_annotation.sh` | Downloads the KEGG gene-pathway tables once; date and checksums go to `data/kegg_release.tsv` |
+| `limma_analysis` | `../scripts/proteomics/ACT_mcelroy_limma_ijms730741.R` | Steps 1 to 6 above, with tables and figures |
+| `report` | `../scripts/proteomics/report.py` | Self-contained HTML report (builder: `../scripts/html_report.py`) |
 
 | Folder | Contents |
 |---|---|
 | `config/` | `config.yaml`, all parameters |
 | `data/` | Input file and the prepared table |
-| `scripts/` | All code |
+| `../scripts/proteomics/` | All code, at the repository level |
 | `results/` | Result tables (`.csv`) |
 | `plots/` | Figures (PDF and PNG) |
 | `reports/` | `report.html` and `sessionInfo.txt` |
-| `env/` | Conda environments and their exact `*.linux-64.pin.txt` locks |
+| `envs/` | Conda environments and their exact `*.linux-64.pin.txt` locks |
 
 | Table in `results/` | Contents |
 |---|---|
@@ -90,8 +90,8 @@ Requirements: Linux (x86-64), Conda and Snakemake 9 (tested with 9.24.0). Each r
 downloads the KEGG tables (`enrichment.run_kegg: false` in the config skips them).
 
 ```bash
-git clone https://github.com/arlindomatias/proteomics.git
-cd proteomics
+git clone https://github.com/arlindomatias/omics-analyses.git
+cd omics-analyses/proteomics
 snakemake -n                                             # dry run
 snakemake --cores 1 --use-conda --conda-frontend conda   # full run (drop --conda-frontend if mamba is installed)
 ```
@@ -109,5 +109,7 @@ snakemake --cores 1 --use-conda --conda-frontend conda --rerun-triggers mtime --
 
 Please cite McElroy et al. (2020), [doi:10.3390/ijms21051867](https://doi.org/10.3390/ijms21051867), when using these data.
 
-Code and analysis outputs: [MIT](LICENSE) © 2026 Arlindo César Matias Pereira. The input file belongs to the original authors
+Code and analysis outputs: [MIT](../LICENSE) © 2026 Arlindo César Matias Pereira. The input file belongs to the original authors
 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
+This project was reviewed in the [multi-agent audit of 2026-12-18](https://github.com/arlindomatias/multiagent-audit/blob/main/audits/omics-analyses/proteomics/2026-12-18/README.md).

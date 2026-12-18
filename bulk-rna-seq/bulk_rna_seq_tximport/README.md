@@ -1,14 +1,14 @@
 # Bulk RNA-seq from Salmon/tximport: differential expression and enrichment
 
 Differential expression and enrichment of **Salmon quantifications summarized with tximport**, configured per
-dataset in `config.yaml`. It runs the same scripts (`../scripts/de/`) as
+dataset in `config.yaml`. It runs the same scripts (`../../scripts/de/`) as
 [`GSE178812`](../analysis_from_geo_data/GSE178812), which starts from a GEO count table instead.
 
 Current dataset: **GSE295281**: hippocampus of 12-week-old female C57BL/6J mice, one month after AC-T
 chemotherapy (doxorubicin + cyclophosphamide, then paclitaxel) vs saline (n = 5 vs 6). The input comes from
 [`../raw_reads_processing`](../raw_reads_processing) (Salmon 2.11.0, GENCODE M35).
 
-**Report:** [arlindomatias.github.io/bulk-rna-seq/bulk_rna_seq_tximport/reports/report.html](https://arlindomatias.github.io/bulk-rna-seq/bulk_rna_seq_tximport/reports/report.html)
+**Report:** [arlindomatias.github.io/omics-analyses/bulk-rna-seq/bulk_rna_seq_tximport/reports/report.html](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/bulk_rna_seq_tximport/reports/report.html)
 
 ## Differences from `GSE178812`
 
@@ -47,15 +47,15 @@ a separate checkout or working directory per dataset.
 
 | Rule | Script | Main outputs |
 |---|---|---|
-| `prepare` | `../scripts/de/01_prepare_tximport.R` | `data/dds_raw.rds`, `data/colData.csv` |
-| `differential` | `../scripts/de/02_differential_expression_and_qc.R` | `data/dds.rds`, `results/top_table.csv`, `results/de_summary.tsv`, `results/normalized_counts.csv`, QC/DE plots |
+| `prepare` | `../../scripts/de/01_prepare_tximport.R` | `data/dds_raw.rds`, `data/colData.csv` |
+| `differential` | `../../scripts/de/02_differential_expression_and_qc.R` | `data/dds.rds`, `results/top_table.csv`, `results/de_summary.tsv`, `results/normalized_counts.csv`, QC/DE plots |
 | `kegg_annotation` | (curl) | `cache/kegg/{org}_link_pathway.tsv`, `cache/kegg/{org}_list_pathway.tsv` |
-| `enrichment` | `../scripts/de/03_enrichment.R` | `results/GSEA_GO_all_full.csv`, `results/GSEA_KEGG_full.csv`, `results/enrichment_STRING_full.csv`, `results/{edges,nodes}_PPI.csv`, `reports/sessionInfo.txt`, enrichment plots |
-| `sample_qc` | `../scripts/de/04_sample_qc.R` | `results/sample_qc.tsv` (marker scores, mitochondrial fraction, PCs per sample), `results/marker_tests.tsv`, `plots/marker_scores.png` |
-| `robustness` | `../scripts/de/05_robustness.R` | `results/camera_KEGG.csv`, `results/camera_GO_BP.csv` (correlation-aware gene-set tests), `results/sensitivity.tsv`, `results/sensitivity_camera_KEGG.csv`, `results/sensitivity_genes.csv` |
-| `summary_panel` | `../scripts/de/06_summary_panel.R` | `plots/summary_panel.png` (one-page summary: PCA, volcano, heatmap, GO BP / KEGG NES; first figure of the report) |
+| `enrichment` | `../../scripts/de/03_enrichment.R` | `results/GSEA_GO_all_full.csv`, `results/GSEA_KEGG_full.csv`, `results/enrichment_STRING_full.csv`, `results/{edges,nodes}_PPI.csv`, `reports/sessionInfo.txt`, enrichment plots |
+| `sample_qc` | `../../scripts/de/04_sample_qc.R` | `results/sample_qc.tsv` (marker scores, mitochondrial fraction, PCs per sample), `results/marker_tests.tsv`, `plots/marker_scores.png` |
+| `robustness` | `../../scripts/de/05_robustness.R` | `results/camera_KEGG.csv`, `results/camera_GO_BP.csv` (correlation-aware gene-set tests), `results/sensitivity.tsv`, `results/sensitivity_camera_KEGG.csv`, `results/sensitivity_genes.csv` |
+| `summary_panel` | `../../scripts/de/06_summary_panel.R` | `plots/summary_panel.png` (one-page summary: PCA, volcano, heatmap, GO BP / KEGG NES; first figure of the report) |
 
-`../scripts/de/00_common.R` is sourced by every step (logging, config, colors). Logs are written to `logs/{rule}.log`.
+`../../scripts/de/00_common.R` is sourced by every step (logging, config, colors). Logs are written to `logs/{rule}.log`.
 
 ## Methods
 

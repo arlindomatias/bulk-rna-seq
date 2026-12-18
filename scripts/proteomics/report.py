@@ -4,13 +4,14 @@ Run through Snakemake (`script:` directive, rule `report`). Project-specific tex
 `snakemake.params` and cutoffs from the config. It only reads results/, plots/ and reports/sessionInfo.txt;
 every number in the text is computed from those tables.
 """
+import os
 import re
 import sys
 
 import pandas as pd
 
-# Shared report module: scripts/html_report.py (same builder as bulk-rna-seq/scripts/html_report.py).
-sys.path.insert(0, snakemake.scriptdir)  # noqa: F821
+# Shared report module: scripts/html_report.py
+sys.path.insert(0, os.path.join(snakemake.scriptdir, ".."))  # noqa: F821
 from html_report import Report  # noqa: E402
 
 inp, out, prm, cfg = snakemake.input, snakemake.output, snakemake.params, snakemake.config  # noqa: F821

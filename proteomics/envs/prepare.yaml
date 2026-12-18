@@ -1,4 +1,4 @@
-# Data preparation: xlsx -> CSV (scripts/prepare.sh)
+# Data preparation: xlsx -> CSV (scripts/proteomics/prepare.sh)
 name: prepare
 channels:
   - conda-forge

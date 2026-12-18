@@ -4,7 +4,7 @@ Reproducible Snakemake + R workflows for bulk RNA-seq analysis of public GEO dat
 chemotherapy-induced cognitive impairment ("chemobrain"). They cover everything from raw reads to
 differential expression, functional enrichment and protein-protein interaction (PPI) networks.
 
-The repository contains eight projects. Each has its own Snakefile, conda environments and README:
+The folder contains eight projects. Each has its own Snakefile, conda environments and README:
 
 | Folder | Dataset | Input | What it does |
 |---|---|---|---|
@@ -34,14 +34,14 @@ with figures and tables:
 
 | Project | Report |
 |---|---|
-| `raw_reads_processing` | [SRA → FastQC → Salmon → count table](https://arlindomatias.github.io/bulk-rna-seq/raw_reads_processing/reports/report.html) |
-| `bulk_rna_seq_tximport` | [GSE295281: differential expression and enrichment](https://arlindomatias.github.io/bulk-rna-seq/bulk_rna_seq_tximport/reports/report.html) |
-| `GSE178812` | [GSE178812: differential expression and enrichment](https://arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE178812/reports/report.html) |
-| `GSE236404` | [GSE236404: differential expression and enrichment](https://arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE236404/reports/report.html) |
-| `GSE267844` | [GSE267844: differential expression and enrichment](https://arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE267844/reports/report.html) |
-| `GSE325554` | [GSE325554: differential expression and enrichment](https://arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE325554/reports/report.html) |
-| `GSE216146` | [GSE216146: differential expression and enrichment](https://arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE216146/reports/report.html) |
-| `meta_analysis` | [Chemotherapy DEGs across datasets](https://arlindomatias.github.io/bulk-rna-seq/meta_analysis/reports/report.html) |
+| `raw_reads_processing` | [SRA → FastQC → Salmon → count table](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/raw_reads_processing/reports/report.html) |
+| `bulk_rna_seq_tximport` | [GSE295281: differential expression and enrichment](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/bulk_rna_seq_tximport/reports/report.html) |
+| `GSE178812` | [GSE178812: differential expression and enrichment](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE178812/reports/report.html) |
+| `GSE236404` | [GSE236404: differential expression and enrichment](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE236404/reports/report.html) |
+| `GSE267844` | [GSE267844: differential expression and enrichment](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE267844/reports/report.html) |
+| `GSE325554` | [GSE325554: differential expression and enrichment](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE325554/reports/report.html) |
+| `GSE216146` | [GSE216146: differential expression and enrichment](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE216146/reports/report.html) |
+| `meta_analysis` | [Chemotherapy DEGs across datasets](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/meta_analysis/reports/report.html) |
 
 The reports are built by the `report` rule of each Snakefile (`reports/report.html`) and published with
 GitHub Pages.
@@ -49,7 +49,7 @@ GitHub Pages.
 ## Project layout
 
 Every project follows the same folder layout (other folders, such as `logs/` or `cache/`, are added when needed).
-The scripts are not inside the projects: they live in the repository-level [`scripts/`](scripts) folder,
+The scripts are not inside the projects: they live in the repository-level [`scripts/`](../scripts) folder,
 shared by the projects (see below).
 
 | Folder | Contents |
@@ -65,7 +65,7 @@ Large files (SRA, FASTQ, genomes, indices, Salmon outputs) are never stored in t
 ### Shared scripts
 
 ```
-scripts/
+scripts/                                   # only the folders used by the bulk projects
 ├── html_report.py                         # HTML report builder used by every project's report rule
 ├── de/                                    # DE projects (bulk_rna_seq_tximport and the GEO projects)
 │   ├── 00_common.R                        # config, logging, sample metadata (sourced by every step)
@@ -118,7 +118,7 @@ cutoffs, filter, enrichment settings, seed) is in its `config.yaml`. Each projec
 - **GSE325554**: brains of p16-3MR mice 6 months after paclitaxel (PTX, n = 2) vs vehicle (Ctrl, n = 2),
   10x Visium spatial transcriptomics. The series also has PTX + ABT263 and PTX + ganciclovir groups. The
   hippocampal spots of each section are summed (pseudobulk) and analysed with DESeq2.
-  Its spatial, spot-level analysis is in the separate [spatial-transcriptomics](https://github.com/arlindomatias/spatial-transcriptomics) repository.
+  Its spatial, spot-level analysis is in [spatial-transcriptomics](../spatial-transcriptomics).
 - **GSE216146**: hippocampus of 9-week-old female C57BL/6J mice, cisplatin (CIS, n = 3) vs PBS (n = 3), day 22,
   10x single-cell RNA-seq. The series also tests 40 Hz sensory stimulation (GENUS) in both groups; the
   stimulated groups are not used. PMID 38446899. The cells of each sample (except choroid plexus and ependymal
@@ -211,8 +211,8 @@ hippocampal spots of each section by marker genes (spatially connected high-scor
 enrichment and report scripts. With n = 2 per group the results are exploratory.
 
 This is the **bulk (pseudobulk)** view of the dataset, comparable with the other hippocampus projects. The
-**spatial** analysis of the same sections (spot level, all brain regions, niches and hotspots) lives in the
-[spatial-transcriptomics](https://github.com/arlindomatias/spatial-transcriptomics) repository ([report](https://arlindomatias.github.io/spatial-transcriptomics/GSE325554/reports/report.html)).
+**spatial** analysis of the same sections (spot level, all brain regions, niches and hotspots) is in
+[spatial-transcriptomics](../spatial-transcriptomics) ([report](https://arlindomatias.github.io/omics-analyses/spatial-transcriptomics/GSE325554/reports/report.html)).
 
 ```bash
 cd analysis_from_geo_data/GSE325554
@@ -296,8 +296,8 @@ pathview maps, PPI network, Reactome and WikiPathways enrichment).
 ## Reproducing the full GSE295281 analysis
 
 ```bash
-git clone git@github.com:arlindomatias/bulk-rna-seq.git
-cd bulk-rna-seq
+git clone https://github.com/arlindomatias/omics-analyses.git
+cd omics-analyses/bulk-rna-seq
 
 export DATA=/path/to/large/storage
 (cd raw_reads_processing  && snakemake --use-conda --cores 8 --resources download=3 scratch_dump=1)
@@ -306,6 +306,11 @@ export DATA=/path/to/large/storage
 
 `*.rds` files are not versioned (see `.gitignore`), so `txi_gene.rds` has to be regenerated by
 `raw_reads_processing` before `bulk_rna_seq_tximport` can run on a fresh clone.
+
+## Audit
+
+The notes "audit 2026-12-14" and "AUD-nn" refer to the
+[multi-agent audit of 2026-12-14](https://github.com/arlindomatias/multiagent-audit/blob/main/audits/omics-analyses/bulk-rna-seq/2026-12-14/README.md).
 
 ## Data and citation
 
@@ -319,4 +324,4 @@ All datasets are public on NCBI GEO. Please cite the original authors of
 
 ## License
 
-[MIT](LICENSE) © 2026 Arlindo César Matias Pereira
+[MIT](../LICENSE) © 2026 Arlindo César Matias Pereira

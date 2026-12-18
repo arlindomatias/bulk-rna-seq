@@ -6,21 +6,21 @@ paclitaxel (**PTX**, 5 mg/kg/day, 2 cycles) or vehicle (**Ctrl**), collected 6 m
 (10x Visium, Space Ranger 1.2.1), n = 2 per group. The series also has PTX + ABT263 and PTX + ganciclovir
 (senolytic) groups, which are not used here.
 
-**Report:** [arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE325554/reports/report.html](https://arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE325554/reports/report.html)
+**Report:** [arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE325554/reports/report.html](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE325554/reports/report.html)
 
 > **Bulk-style analysis here; spatial analysis in another repository.** This project sums the hippocampal spots
 > of each section (**pseudobulk**) and analyses them like bulk RNA-seq (DESeq2), so it can be compared with the
 > other hippocampus datasets of this repository; the spot positions are only used to select the region. The
 > **spatial** analysis of the same sections (PTX vs Ctrl, spot level, every brain region: anatomical domains,
 > spatially variable genes, niches, senescence hotspots, DE inside each domain) is in
-> [spatial-transcriptomics](https://github.com/arlindomatias/spatial-transcriptomics/tree/main/GSE325554)
-> ([report](https://arlindomatias.github.io/spatial-transcriptomics/GSE325554/reports/report.html)).
+> [spatial-transcriptomics](https://github.com/arlindomatias/omics-analyses/tree/main/spatial-transcriptomics/GSE325554)
+> ([report](https://arlindomatias.github.io/omics-analyses/spatial-transcriptomics/GSE325554/reports/report.html)).
 
 ## Hippocampus pseudobulk
 
 Each Visium section covers several brain regions and is cut at a different level and orientation, so the
 counts of a whole section are not comparable between mice. The other datasets of this repository are
-hippocampus, so only the **hippocampal spots** are used (`../../scripts/de/01_prepare_visium.R`, settings in
+hippocampus, so only the **hippocampal spots** are used (`../../../scripts/de/01_prepare_visium.R`, settings in
 `visium:` of `config.yaml`):
 
 1. per spot, the log-normalized expression of hippocampal markers (*Prox1*, *C1ql2*, *Dsp*, *Spink8*,
@@ -57,7 +57,7 @@ in `$DATA/GSE325554/GSE325554_RAW` (GEO `GSE325554_RAW.tar`, extracted).
 
 ## Pipeline
 
-| Rule | Script (`../../scripts/de/`) | Main outputs |
+| Rule | Script (`../../../scripts/de/`) | Main outputs |
 |---|---|---|
 | `download_raw` | (curl) | Raw GEO files; the rule exists only while a file is missing, so existing raw data is never replaced |
 | `download_provenance` | (Python) | `data/GSE325554_download.tsv` (URL, sha256, size and date of every raw file) |

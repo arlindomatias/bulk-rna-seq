@@ -2,7 +2,7 @@
 
 A reproducible R pipeline for bulk RNA-seq differential expression and functional enrichment analysis of the public dataset **GSE178812** (NCBI GEO), investigating transcriptional alterations induced by doxorubicin, with a focus on mechanisms relevant to chemotherapy-induced cognitive impairment ("chemobrain").
 
-**Report:** [arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE178812/reports/report.html](https://arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE178812/reports/report.html)
+**Report:** [arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE178812/reports/report.html](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE178812/reports/report.html)
 
 ## Overview
 
@@ -37,11 +37,11 @@ The pipeline downloads and prepares the data, performs quality control and diffe
 └── cache/                            # STRING and KEGG downloads (generated, not versioned)
 ```
 
-The R scripts are shared with `bulk_rna_seq_tximport` and live in [`../../scripts/de/`](../../scripts/de).
+The R scripts are shared with `bulk_rna_seq_tximport` and live in [`../../../scripts/de/`](../../../scripts/de).
 
 ## Pipeline
 
-| Rule | Script (`../../scripts/de/`) | Main outputs |
+| Rule | Script (`../../../scripts/de/`) | Main outputs |
 |---|---|---|
 | `download_*` | (curl) | Raw GEO files; the rule exists only while a file is missing, so existing raw data is never replaced |
 | `download_provenance` | (Python) | `data/GSE178812_download.tsv` (URL, sha256, size and date of every raw file) |

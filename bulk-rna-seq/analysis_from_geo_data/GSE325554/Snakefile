@@ -1,8 +1,8 @@
 # ============================================================
 # Bulk RNA-seq: differential expression and enrichment from Visium pseudobulk (GSE325554)
 # The hippocampal spots of each Visium section are selected by marker genes and their UMI counts summed
-# per sample (../../scripts/de/01_prepare_visium.R); the pseudobulk counts then go through the shared
-# DESeq2, enrichment and report scripts in ../../scripts/de/ (same as GSE178812). Everything specific to this
+# per sample (../../../scripts/de/01_prepare_visium.R); the pseudobulk counts then go through the shared
+# DESeq2, enrichment and report scripts in ../../../scripts/de/ (same as GSE178812). Everything specific to this
 # dataset is in config.yaml. Raw Space Ranger files are read from $DATA/GSE325554/GSE325554_RAW.
 #
 # Requires Snakemake 9. Usage (from this folder):
@@ -19,7 +19,7 @@ import os
 configfile: "config.yaml"
 
 # Shared helper sourced by every DE script: an input, so editing it reruns the steps.
-COMMON = "../../scripts/de/00_common.R"
+COMMON = "../../../scripts/de/00_common.R"
 
 
 def settings(*keys):
@@ -138,7 +138,7 @@ rule prepare:
     log:
         "logs/prepare.log",
     script:
-        "../../scripts/de/01_prepare_visium.R"
+        "../../../scripts/de/01_prepare_visium.R"
 
 
 # ------------------------------------------------------------
@@ -173,7 +173,7 @@ rule differential:
     log:
         "logs/differential.log",
     script:
-        "../../scripts/de/02_differential_expression_and_qc.R"
+        "../../../scripts/de/02_differential_expression_and_qc.R"
 
 
 # ------------------------------------------------------------
@@ -228,7 +228,7 @@ rule enrichment:
     log:
         "logs/enrichment.log",
     script:
-        "../../scripts/de/03_enrichment.R"
+        "../../../scripts/de/03_enrichment.R"
 
 
 # ------------------------------------------------------------
@@ -251,7 +251,7 @@ rule sample_qc:
     log:
         "logs/sample_qc.log",
     script:
-        "../../scripts/de/04_sample_qc.R"
+        "../../../scripts/de/04_sample_qc.R"
 
 
 # ------------------------------------------------------------
@@ -279,7 +279,7 @@ rule robustness:
     log:
         "logs/robustness.log",
     script:
-        "../../scripts/de/05_robustness.R"
+        "../../../scripts/de/05_robustness.R"
 
 
 # ------------------------------------------------------------
@@ -304,7 +304,7 @@ rule summary_panel:
     log:
         "logs/summary_panel.log",
     script:
-        "../../scripts/de/06_summary_panel.R"
+        "../../../scripts/de/06_summary_panel.R"
 
 
 # ------------------------------------------------------------
@@ -332,9 +332,9 @@ rule report:
         sensitivity_camera=rules.robustness.output.sensitivity_camera,
         config=["config.yaml"],
         envs=["envs/report.yaml", "envs/rna-seq.yaml"],
-        scripts=["../../scripts/de/report.py", "../../scripts/html_report.py", "../../scripts/annotation_snapshots.py"],
-        code=["../../scripts/de/01_prepare_visium.R", "../../scripts/de/02_differential_expression_and_qc.R",
-              "../../scripts/de/03_enrichment.R", "../../scripts/de/04_sample_qc.R", "../../scripts/de/05_robustness.R", "../../scripts/de/06_summary_panel.R"],
+        scripts=["../../../scripts/de/report.py", "../../../scripts/html_report.py", "../../../scripts/annotation_snapshots.py"],
+        code=["../../../scripts/de/01_prepare_visium.R", "../../../scripts/de/02_differential_expression_and_qc.R",
+              "../../../scripts/de/03_enrichment.R", "../../../scripts/de/04_sample_qc.R", "../../../scripts/de/05_robustness.R", "../../../scripts/de/06_summary_panel.R"],
     output:
         html="reports/report.html",
     params:
@@ -377,8 +377,8 @@ neighbouring-tissue genes among the top results should be read with that in mind
 > **Bulk view vs spatial view.** This report is the **pseudobulk** (bulk RNA-seq style) analysis of the
 > hippocampus. The **spatial** analysis of the same sections (spot level, every brain region: anatomical
 > domains, spatially variable genes, niches, senescence hotspots and DE inside each domain) is in the
-> [spatial-transcriptomics](https://github.com/arlindomatias/spatial-transcriptomics) repository:
-> [GSE325554 spatial report](https://arlindomatias.github.io/spatial-transcriptomics/GSE325554/reports/report.html).
+> [spatial-transcriptomics](https://github.com/arlindomatias/omics-analyses/tree/main/spatial-transcriptomics) folder:
+> [GSE325554 spatial report](https://arlindomatias.github.io/omics-analyses/spatial-transcriptomics/GSE325554/reports/report.html).
 """,
         pipeline="""
 1. **prepare**: reads the Space Ranger outputs from `$DATA/GSE325554/GSE325554_RAW`, selects the hippocampal
@@ -391,7 +391,7 @@ neighbouring-tissue genes among the top results should be read with that in mind
 7. **summary_panel**: the one-page summary figure at the top of this page.
 8. **report**: this page.
 
-The scripts are shared with the other DE projects (`../../scripts/de/`); dataset-specific values are in
+The scripts are shared with the other DE projects (`../../../scripts/de/`); dataset-specific values are in
 `config.yaml`.
 """,
         filter_text="genes with ≥ 10 pseudobulk counts in at least 2 samples.",
@@ -413,4 +413,4 @@ as identifiers; symbols are annotation.
     log:
         "logs/report.log",
     script:
-        "../../scripts/de/report.py"
+        "../../../scripts/de/report.py"

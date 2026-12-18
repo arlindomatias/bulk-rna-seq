@@ -1,6 +1,6 @@
 # ============================================================
 # Dataset configuration. Same structure as ../GSE236404/config.yaml, so the shared scripts in
-# ../../scripts/de/ can run it. GEO only has an FPKM table for this series, so the DE step is limma-trend
+# ../../../scripts/de/ can run it. GEO only has an FPKM table for this series, so the DE step is limma-trend
 # (de.method: limma) on log2(FPKM + 1) instead of DESeq2.
 # ============================================================
 

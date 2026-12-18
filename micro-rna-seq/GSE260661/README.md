@@ -9,7 +9,7 @@ Paper: Ju Y, Baek DH, Choi GE, Jang A. *Exploring microRNA patterns as biomarker
 chemotherapy-induced peripheral neuropathy in patients with colorectal cancer.* BBA Mol Basis Dis 1870 (2024)
 167209, [doi:10.1016/j.bbadis.2024.167209](https://doi.org/10.1016/j.bbadis.2024.167209).
 
-**Report:** [arlindomatias.github.io/micro-rna-seq/GSE260661/reports/report.html](https://arlindomatias.github.io/micro-rna-seq/GSE260661/reports/report.html)
+**Report:** [arlindomatias.github.io/omics-analyses/micro-rna-seq/GSE260661/reports/report.html](https://arlindomatias.github.io/omics-analyses/micro-rna-seq/GSE260661/reports/report.html)
 
 ## The paper
 
@@ -98,7 +98,7 @@ were compared as independent groups, without multiple-testing correction. Two mi
 
 ```
 .
-├── Snakefile                  # Snakemake workflow (scripts in ../scripts/mirna/)
+├── Snakefile                  # Snakemake workflow (scripts in ../../scripts/mirna/)
 ├── config.yaml                # Inputs, groups, models, cutoffs, candidates, targets, enrichment
 ├── envs/                      # mirna.yaml (+ pin), report.yaml
 ├── data/
@@ -114,7 +114,7 @@ were compared as independent groups, without multiple-testing correction. Two mi
 
 ## Pipeline
 
-| Rule | Script (`../scripts/mirna/`) | Main outputs |
+| Rule | Script (`../../scripts/mirna/`) | Main outputs |
 |---|---|---|
 | `prepare` | `01_prepare_geo.R` | `data/counts.csv`, `data/colData.csv`, `results/library_qc.tsv`, `results/geo_metadata_check.tsv` |
 | `differential` | `02_differential_expression.R` | `results/de_<model>.csv`, `results/de_summary.tsv`, `results/candidates.tsv`, `results/log2_cpm.csv`, QC/DE plots |

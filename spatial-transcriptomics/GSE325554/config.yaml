@@ -1,7 +1,7 @@
 # ============================================================
 # Dataset configuration of the GSE325554 spatial transcriptomics project. Everything specific to this
 # dataset (samples, groups, QC cutoffs, clustering, region markers, signatures, spatial DE, niches) is here, so the
-# scripts in ../scripts/visium/ stay dataset-agnostic.
+# scripts in ../../scripts/visium/ stay dataset-agnostic.
 # ============================================================
 
 dataset: GSE325554

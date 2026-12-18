@@ -2,9 +2,9 @@
 # Hippocampal proteome after ACT chemotherapy (doxorubicin + cyclophosphamide + paclitaxel)
 # McElroy et al. (2020) Int. J. Mol. Sci. -- supplementary file ijms-730741 (Table S1, raw iBAQ)
 # Contrast: ACT vs Sham (n = 4 per group). Positive logFC = higher in ACT.
-# Input: data/processed.csv (built by scripts/prepare.sh). Parameters: config/config.yaml.
-# Usage: `Rscript scripts/<this>.R [config/config.yaml]` (or via `snakemake`). Paths are relative
-# to the project root (proteomics/); for interactive use, set the working directory there.
+# Input: data/processed.csv (built by scripts/proteomics/prepare.sh). Parameters: config/config.yaml.
+# Usage, from the project folder (proteomics/): `Rscript ../scripts/proteomics/<this>.R [config/config.yaml]`, or via
+# `snakemake`. All paths are relative to the project folder.
 ################################################################
 
 ######################## Packages ########################
@@ -24,10 +24,6 @@ suppressPackageStartupMessages({
 })
 
 ######################## Adjusts ########################
-# Move to the project root when run with Rscript (no-op in interactive sessions)
-script_arg <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
-if (length(script_arg) == 1) setwd(file.path(dirname(normalizePath(script_arg)), ".."))
-
 # Parameters: first command-line argument, default config/config.yaml
 args <- commandArgs(trailingOnly = TRUE)
 cfg <- read_yaml(if (length(args) >= 1) args[1] else "config/config.yaml")
@@ -266,7 +262,7 @@ sets <- list(GO = split(go_all$ENTREZID, go_all$GOALL))
 set_names <- suppressMessages(AnnotationDbi::select(GO.db, names(sets$GO), "TERM", "GOID"))
 set_names <- setNames(set_names$TERM, set_names$GOID)
 if (isTRUE(enr$run_kegg)) {
-  # Tables of the kegg_annotation rule (scripts/kegg_annotation.sh), which records their date: KEGG is a live resource.
+  # Tables of the kegg_annotation rule (scripts/proteomics/kegg_annotation.sh), which records their date: KEGG is a live resource.
   # Formats: "path:mmu00010<TAB>mmu:100042025" and "mmu00010<TAB>Glycolysis ... - Mus musculus (house mouse)".
   read_kegg <- function(file) read.delim(file.path(enr$kegg_cache, file), header = FALSE, colClasses = "character", quote = "")
   link <- read_kegg("mmu_link_pathway.tsv"); nm <- read_kegg("mmu_list_pathway.tsv")
@@ -440,7 +436,7 @@ save_plot(ggplot(with_missing, aes(logFC, MI_logFC)) + geom_abline(colour = "gre
 # </figure>
 
 ######################## Run summary ########################
-# Key numbers of this run, read by the HTML report (scripts/report.py)
+# Key numbers of this run, read by the HTML report (scripts/proteomics/report.py)
 within <- function(a, b) cor(log_norm[complete, a] - log_norm[complete, b], ann$mass_kDa[complete], method = "spearman", use = "complete.obs")
 pairs_in_group <- apply(combn(sample_cols, 2), 2, function(p) if (metadata[p[1], "group"] == metadata[p[2], "group"] &&
                           metadata[p[1], "batch"] == metadata[p[2], "batch"]) setNames(within(p[1], p[2]), paste(p, collapse = " vs ")))

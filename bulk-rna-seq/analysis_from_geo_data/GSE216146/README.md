@@ -6,12 +6,12 @@ cisplatin (**CIS**, chemobrain model) or PBS (**PBS**), collected on day 22 (10x
 mm10), n = 3 per group. The study tested 40 Hz sensory stimulation (GENUS, 1 h a day for 21 days) in both
 groups; only the **unstimulated** groups are used here (cisplatin vs PBS).
 
-**Report:** [arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE216146/reports/report.html](https://arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE216146/reports/report.html)
+**Report:** [arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE216146/reports/report.html](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE216146/reports/report.html)
 
 ## Pseudobulk of the hippocampus
 
 The counts of the cells of each sample are summed and analysed like bulk RNA-seq, so the result can be
-compared with the bulk hippocampus datasets of this repository (`../../scripts/de/01_prepare_scrna.R`,
+compared with the bulk hippocampus datasets of this repository (`../../../scripts/de/01_prepare_scrna.R`,
 settings in `scrna:` of `config.yaml`):
 
 - Input: the raw UMI counts deposited in GEO (cells × genes, gene symbols) and the authors' cell table
@@ -51,7 +51,7 @@ used) are not in the repository: they live in `$DATA/GSE216146/`.
 
 ## Pipeline
 
-| Rule | Script (`../../scripts/de/`) | Main outputs |
+| Rule | Script (`../../../scripts/de/`) | Main outputs |
 |---|---|---|
 | `download_*` | (curl) | Raw GEO files; the rule exists only while a file is missing, so existing raw data is never replaced |
 | `download_provenance` | (Python) | `data/GSE216146_download.tsv` (URL, sha256, size and date of every raw file) |

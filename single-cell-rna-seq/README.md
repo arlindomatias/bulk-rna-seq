@@ -11,6 +11,7 @@ notebooks, configuration and README.
 ## Environment
 
 ```bash
+cd single-cell-rna-seq
 conda env create -f environment.yaml
 conda activate single-cell
 python -m ipykernel install --user --name single-cell
@@ -25,4 +26,4 @@ Raw data are not versioned. They are read from the directory in the `DATA` envir
 
 ## License
 
-MIT
+[MIT](../LICENSE)

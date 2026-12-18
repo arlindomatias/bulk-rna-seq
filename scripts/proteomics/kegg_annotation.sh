@@ -2,7 +2,7 @@
 # Download the KEGG gene-pathway tables of one organism once, and record their date and checksums.
 # KEGG is a live resource: the tables are kept in cache/ and reused until they are deleted.
 #
-# Usage: scripts/kegg_annotation.sh <organism> <cache folder> <release.tsv>
+# Usage: scripts/proteomics/kegg_annotation.sh <organism> <cache folder> <release.tsv>
 set -euo pipefail
 org="$1"; cache="$2"; release="$3"
 url="https://rest.kegg.jp"

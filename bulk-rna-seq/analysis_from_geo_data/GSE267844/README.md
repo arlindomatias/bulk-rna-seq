@@ -4,7 +4,7 @@ Differential expression and functional enrichment of the public dataset **GSE267
 BioProject PRJNA1113364): hippocampus of rats treated with docetaxel (**DTX**, n = 3) or saline (**NC**,
 n = 3). The series also has a docetaxel + edaravone dexborneol group (DTX-ED), which is not used here.
 
-**Report:** [arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE267844/reports/report.html](https://arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE267844/reports/report.html)
+**Report:** [arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE267844/reports/report.html](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE267844/reports/report.html)
 
 ## Why limma instead of DESeq2
 
@@ -37,7 +37,7 @@ comparable to the DESeq2 projects, although the cutoffs are the same.
 
 ## Pipeline
 
-| Rule | Script (`../../scripts/de/`) | Main outputs |
+| Rule | Script (`../../../scripts/de/`) | Main outputs |
 |---|---|---|
 | `download_*` | (curl) | Raw GEO files; the rule exists only while a file is missing, so existing raw data is never replaced |
 | `download_provenance` | (Python) | `data/GSE267844_download.tsv` (URL, sha256, size and date of every raw file) |

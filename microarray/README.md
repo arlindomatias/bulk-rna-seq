@@ -2,13 +2,13 @@
 
 Snakemake + R workflows for differential gene expression of public GEO **microarray** datasets on the effects
 of chemotherapy. Same layout and conventions as
-[bulk-rna-seq](https://github.com/arlindomatias/bulk-rna-seq) and
-[micro-rna-seq](https://github.com/arlindomatias/micro-rna-seq): one folder per dataset with its own
+[bulk-rna-seq](../bulk-rna-seq) and
+[micro-rna-seq](../micro-rna-seq): one folder per dataset with its own
 `Snakefile`, `config.yaml`, conda environments and HTML report; the scripts are shared at the repository level.
 
 | Project | Dataset | Description |
 |---|---|---|
-| [`GSE27422/`](GSE27422) | [GSE27422](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE27422) | Peripheral blood leukocytes of DBA/2 mice, untreated vs 1, 2 and 5 days after cyclophosphamide; two-colour GenePix arrays (common reference), limma with duplicate spots, GSEA GO/KEGG, STRING. [Report](https://arlindomatias.github.io/microarray/GSE27422/reports/report.html) |
+| [`GSE27422/`](GSE27422) | [GSE27422](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE27422) | Peripheral blood leukocytes of DBA/2 mice, untreated vs 1, 2 and 5 days after cyclophosphamide; two-colour GenePix arrays (common reference), limma with duplicate spots, GSEA GO/KEGG, STRING. [Report](https://arlindomatias.github.io/omics-analyses/microarray/GSE27422/reports/report.html) |
 
 ```
 GEO .gpr (GSE27422) ──► prepare (RGList + annotation) ──► differential (limma) ──► enrichment ──► report
@@ -34,7 +34,7 @@ Raw array files (`.gpr`, `.CEL`, GEO tars) are never stored in the repository: t
 
 ```
 scripts/
-├── html_report.py                   # HTML report builder (copy of bulk-rna-seq/scripts/html_report.py)
+├── html_report.py                   # HTML report builder (shared by every project)
 └── microarray/
     ├── 00_common.R                  # config, logging, DE criterion, plot helpers (sourced by every step)
     ├── 01_prepare_genepix.R         # GenePix .gpr + GEO SOFT -> RGList, array sheet, probe annotation
@@ -50,7 +50,7 @@ A new array technology gets its own `01_prepare_<source>.R` (e.g. Affymetrix `.C
 ```bash
 conda activate genomic-variants     # Snakemake 9
 export DATA=/path/to/large/storage
-cd GSE27422
+cd microarray/GSE27422
 snakemake -n --use-conda            # dry-run
 snakemake --use-conda --cores 2
 ```
@@ -65,4 +65,4 @@ GSE27422 — Moschella F *et al.*, Cancer Res 2011;71:3528–39,
 
 ## License
 
-[MIT](LICENSE)
+[MIT](../LICENSE)

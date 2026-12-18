@@ -12,7 +12,7 @@ groups:
 
 data:
   raw_xlsx: data/ijms-730741-SI.xlsx     # supplementary file (Table S1, raw iBAQ)
-  processed: data/processed.csv          # output of scripts/prepare.sh, input of the R script
+  processed: data/processed.csv          # output of scripts/proteomics/prepare.sh, input of the R script
 
 results_dir: results                     # CSV tables
 plots_dir: plots                         # PDF + PNG figures

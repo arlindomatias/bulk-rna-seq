@@ -9,7 +9,7 @@
 # by the `orthologs` rule into cache/compara/; needs internet on the first run).
 #
 # plots/ and results/pairwise_overlap.csv show the DEG overlap between datasets, and reports/report.html
-# explains everything. Shared scripts: ../scripts/meta/ (collect_degs.R, plots.py, report.py).
+# explains everything. Shared scripts: ../../scripts/meta/ (collect_degs.R, plots.py, report.py).
 #
 # Requires Snakemake 9. Usage (from this folder):
 #   conda activate genomic-variants
@@ -90,7 +90,7 @@ rule gene_map:
     log:
         "logs/gene_map.log",
     script:
-        "../scripts/meta/gene_map.R"
+        "../../scripts/meta/gene_map.R"
 
 
 rule collect_degs:
@@ -108,7 +108,7 @@ rule collect_degs:
     log:
         "logs/collect_degs.log",
     script:
-        "../scripts/meta/collect_degs.R"
+        "../../scripts/meta/collect_degs.R"
 
 
 # ------------------------------------------------------------
@@ -137,7 +137,7 @@ rule concordance:
     log:
         "logs/concordance.log",
     script:
-        "../scripts/meta/concordance.R"
+        "../../scripts/meta/concordance.R"
 
 
 # ------------------------------------------------------------
@@ -158,7 +158,7 @@ rule power:
     log:
         "logs/power.log",
     script:
-        "../scripts/meta/power.R"
+        "../../scripts/meta/power.R"
 
 
 # ------------------------------------------------------------
@@ -184,7 +184,7 @@ rule signatures:
     log:
         "logs/signatures.log",
     script:
-        "../scripts/meta/signatures.R"
+        "../../scripts/meta/signatures.R"
 
 
 # ------------------------------------------------------------
@@ -210,7 +210,7 @@ rule deconvolution:
     log:
         "logs/deconvolution.log",
     script:
-        "../scripts/meta/deconvolution.R"
+        "../../scripts/meta/deconvolution.R"
 
 
 # ------------------------------------------------------------
@@ -233,7 +233,7 @@ rule meta_random_effects:
     log:
         "logs/meta_random_effects.log",
     script:
-        "../scripts/meta/meta_random_effects.R"
+        "../../scripts/meta/meta_random_effects.R"
 
 
 rule plots:
@@ -254,7 +254,7 @@ rule plots:
     log:
         "logs/plots.log",
     script:
-        "../scripts/meta/plots.py"
+        "../../scripts/meta/plots.py"
 
 
 rule report:
@@ -287,9 +287,9 @@ rule report:
         session=["reports/sessionInfo.txt", "reports/sessionInfo_metafor.txt"],
         config="config.yaml",
         envs=["envs/limma.yaml", "envs/metafor.yaml", "envs/report.yaml"],
-        scripts=["../scripts/html_report.py", "../scripts/annotation_snapshots.py"],
-        code=["../scripts/meta/plots.py", "../scripts/meta/concordance.R", "../scripts/meta/power.R",
-              "../scripts/meta/signatures.R", "../scripts/meta/deconvolution.R"],
+        scripts=["../../scripts/html_report.py", "../../scripts/annotation_snapshots.py"],
+        code=["../../scripts/meta/plots.py", "../../scripts/meta/concordance.R", "../../scripts/meta/power.R",
+              "../../scripts/meta/signatures.R", "../../scripts/meta/deconvolution.R"],
     output:
         html="reports/report.html",
     params:
@@ -299,4 +299,4 @@ rule report:
     log:
         "logs/report.log",
     script:
-        "../scripts/meta/report.py"
+        "../../scripts/meta/report.py"

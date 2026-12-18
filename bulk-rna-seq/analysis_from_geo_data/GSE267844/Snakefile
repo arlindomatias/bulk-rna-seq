@@ -1,8 +1,8 @@
 # ============================================================
 # Bulk RNA-seq: differential expression and enrichment from a GEO FPKM table (GSE267844)
 # GEO only has FPKM values for this series, so the DE step uses limma-trend on log2(FPKM + 1)
-# (../../scripts/de/02_differential_expression_limma.R) instead of DESeq2, as in ../GSE236404. Enrichment and
-# report are the shared scripts in ../../scripts/de/; everything specific to this dataset is in config.yaml.
+# (../../../scripts/de/02_differential_expression_limma.R) instead of DESeq2, as in ../GSE236404. Enrichment and
+# report are the shared scripts in ../../../scripts/de/; everything specific to this dataset is in config.yaml.
 #
 # Requires Snakemake 9. Usage (from this folder):
 #   conda activate genomic-variants        # Snakemake 9
@@ -18,7 +18,7 @@ import os
 configfile: "config.yaml"
 
 # Shared helper sourced by every DE script: an input, so editing it reruns the steps.
-COMMON = "../../scripts/de/00_common.R"
+COMMON = "../../../scripts/de/00_common.R"
 
 
 def settings(*keys):
@@ -121,7 +121,7 @@ rule prepare:
     log:
         "logs/prepare.log",
     script:
-        "../../scripts/de/01_prepare_geo_normalized.R"
+        "../../../scripts/de/01_prepare_geo_normalized.R"
 
 
 # ------------------------------------------------------------
@@ -156,7 +156,7 @@ rule differential:
     log:
         "logs/differential.log",
     script:
-        "../../scripts/de/02_differential_expression_limma.R"
+        "../../../scripts/de/02_differential_expression_limma.R"
 
 
 # ------------------------------------------------------------
@@ -211,7 +211,7 @@ rule enrichment:
     log:
         "logs/enrichment.log",
     script:
-        "../../scripts/de/03_enrichment.R"
+        "../../../scripts/de/03_enrichment.R"
 
 
 # ------------------------------------------------------------
@@ -234,7 +234,7 @@ rule sample_qc:
     log:
         "logs/sample_qc.log",
     script:
-        "../../scripts/de/04_sample_qc.R"
+        "../../../scripts/de/04_sample_qc.R"
 
 
 # ------------------------------------------------------------
@@ -262,7 +262,7 @@ rule robustness:
     log:
         "logs/robustness.log",
     script:
-        "../../scripts/de/05_robustness.R"
+        "../../../scripts/de/05_robustness.R"
 
 
 # ------------------------------------------------------------
@@ -287,7 +287,7 @@ rule summary_panel:
     log:
         "logs/summary_panel.log",
     script:
-        "../../scripts/de/06_summary_panel.R"
+        "../../../scripts/de/06_summary_panel.R"
 
 
 # ------------------------------------------------------------
@@ -313,8 +313,8 @@ rule report:
         sensitivity_camera=rules.robustness.output.sensitivity_camera,
         config=["config.yaml"],
         envs=["envs/report.yaml", "envs/limma.yaml"],
-        scripts=["../../scripts/de/report.py", "../../scripts/html_report.py", "../../scripts/annotation_snapshots.py"],
-        code=["../../scripts/de/02_differential_expression_limma.R", "../../scripts/de/03_enrichment.R", "../../scripts/de/04_sample_qc.R", "../../scripts/de/05_robustness.R", "../../scripts/de/06_summary_panel.R"],
+        scripts=["../../../scripts/de/report.py", "../../../scripts/html_report.py", "../../../scripts/annotation_snapshots.py"],
+        code=["../../../scripts/de/02_differential_expression_limma.R", "../../../scripts/de/03_enrichment.R", "../../../scripts/de/04_sample_qc.R", "../../../scripts/de/05_robustness.R", "../../../scripts/de/06_summary_panel.R"],
     output:
         html="reports/report.html",
     params:
@@ -359,7 +359,7 @@ results of the other projects, although the cutoffs are the same. With n = 3 per
 7. **summary_panel**: the one-page summary figure at the top of this page.
 8. **report**: this page.
 
-The scripts are shared with the other DE projects (`../../scripts/de/`); dataset-specific values are in
+The scripts are shared with the other DE projects (`../../../scripts/de/`); dataset-specific values are in
 `config.yaml`.
 """,
         filter_text="genes with FPKM ≥ 1 in at least 3 samples (the group size).",
@@ -373,4 +373,4 @@ so raw reads are not processed here. Ensembl gene IDs are used as identifiers; s
     log:
         "logs/report.log",
     script:
-        "../../scripts/de/report.py"
+        "../../../scripts/de/report.py"

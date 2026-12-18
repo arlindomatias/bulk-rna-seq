@@ -3,7 +3,7 @@
 One table with the differentially expressed genes (DEGs) of every DE project in this repository, and
 their overlap between datasets.
 
-**Report:** [arlindomatias.github.io/bulk-rna-seq/meta_analysis/reports/report.html](https://arlindomatias.github.io/bulk-rna-seq/meta_analysis/reports/report.html)
+**Report:** [arlindomatias.github.io/omics-analyses/bulk-rna-seq/meta_analysis/reports/report.html](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/meta_analysis/reports/report.html)
 
 | Dataset | Project | Animals | Sex | Chemo | Treatment regimen | Interval from last dose to tissue collection | DEGs (up / down) |
 |---|---|---|---|---|---|---|---|
@@ -118,7 +118,7 @@ across methods.
 ├── results/, plots/, reports/
 ```
 
-Scripts: [`../scripts/meta/`](../scripts/meta) (`gene_map.R`, `collect_degs.R`, `concordance.R`,
+Scripts: [`../../scripts/meta/`](../../scripts/meta) (`gene_map.R`, `collect_degs.R`, `concordance.R`,
 `meta_random_effects.R`, `power.R`, `signatures.R`, `deconvolution.R`, `plots.py`, `report.py`).
 
 ## Running

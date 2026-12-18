@@ -13,25 +13,21 @@
 *.rda
 
 # ---- Stray figures in the project root --------------------
-/analysis_from_geo_data/GSE178812/*.png
-/analysis_from_geo_data/GSE178812/*.pdf
-/analysis_from_geo_data/GSE178812/logs/
-/analysis_from_geo_data/GSE236404/*.png
-/analysis_from_geo_data/GSE236404/*.pdf
-/analysis_from_geo_data/GSE236404/logs/
-/analysis_from_geo_data/GSE267844/*.png
-/analysis_from_geo_data/GSE267844/*.pdf
-/analysis_from_geo_data/GSE267844/logs/
-/analysis_from_geo_data/GSE325554/*.png
-/analysis_from_geo_data/GSE325554/*.pdf
-/analysis_from_geo_data/GSE325554/logs/
-/analysis_from_geo_data/GSE216146/*.png
-/analysis_from_geo_data/GSE216146/*.pdf
-/analysis_from_geo_data/GSE216146/logs/
-/raw_reads_processing/logs/
-/meta_analysis/logs/
+/bulk-rna-seq/analysis_from_geo_data/*/*.png
+/bulk-rna-seq/analysis_from_geo_data/*/*.pdf
+
+# ---- Logs -------------------------------------------------
+logs/
 
 # ---- Large raw data (never version) -----------------------
+*.tar
+*.gpr
+*.gpr.gz
+*.mtx
+*.mtx.gz
+*.h5ad
+/spatial-transcriptomics/*/data/spot_scores.csv
+/spatial-transcriptomics/*/data/spot_niches_hotspots.csv
 *.fastq
 *.fastq.gz
 *.fq

@@ -6,7 +6,7 @@
 configfile: "config.yaml"
 
 # Shared helper sourced by every DE script: an input, so editing it reruns the steps.
-COMMON = "../scripts/de/00_common.R"
+COMMON = "../../scripts/de/00_common.R"
 
 
 def settings(*keys):
@@ -48,7 +48,7 @@ rule prepare:
     log:
         "logs/prepare.log",
     script:
-        "../scripts/de/01_prepare_tximport.R"
+        "../../scripts/de/01_prepare_tximport.R"
 
 
 # ------------------------------------------------------------
@@ -83,7 +83,7 @@ rule differential:
     log:
         "logs/differential.log",
     script:
-        "../scripts/de/02_differential_expression_and_qc.R"
+        "../../scripts/de/02_differential_expression_and_qc.R"
 
 
 # ------------------------------------------------------------
@@ -138,7 +138,7 @@ rule enrichment:
     log:
         "logs/enrichment.log",
     script:
-        "../scripts/de/03_enrichment.R"
+        "../../scripts/de/03_enrichment.R"
 
 
 # ------------------------------------------------------------
@@ -161,7 +161,7 @@ rule sample_qc:
     log:
         "logs/sample_qc.log",
     script:
-        "../scripts/de/04_sample_qc.R"
+        "../../scripts/de/04_sample_qc.R"
 
 
 # ------------------------------------------------------------
@@ -189,7 +189,7 @@ rule robustness:
     log:
         "logs/robustness.log",
     script:
-        "../scripts/de/05_robustness.R"
+        "../../scripts/de/05_robustness.R"
 
 
 # ------------------------------------------------------------
@@ -214,7 +214,7 @@ rule summary_panel:
     log:
         "logs/summary_panel.log",
     script:
-        "../scripts/de/06_summary_panel.R"
+        "../../scripts/de/06_summary_panel.R"
 
 
 # ------------------------------------------------------------
@@ -242,8 +242,8 @@ rule report:
         sensitivity_camera=rules.robustness.output.sensitivity_camera,
         config=["config.yaml"],
         envs=["envs/deseq2.yaml", "envs/report.yaml"],
-        scripts=["../scripts/de/report.py", "../scripts/html_report.py", "../scripts/annotation_snapshots.py"],
-        code=["../scripts/de/02_differential_expression_and_qc.R", "../scripts/de/03_enrichment.R", "../scripts/de/04_sample_qc.R", "../scripts/de/05_robustness.R", "../scripts/de/06_summary_panel.R"],
+        scripts=["../../scripts/de/report.py", "../../scripts/html_report.py", "../../scripts/annotation_snapshots.py"],
+        code=["../../scripts/de/02_differential_expression_and_qc.R", "../../scripts/de/03_enrichment.R", "../../scripts/de/04_sample_qc.R", "../../scripts/de/05_robustness.R", "../../scripts/de/06_summary_panel.R"],
     output:
         html="reports/report.html",
     params:
@@ -302,4 +302,4 @@ GENCODE M35 → tximport). Its report covers read quality and quantification in 
     log:
         "logs/report.log",
     script:
-        "../scripts/de/report.py"
+        "../../scripts/de/report.py"

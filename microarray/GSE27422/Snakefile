@@ -3,7 +3,7 @@
 # Peripheral blood leukocytes of DBA/2 mice, untreated vs 1, 2 and 5 days after cyclophosphamide (CTX).
 # Common-reference design (sample Cy5 vs pooled bone marrow Cy3), MICROCRIBI Mouse 13K oligo array with every
 # probe spotted twice. limma: normexp + print-tip loess, duplicateCorrelation, one contrast per time point.
-# Scripts: ../scripts/microarray/ (dataset-agnostic); everything specific to the dataset is in config.yaml.
+# Scripts: ../../scripts/microarray/ (dataset-agnostic); everything specific to the dataset is in config.yaml.
 #
 # Requires Snakemake 9 and the DATA environment variable (raw .gpr files under $DATA/<input.raw_subdir>).
 # Usage (from this folder):
@@ -19,7 +19,7 @@ configfile: "config.yaml"
 
 ENV = "envs/microarray.yaml"
 ENV_REPORT = "envs/report.yaml"
-S = "../scripts/microarray"
+S = "../../scripts/microarray"
 KEGG_ORG = config["enrichment"]["organism_kegg"]
 CONTRASTS = list(config["contrasts"])
 
@@ -168,7 +168,7 @@ rule report:
         session=rules.enrichment.output.session,
         config=["config.yaml"],
         envs=["envs/microarray.yaml", "envs/report.yaml"],
-        scripts=[f"{S}/report.py", "../scripts/html_report.py"],
+        scripts=[f"{S}/report.py", "../../scripts/html_report.py"],
         code=[f"{S}/02_differential_expression.R", f"{S}/03_enrichment.R"],
     output:
         html="reports/report.html",

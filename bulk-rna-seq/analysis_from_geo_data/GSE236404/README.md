@@ -5,7 +5,7 @@ PMID 38225896): dentate gyrus of the hippocampus of young (6-month) male F344 ra
 doxorubicin (**DOX**, n = 8) or vehicle (**VEH**, n = 10). The series also has a doxorubicin + ABT-263
 (senolytic) group, which is not used here.
 
-**Report:** [arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE236404/reports/report.html](https://arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE236404/reports/report.html)
+**Report:** [arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE236404/reports/report.html](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE236404/reports/report.html)
 
 ## Why limma instead of DESeq2
 
@@ -47,7 +47,7 @@ comparable to the DESeq2 projects, although the cutoffs are the same.
 
 ## Pipeline
 
-| Rule | Script (`../../scripts/de/`) | Main outputs |
+| Rule | Script (`../../../scripts/de/`) | Main outputs |
 |---|---|---|
 | `download_*` | (curl) | Raw GEO files; the rule exists only while a file is missing, so existing raw data is never replaced |
 | `download_provenance` | (Python) | `data/GSE236404_download.tsv` (URL, sha256, size and date of every raw file) |

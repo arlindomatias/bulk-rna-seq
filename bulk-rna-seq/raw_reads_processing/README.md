@@ -5,7 +5,7 @@ gene × sample count table: hippocampus of female C57BL/6J mice, one month after
 cyclophosphamide, then paclitaxel; n = 5) or saline (n = 6), paired-end, NextSeq 2000. Differential expression is
 done downstream, in [`../bulk_rna_seq_tximport`](../bulk_rna_seq_tximport).
 
-**Report:** [arlindomatias.github.io/bulk-rna-seq/raw_reads_processing/reports/report.html](https://arlindomatias.github.io/bulk-rna-seq/raw_reads_processing/reports/report.html)
+**Report:** [arlindomatias.github.io/omics-analyses/bulk-rna-seq/raw_reads_processing/reports/report.html](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/raw_reads_processing/reports/report.html)
 
 ## Repository structure
 
@@ -28,7 +28,7 @@ files go to a local SSD folder (`fastq_scratch` in `config.yaml`) and are delete
 
 ## Pipeline
 
-| Rule | Tool or script (`../scripts/raw/`) | Main outputs |
+| Rule | Tool or script (`../../scripts/raw/`) | Main outputs |
 |---|---|---|
 | `download_sra` | curl, `vdb-validate` | `.sra` files from the NCBI mirror on AWS |
 | `fasterq_dump` | sra-tools | Temporary FASTQ |

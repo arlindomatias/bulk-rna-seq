@@ -1,6 +1,6 @@
 # ============================================================
 # Dataset configuration. Same structure as ../GSE178812/config.yaml, so the shared scripts in
-# ../../scripts/de/ can run it. The input is single-cell RNA-seq (10x): the counts of the cells of each
+# ../../../scripts/de/ can run it. The input is single-cell RNA-seq (10x): the counts of the cells of each
 # sample are summed (pseudobulk, 01_prepare_scrna.R) and analysed with DESeq2.
 # ============================================================
 

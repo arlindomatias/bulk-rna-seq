@@ -9,13 +9,13 @@ sections; they are excluded in `config.yaml` (`groups.exclude`) and no step uses
 
 The analysis is **spatial and at spot level**: the counts are never summed into pseudobulk samples. (The
 hippocampus pseudobulk of the same sections is in the
-[bulk-rna-seq repository](https://github.com/arlindomatias/bulk-rna-seq/tree/main/analysis_from_geo_data/GSE325554).)
+[bulk-rna-seq repository](https://github.com/arlindomatias/omics-analyses/tree/main/bulk-rna-seq/analysis_from_geo_data/GSE325554).)
 
-**Report:** [arlindomatias.github.io/spatial-transcriptomics/GSE325554/reports/report.html](https://arlindomatias.github.io/spatial-transcriptomics/GSE325554/reports/report.html)
+**Report:** [arlindomatias.github.io/omics-analyses/spatial-transcriptomics/GSE325554/reports/report.html](https://arlindomatias.github.io/omics-analyses/spatial-transcriptomics/GSE325554/reports/report.html)
 
 ## Pipeline
 
-| Rule | Script (`../scripts/visium/`) | What it does | Main outputs |
+| Rule | Script (`../../scripts/visium/`) | What it does | Main outputs |
 |---|---|---|---|
 | `load` | `01_load.py` | Space Ranger matrices, spot positions, scale factors, H&E images → one AnnData | `data/adata_raw.h5ad`, `results/samples.csv` |
 | `qc` | `02_qc.py` | Spots: ≥ 200 UMIs, ≥ 150 genes, ≤ 30% mitochondrial; genes in ≥ 10 spots | `results/qc_summary.csv`, `plots/qc_*.png` |

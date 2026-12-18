@@ -2,7 +2,7 @@
 # Spatial transcriptomics (10x Visium) of GSE325554: paclitaxel (PTX) vs vehicle (Ctrl), mouse brain.
 # Spot-level analysis with spatial information (no pseudobulk): QC, clustering into anatomical domains,
 # spatially variable genes, cell-type/senescence signatures, spatial niches, Getis-Ord hotspots, spot-level
-# DE inside each domain and GSEA. Scripts are shared in ../scripts/visium/; everything specific to the dataset
+# DE inside each domain and GSEA. Scripts are shared in ../../scripts/visium/; everything specific to the dataset
 # is in config.yaml. Raw Space Ranger files are read from $DATA/GSE325554/GSE325554_RAW.
 #
 # Requires Snakemake 9. Usage (from this folder):
@@ -17,7 +17,7 @@ configfile: "config.yaml"
 
 ENV = "envs/spatial.yaml"
 ENV_REPORT = "envs/report.yaml"
-S = "../scripts/visium"
+S = "../../scripts/visium"
 
 
 rule all:
@@ -226,7 +226,7 @@ rule report:
         session=rules.session_info.output[0],
         config=["config.yaml"],
         envs=["envs/spatial.yaml", "envs/report.yaml"],
-        scripts=[f"{S}/report.py", "../scripts/html_report.py"],
+        scripts=[f"{S}/report.py", "../../scripts/html_report.py"],
         code=[f"{S}/{f}" for f in ("02_qc.py", "03_cluster.py", "04_spatial_stats.py", "05_signatures.py",
                                    "06_spatial_de.py", "07_niches_hotspots.py", "08_enrichment.py")],
     output:
@@ -258,7 +258,7 @@ and PTX + ganciclovir sections; they are **not** used: this analysis compares on
 8. **enrichment**: GSEA preranked per domain (Hallmark, GO BP).
 9. **session_info** / **report**: package versions and this page.
 
-The scripts are in `../scripts/visium/`; dataset-specific values are in `config.yaml`.
+The scripts are in `../../scripts/visium/`; dataset-specific values are in `config.yaml`.
 """,
         interpretation="""
 - **What is robust**: the anatomical structure (domains, spatially variable genes, cell-type maps) is recovered
@@ -282,7 +282,7 @@ The scripts are in `../scripts/visium/`; dataset-specific values are in `config.
         links="""
 **Related analysis.** The same sections were also analysed as a hippocampus pseudobulk with DESeq2 in the
 bulk RNA-seq repository:
-[GSE325554 pseudobulk report](https://arlindomatias.github.io/bulk-rna-seq/analysis_from_geo_data/GSE325554/reports/report.html).
+[GSE325554 pseudobulk report](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/analysis_from_geo_data/GSE325554/reports/report.html).
 """,
     conda: ENV_REPORT
     log: "logs/report.log"

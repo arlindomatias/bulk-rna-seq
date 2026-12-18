@@ -1,7 +1,7 @@
 # Hippocampal proteome, ACT vs Sham (McElroy et al. 2020, ijms-730741).
 # Final target: reports/report.html.
 #   snakemake --cores 1                 # with locally installed tools
-#   snakemake --cores 1 --use-conda     # with the environments in env/
+#   snakemake --cores 1 --use-conda     # with the environments in envs/
 # Run from the project root (proteomics/). Parameters: config/config.yaml.
 
 configfile: "config/config.yaml"
@@ -32,13 +32,13 @@ rule prepare:
     """Extract annotation + raw iBAQ (Sham, ACT) from Table S1."""
     input:
         xlsx=config["data"]["raw_xlsx"],
-        script="scripts/prepare.sh",
+        script="../scripts/proteomics/prepare.sh",
     output:
         config["data"]["processed"],
     log:
         "logs/prepare.log",
     conda:
-        "env/prepare.yaml"
+        "envs/prepare.yaml"
     shell:
         "bash {input.script} {input.xlsx} {output} > {log} 2>&1"
 
@@ -54,14 +54,14 @@ rule kegg_annotation:
     log:
         "logs/kegg_annotation.log",
     shell:
-        "bash scripts/kegg_annotation.sh mmu {params.cache} {output.release} > {log} 2>&1"
+        "bash ../scripts/proteomics/kegg_annotation.sh mmu {params.cache} {output.release} > {log} 2>&1"
 
 
 rule limma_analysis:
     """Pre-processing, limma ACT vs Sham, sensitivity models, protein-mass check, camera, permuted labels, plots."""
     input:
         csv=config["data"]["processed"],
-        script=f"scripts/{NAME}.R",
+        script=f"../scripts/proteomics/{NAME}.R",
         config="config/config.yaml",
         kegg=[rules.kegg_annotation.output.link, rules.kegg_annotation.output.names] if RUN_KEGG else [],
     output:
@@ -71,7 +71,7 @@ rule limma_analysis:
     log:
         "logs/limma_analysis.log",
     conda:
-        "env/limma.yaml"
+        "envs/limma.yaml"
     shell:
         "Rscript {input.script} {input.config} > {log} 2>&1"
 
@@ -89,9 +89,9 @@ rule report:
         kegg_release=[KEGG_RELEASE] if RUN_KEGG else [],
         plots=expand(f"{PLOTS}/{{f}}.png", f=FIGURES),
         config=["config/config.yaml"],
-        envs=["env/prepare.yaml", "env/limma.yaml", "env/report.yaml"],
-        scripts=["scripts/report.py", "scripts/html_report.py"],
-        code=[f"scripts/{NAME}.R"],
+        envs=["envs/prepare.yaml", "envs/limma.yaml", "envs/report.yaml"],
+        scripts=["../scripts/proteomics/report.py", "../scripts/html_report.py"],
+        code=[f"../scripts/proteomics/{NAME}.R"],
     output:
         html=f"{REPORTS}/report.html",
     params:
@@ -107,7 +107,7 @@ The raw mass spectrometry files are in PRIDE
 Each sample was run on a gel (SDS-PAGE) and cut into 12 slices before the mass spectrometry.
 
 The hippocampal transcriptome in the same chemotherapy model (AC-T, GSE295281) is analysed in the companion
-[bulk RNA-seq report](https://arlindomatias.github.io/bulk-rna-seq/bulk_rna_seq_tximport/reports/report.html).
+[bulk RNA-seq report](https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/bulk_rna_seq_tximport/reports/report.html).
 """,
         notes="""
 > **Independent re-analysis.** Only the raw iBAQ values are used. The authors' normalized values, statistics
@@ -120,12 +120,12 @@ The hippocampal transcriptome in the same chemotherapy model (AC-T, GSE295281) i
 > a blocking factor in the model.
 """,
         pipeline="""
-1. **prepare** (`scripts/prepare.sh`): extracts annotation + raw iBAQ of the Sham and ACT samples from Table S1
+1. **prepare** (`../scripts/proteomics/prepare.sh`): extracts annotation + raw iBAQ of the Sham and ACT samples from Table S1
    into `data/processed.csv`.
-2. **kegg_annotation** (`scripts/kegg_annotation.sh`): downloads the KEGG gene-pathway tables once into `cache/kegg/`.
-3. **limma_analysis** (`scripts/ACT_mcelroy_limma_ijms730741.R`): filtering, normalization, limma on the observed
+2. **kegg_annotation** (`../scripts/proteomics/kegg_annotation.sh`): downloads the KEGG gene-pathway tables once into `cache/kegg/`.
+3. **limma_analysis** (`../scripts/proteomics/ACT_mcelroy_limma_ijms730741.R`): filtering, normalization, limma on the observed
    values, sensitivity models, check of protein mass, gene set test (camera), and the same analysis with permuted labels.
-4. **report** (`scripts/report.py`): this page.
+4. **report** (`../scripts/proteomics/report.py`): this page.
 """,
         input_text="""
 Input is Table S1 of the supplementary file: one row per MaxQuant protein group, with raw iBAQ intensities
@@ -134,6 +134,6 @@ per sample. A value of 0 means the protein was not quantified in that sample.
     log:
         "logs/report.log",
     conda:
-        "env/report.yaml"
+        "envs/report.yaml"
     script:
-        "scripts/report.py"
+        "../scripts/proteomics/report.py"

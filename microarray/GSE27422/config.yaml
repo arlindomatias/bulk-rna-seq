@@ -1,5 +1,5 @@
 # ============================================================
-# Dataset configuration (GSE27422). The scripts in ../scripts/microarray/ are dataset-agnostic: everything
+# Dataset configuration (GSE27422). The scripts in ../../scripts/microarray/ are dataset-agnostic: everything
 # that differs between datasets is here.
 # ============================================================
 

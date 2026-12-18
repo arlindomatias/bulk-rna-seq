@@ -41,11 +41,11 @@ Raw files: `$DATA/GSE27422/GSE27422_RAW/*.gpr.gz` (30 files, 96 MB; downloaded b
 
 | Rule | Script | Output |
 |---|---|---|
-| `prepare` | `../scripts/microarray/01_prepare_genepix.R` | `data/rg_raw.rds`, `data/colData.csv`, `data/probe_annotation.csv`, `data/geo_values.csv`, `results/arrays.tsv` |
-| `differential` | `../scripts/microarray/02_differential_expression.R` | `results/de_<contrast>.csv`, `de_any_time.csv`, `de_summary.tsv`, `probe_filter.tsv`, `geo_value_check.tsv`, `normalized_M.csv`, QC/DE plots |
+| `prepare` | `../../scripts/microarray/01_prepare_genepix.R` | `data/rg_raw.rds`, `data/colData.csv`, `data/probe_annotation.csv`, `data/geo_values.csv`, `results/arrays.tsv` |
+| `differential` | `../../scripts/microarray/02_differential_expression.R` | `results/de_<contrast>.csv`, `de_any_time.csv`, `de_summary.tsv`, `probe_filter.tsv`, `geo_value_check.tsv`, `normalized_M.csv`, QC/DE plots |
 | `kegg_annotation` | (curl) | `cache/kegg/mmu_*.tsv` |
-| `enrichment` | `../scripts/microarray/03_enrichment.R` | `results/GSEA_GO_<contrast>.csv`, `GSEA_KEGG_<contrast>.csv`, `enrichment_STRING.csv`, `edges_PPI.csv`, `nodes_PPI.csv`, plots |
-| `report` | `../scripts/microarray/report.py` | `reports/report.html` |
+| `enrichment` | `../../scripts/microarray/03_enrichment.R` | `results/GSEA_GO_<contrast>.csv`, `GSEA_KEGG_<contrast>.csv`, `enrichment_STRING.csv`, `edges_PPI.csv`, `nodes_PPI.csv`, plots |
+| `report` | `../../scripts/microarray/report.py` | `reports/report.html` |
 
 Methods (all values in `config.yaml`):
 

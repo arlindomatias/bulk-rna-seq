@@ -1,5 +1,5 @@
 # ============================================================
-# Dataset configuration (GSE260661). The scripts in ../scripts/mirna/ are dataset-agnostic: everything
+# Dataset configuration (GSE260661). The scripts in ../../scripts/mirna/ are dataset-agnostic: everything
 # that differs between datasets is here.
 # ============================================================
 
