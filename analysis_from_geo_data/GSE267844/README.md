@@ -39,6 +39,8 @@ comparable to the DESeq2 projects, although the cutoffs are the same.
 
 | Rule | Script (`../../scripts/de/`) | Main outputs |
 |---|---|---|
+| `download_*` | (curl) | Raw GEO files; the rule exists only while a file is missing, so existing raw data is never replaced |
+| `download_provenance` | (Python) | `data/GSE267844_download.tsv` (URL, sha256, size and date of every raw file) |
 | `prepare` | `01_prepare_geo_normalized.R` | Downloads the GEO table; samples from its `FPKM.*` columns (`geo.sample_patterns`); `data/expression.csv`, `data/se_raw.rds`, `data/colData.csv` |
 | `differential` | `02_differential_expression_limma.R` | `data/fit.rds`, `results/top_table.csv`, `results/de_summary.tsv`, `results/log2_normalized_counts.csv`, QC/DE plots |
 | `kegg_annotation` | (curl) | KEGG gene–pathway table (`rno`) in `cache/kegg/` (downloaded once) |

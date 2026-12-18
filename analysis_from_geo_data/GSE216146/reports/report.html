@@ -936,7 +936,13 @@ celltype_de:
   heatmap_top_n: 15      # figure panel C: the top whole-tissue DEGs (by padj) ...
   heatmap_genes: [Vwf, Cxcl12, Adm, Cryab, Pecam1, Cldn5, Flt1]   # ... plus these genes
 
-seed: 123</code></pre></details>
+seed: 123
+
+# ---- Raw downloads (rule download; audit stage 7) ---------------------------------------------------
+# Folder with the GEO supplementary files named in `input`. Checksums: data/GSE216146_download.tsv
+# (the h5ad file of the series is not used and not downloaded).
+downloads:
+  suppl_base_url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE216nnn/GSE216146/suppl</code></pre></details>
 <h3 id="session-info">Session info</h3>
 <details><summary>Show R sessionInfo()</summary><pre><code class="">R version 4.5.3 (2026-03-11)
 Platform: x86_64-conda-linux-gnu

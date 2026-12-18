@@ -1,0 +1,5 @@
+file	url	sha256	size	date
+$DATA/GSE216146/GSE216146_expression_matrix.mtx.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE216nnn/GSE216146/suppl/GSE216146_expression_matrix.mtx.gz	22b1cba6de58bfc5ccec33635edbcd6f91b2f4758191dee9e7b3582d0d21c8aa	127461348	2025-08-16T11:44:40-03:00
+$DATA/GSE216146/GSE216146_genes.tsv.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE216nnn/GSE216146/suppl/GSE216146_genes.tsv.gz	012de29feb18b90407520412c00e7bc0c4205ebcb5f83f0bef9e4479a62e9634	746074	2025-08-16T11:37:54-03:00
+$DATA/GSE216146/GSE216146_cell_metadata.tsv.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE216nnn/GSE216146/suppl/GSE216146_cell_metadata.tsv.gz	b2dae4e30848f04a00aa27e78ce5cdd6733d246585a7f04088ad37ea94e00541	2324969	2025-08-16T11:37:24-03:00
+data/GSE216146_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE216nnn/GSE216146/matrix/GSE216146_series_matrix.txt.gz	9c5338316f10be986171f586c00b95681fcd92d8317281244f275ea7b2a6f927	2579	2026-12-15T18:53:45-03:00

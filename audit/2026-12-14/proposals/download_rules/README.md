@@ -1,5 +1,7 @@
 # Download rules with provenance (AUD-22)
 
+**Superseded (2026-12-18):** a revised version was applied to the five Snakefiles; do not apply these patches.
+
 Patches (unified diff, `patch -p1` from the repository root; checked with `patch --dry-run` against the
 working tree of 2026-12-16, not applied):
 

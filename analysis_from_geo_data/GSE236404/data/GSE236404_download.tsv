@@ -1,0 +1,3 @@
+file	url	sha256	size	date
+data/GSE236404_DOX_Normalized_Count-6-23-23.csv.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE236nnn/GSE236404/suppl/GSE236404_DOX_Normalized_Count-6-23-23.csv.gz	2181d4646e7f7d4dd506ee2efb49623ca86dc6081861a8fad932ae969a6d2fd2	2499432	2026-11-19T02:18:41-03:00
+data/GSE236404_DG-DOX-Sample-Attributes-12-16-22.csv.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE236nnn/GSE236404/suppl/GSE236404_DG-DOX-Sample-Attributes-12-16-22.csv.gz	09a0e9cfa17f5fad3c7684a5df78fd07acad0a563012ea570635e21b803a04e1	238	2026-11-19T02:18:42-03:00

@@ -252,8 +252,11 @@ red/blue scale of the other figures (AUD-36); batch shown in the GSE216146 PCA, 
 and group sizes in the DE and enrichment captions (AUD-41); sample-weights figure shown only when the weights are
 used (AUD-40); placeholder `marker_genes.png` no longer written; README for
 `raw_reads_processing`. Still open: panels F1-F7 and P2-P4 (with the figure
-items of AUD-33, 35, 39 and 45 not covered by earlier stages), disease maps among the top pathview pathways (AUD-36), report size, download rules (AUD-22), the
+items of AUD-33, 35, 39 and 45 not covered by earlier stages), disease maps among the top pathview pathways (AUD-36), report size, the
 DAM/homeostatic/neurogenesis signature lists, and the optional analyses of section 7.
+Download rules (2026-12-18, AUD-22): applied to the five GEO projects. Each raw file has a download rule, defined only
+while the file is missing (so `-F` cannot delete raw data), and `download_provenance` writes `data/<accession>_download.tsv`
+(URL, sha256, size, date). No analysis step was rerun. The patches in `proposals/download_rules/` are superseded.
 
 ## 7. Missing analyses worth doing
 

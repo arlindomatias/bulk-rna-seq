@@ -15,6 +15,8 @@
 # envs/report.yaml.
 # ============================================================
 
+import os
+
 configfile: "config.yaml"
 
 # Shared helper sourced by every DE script: an input, so editing it reruns the steps.
@@ -39,6 +41,68 @@ rule all:
         "results/enrichment_STRING_full.csv",
         "reports/sessionInfo.txt",
         "reports/report.html",
+        "data/GSE236404_download.tsv",
+
+
+# ------------------------------------------------------------
+# 00: raw downloads from GEO (normalized table and sample sheet) -> data/
+# Audit AUD-22: one rule per file, defined only while the file is missing, so that no Snakemake option (-F, -R)
+# can delete or replace raw data that is already here. Delete a file to download it again.
+# ------------------------------------------------------------
+RAW_FILES = [   # name, path, URL
+    ("expression", config["input"]["expression_file"],
+     config["input"]["expression_url"]),
+    ("samples", config["input"]["samples_file"],
+     config["input"]["samples_url"]),
+]
+
+for _name, _path, _url in RAW_FILES:
+    if not os.path.exists(_path):
+        rule:
+            name: f"download_{_name}"
+            output:
+                _path,
+            params:
+                url=_url,
+            log:
+                f"logs/download_{_name}.log",
+            shell:
+                """
+                (date -Iseconds
+                 curl -fsS --retry 5 --retry-all-errors --retry-delay 30 -m 3600 -o {output}.part "{params.url}"
+                 test -s {output}.part
+                 mv {output}.part {output}
+                 ls -l {output}) > {log} 2>&1
+                """
+
+
+rule download_provenance:
+    """Checksums of the raw files: data/<accession>_download.tsv (small, versioned).
+    `date` is the modification time of the file, i.e. the download time for files fetched by the rules above."""
+    input:
+        [path for _, path, _ in RAW_FILES],
+    output:
+        tsv="data/GSE236404_download.tsv",
+    params:
+        files=[path for _, path, _ in RAW_FILES],
+        urls=[url for _, _, url in RAW_FILES],
+    log:
+        "logs/download_provenance.log",
+    run:
+        import datetime, hashlib
+        rows = ["file\turl\tsha256\tsize\tdate"]
+        for name, path, url in zip(params.files, input, params.urls):
+            h = hashlib.sha256()
+            with open(path, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1 << 20), b""):
+                    h.update(chunk)
+            st = os.stat(path)
+            date = datetime.datetime.fromtimestamp(st.st_mtime).astimezone().isoformat(timespec="seconds")
+            rows.append(f"{name}\t{url}\t{h.hexdigest()}\t{st.st_size}\t{date}")
+        with open(output.tsv, "w") as out:
+            out.write("\n".join(rows) + "\n")
+        with open(log[0], "w") as lg:
+            lg.write("\n".join(rows) + "\n")
 
 
 # ------------------------------------------------------------
@@ -48,6 +112,7 @@ rule all:
 rule prepare:
     input:
         common=COMMON,
+        raw=[path for _, path, _ in RAW_FILES],
     output:
         expression="data/expression.csv",
         se="data/se_raw.rds",

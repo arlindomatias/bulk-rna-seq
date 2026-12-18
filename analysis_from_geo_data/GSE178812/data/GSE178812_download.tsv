@@ -1,0 +1,3 @@
+file	url	sha256	size	date
+data/GSE178812_Doxo-counts.xlsx	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE178nnn/GSE178812/suppl/GSE178812%5FDoxo%2Dcounts%2Exlsx	f5248d794859cebd1d6d64abb4454fb109f64dcecc9a2c344ad0db9f68f1a996	1435497	2026-11-05T17:44:26-03:00
+data/GSE178812_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE178nnn/GSE178812/matrix/GSE178812_series_matrix.txt.gz	12448b3dd1c2a84e698b267a07606239c575978798402edfbc70119a5384a5d7	1857	2026-11-06T09:52:05-03:00

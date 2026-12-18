@@ -43,6 +43,8 @@ The R scripts are shared with `bulk_rna_seq_tximport` and live in [`../../script
 
 | Rule | Script (`../../scripts/de/`) | Main outputs |
 |---|---|---|
+| `download_*` | (curl) | Raw GEO files; the rule exists only while a file is missing, so existing raw data is never replaced |
+| `download_provenance` | (Python) | `data/GSE178812_download.tsv` (URL, sha256, size and date of every raw file) |
 | `prepare` | `01_prepare_geo.R` | Downloads the GEO count table and series matrix; `data/counts.csv`, `data/dds_raw.rds`, `data/colData.csv` |
 | `differential` | `02_differential_expression_and_qc.R` | `data/dds.rds`, `results/top_table.csv`, `results/de_summary.tsv`, `results/normalized_counts.csv`, QC/DE plots |
 | `kegg_annotation` | (curl) | KEGG gene–pathway table in `cache/kegg/` (downloaded once) |

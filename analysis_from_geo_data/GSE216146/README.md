@@ -53,6 +53,8 @@ used) are not in the repository: they live in `$DATA/GSE216146/`.
 
 | Rule | Script (`../../scripts/de/`) | Main outputs |
 |---|---|---|
+| `download_*` | (curl) | Raw GEO files; the rule exists only while a file is missing, so existing raw data is never replaced |
+| `download_provenance` | (Python) | `data/GSE216146_download.tsv` (URL, sha256, size and date of every raw file) |
 | `prepare` | `01_prepare_scrna.R` | Pseudobulk counts; `data/dds_raw.rds`, `data/colData.csv`, `results/pseudobulk_summary.csv`, `results/cell_composition.csv`, `plots/cell_composition.png` |
 | `differential` | `02_differential_expression_and_qc.R` | `data/dds.rds`, `results/top_table.csv`, `results/de_summary.tsv`, QC/DE plots |
 | `kegg_annotation` | (curl) | KEGG gene–pathway table (`mmu`) in `cache/kegg/` (downloaded once) |

@@ -41,14 +41,81 @@ rule all:
         "results/celltype_summary.tsv",
         "reports/sessionInfo.txt",
         "reports/report.html",
+        "data/GSE216146_download.tsv",
+
+
+RAW = os.path.join(os.environ["DATA"], config["input"]["raw_dir"])   # heavy files: $DATA/<raw_dir>
+
+# ------------------------------------------------------------
+# 00: raw downloads from GEO (counts matrix, genes, cell table) -> $DATA
+# Audit AUD-22: one rule per file, defined only while the file is missing, so that no Snakemake option (-F, -R)
+# can delete or replace raw data that is already here. Delete a file to download it again.
+# The small series matrix is still fetched by `prepare` (its output).
+# ------------------------------------------------------------
+RAW_FILES = [   # name, path, URL
+    ("matrix", os.path.join(RAW, config["input"]["matrix_file"]),
+     config["downloads"]["suppl_base_url"] + "/" + config["input"]["matrix_file"]),
+    ("genes", os.path.join(RAW, config["input"]["genes_file"]),
+     config["downloads"]["suppl_base_url"] + "/" + config["input"]["genes_file"]),
+    ("cells", os.path.join(RAW, config["input"]["cells_file"]),
+     config["downloads"]["suppl_base_url"] + "/" + config["input"]["cells_file"]),
+]
+
+for _name, _path, _url in RAW_FILES:
+    if not os.path.exists(_path):
+        rule:
+            name: f"download_{_name}"
+            output:
+                _path,
+            params:
+                url=_url,
+            log:
+                f"logs/download_{_name}.log",
+            shell:
+                """
+                (date -Iseconds
+                 curl -fsS --retry 5 --retry-all-errors --retry-delay 30 -m 3600 -o {output}.part "{params.url}"
+                 test -s {output}.part
+                 mv {output}.part {output}
+                 ls -l {output}) > {log} 2>&1
+                """
+
+
+rule download_provenance:
+    """Checksums of the raw files: data/<accession>_download.tsv (small, versioned).
+    `date` is the modification time of the file, i.e. the download time for files fetched by the rules above."""
+    input:
+        [path for _, path, _ in RAW_FILES],
+        f"data/{config['input']['geo_accession']}_series_matrix.txt.gz",
+    output:
+        tsv="data/GSE216146_download.tsv",
+    params:
+        files=[path.replace(os.environ["DATA"], "$DATA") for _, path, _ in RAW_FILES]
+              + [f"data/{config['input']['geo_accession']}_series_matrix.txt.gz"],
+        urls=[url for _, _, url in RAW_FILES] + [config["input"]["series_matrix_url"]],
+    log:
+        "logs/download_provenance.log",
+    run:
+        import datetime, hashlib
+        rows = ["file\turl\tsha256\tsize\tdate"]
+        for name, path, url in zip(params.files, input, params.urls):
+            h = hashlib.sha256()
+            with open(path, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1 << 20), b""):
+                    h.update(chunk)
+            st = os.stat(path)
+            date = datetime.datetime.fromtimestamp(st.st_mtime).astimezone().isoformat(timespec="seconds")
+            rows.append(f"{name}\t{url}\t{h.hexdigest()}\t{st.st_size}\t{date}")
+        with open(output.tsv, "w") as out:
+            out.write("\n".join(rows) + "\n")
+        with open(log[0], "w") as lg:
+            lg.write("\n".join(rows) + "\n")
 
 
 # ------------------------------------------------------------
 # 01: cell × gene counts -> sample pseudobulk -> DESeq2 object (not fitted yet).
 # Downloads the series matrix into data/ the first time.
 # ------------------------------------------------------------
-RAW = os.path.join(os.environ["DATA"], config["input"]["raw_dir"])
-
 rule prepare:
     input:
         common=COMMON,

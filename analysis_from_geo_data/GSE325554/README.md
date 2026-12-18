@@ -59,6 +59,8 @@ in `$DATA/GSE325554/GSE325554_RAW` (GEO `GSE325554_RAW.tar`, extracted).
 
 | Rule | Script (`../../scripts/de/`) | Main outputs |
 |---|---|---|
+| `download_raw` | (curl) | Raw GEO files; the rule exists only while a file is missing, so existing raw data is never replaced |
+| `download_provenance` | (Python) | `data/GSE325554_download.tsv` (URL, sha256, size and date of every raw file) |
 | `prepare` | `01_prepare_visium.R` | Hippocampal spots, pseudobulk counts; `data/dds_raw.rds`, `data/colData.csv`, `results/region_spots.csv`, `results/pseudobulk_summary.csv`, `plots/region_spots.png` |
 | `differential` | `02_differential_expression_and_qc.R` | `data/dds.rds`, `results/top_table.csv`, `results/de_summary.tsv`, QC/DE plots |
 | `kegg_annotation` | (curl) | KEGG gene–pathway table (`mmu`) in `cache/kegg/` (downloaded once) |
