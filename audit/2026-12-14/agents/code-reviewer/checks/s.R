@@ -1,7 +1,0 @@
-suppressMessages({library(clusterProfiler); library(DOSE); library(STRINGdb); library(org.Mm.eg.db)})
-for(p in c("clusterProfiler","DOSE","fgsea","STRINGdb","enrichplot")) cat(p, as.character(packageVersion(p)),"\n")
-f <- tryCatch(getFromNamespace("GSEA_fgsea","DOSE"), error=function(e) NULL)
-if(is.null(f)) { cat("no DOSE GSEA_fgsea\n"); print(ls(getNamespace("DOSE"), pattern="GSEA")); print(ls(getNamespace("enrichit"),pattern="gsea")) } else print(f)
-print(getFromNamespace("GSEA_internal","DOSE"))
-s <- STRINGdb$new(version="12.0", species=10090, score_threshold=700, input_directory=tempdir())
-print(s$set_background); print(s$get_enrichment); print(s$get_interactions); print(s$plot_network)
