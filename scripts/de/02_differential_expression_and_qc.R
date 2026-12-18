@@ -80,13 +80,17 @@ pca_data   <- plotPCA(vsd, intgroup = "group", returnData = TRUE)
 percentVar <- round(100 * attr(pca_data, "percentVar"))
 pca_data$label <- sample_labels[pca_data$name]
 
+# Model covariates (e.g. batch): the first one is the point shape, all of them annotate the heatmaps.
+covariates <- unlist(cfg$covariates)
+if (length(covariates)) pca_data$covariate <- factor(colData(dds)[pca_data$name, covariates[1]])
+
 pca <- ggplot(pca_data, aes(x = PC1, y = PC2, color = group, label = label)) +
-  geom_point(size = 4) +
+  (if (length(covariates)) geom_point(aes(shape = covariate), size = 4) else geom_point(size = 4)) +
   ggrepel::geom_text_repel(size = 3, show.legend = FALSE) +
   scale_color_manual(values = group_colors) +
   labs(x = paste0("PC1: ", percentVar[1], "% variance"),
        y = paste0("PC2: ", percentVar[2], "% variance"),
-       color = "Group") +
+       color = "Group", shape = covariates[1]) +
   coord_fixed() +
   theme_bw(base_size = 12)
 ggsave(out$pca, plot = pca, width = 6, height = 5, dpi = 300)
@@ -95,6 +99,7 @@ ggsave(out$pca, plot = pca, width = 6, height = 5, dpi = 300)
 # <figure name="sample_distances">
 # Sample-to-sample distances (VST)
 annot_col  <- data.frame(Group = dds$group, row.names = colnames(dds))
+for (cv in covariates) annot_col[[cv]] <- factor(colData(dds)[rownames(annot_col), cv])
 annot_cols <- list(Group = group_colors)
 dist_mat <- as.matrix(dist(t(assay(vsd))))
 dimnames(dist_mat) <- list(sample_labels[rownames(dist_mat)], sample_labels[colnames(dist_mat)])
@@ -111,11 +116,8 @@ pheatmap(dist_mat,
 # <figure name="marker_genes">
 # Marker genes (e.g. sex and cell type markers) per sample
 markers <- unlist(cfg$plots$marker_genes)
-if (!length(markers)) {
-  # The output is declared in every project; without configured markers it only says so.
-  p_mk <- ggplot() + annotate("text", x = 0, y = 0, label = "No marker genes configured") + theme_void()
-  ggsave(out$markers, plot = p_mk, width = 4, height = 1, dpi = 100, bg = "white")
-} else {
+# Output declared by the Snakefile only when plots.marker_genes lists genes.
+if (length(markers)) {
   mk_idx  <- which(mcols(dds)$SYMBOL %in% markers)
   mk_df <- as.data.frame(norm_counts[mk_idx, , drop = FALSE])
   mk_df$SYMBOL <- mcols(dds)$SYMBOL[mk_idx]
@@ -198,7 +200,7 @@ pheatmap(hm_mat,
          cluster_cols  = TRUE,
          scale         = "row",
          fontsize      = 8,
-         main          = hm_title,
+         main          = paste0(hm_title, "\nColor: row z-score of VST counts"),
          filename = out$heatmap, width = 6,
          height = min(4 + 0.13 * length(hm_genes), 14))
 # </figure>

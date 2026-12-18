@@ -71,15 +71,19 @@ pca <- prcomp(t(mat[top_var, ]), center = TRUE, scale. = FALSE)
 pct <- round(100 * pca$sdev^2 / sum(pca$sdev^2))
 pca_df <- data.frame(PC1 = pca$x[, 1], PC2 = pca$x[, 2], sample_id = rownames(pca$x)) |>
   left_join(coldata[, c("sample_id", "label", "group")], by = "sample_id")
+covariates <- unlist(cfg$covariates)   # the first model covariate (e.g. batch) is the point shape
+if (length(covariates)) {
+  pca_df$covariate <- factor(coldata[[covariates[1]]][match(pca_df$sample_id, coldata$sample_id)])
+}
 p_pca <- ggplot(pca_df, aes(PC1, PC2, colour = group, label = label)) +
-  geom_point(size = 1.8) +
+  (if (length(covariates)) geom_point(aes(shape = covariate), size = 1.8) else geom_point(size = 1.8)) +
   geom_text_repel(size = 2, show.legend = FALSE, min.segment.length = 0.2, segment.size = 0.2,
                   max.overlaps = Inf, box.padding = 0.25) +
   scale_colour_manual(values = group_colors) +
   scale_x_continuous(expand = expansion(mult = 0.15)) +
   scale_y_continuous(expand = expansion(mult = 0.15)) +
   labs(title = "PCA", subtitle = wrap(paste0("log2(expr + 1), ", min(n_pca_genes, nrow(mat)), " most variable genes"), 30),
-       x = paste0("PC1 (", pct[1], "%)"), y = paste0("PC2 (", pct[2], "%)"), colour = NULL) +
+       x = paste0("PC1 (", pct[1], "%)"), y = paste0("PC2 (", pct[2], "%)"), colour = NULL, shape = covariates[1]) +
   panel_theme + theme(legend.position = "bottom", legend.box.margin = margin(-4, 0, 0, 0))
 
 ## B. Volcano -------------------------------------------------------------------

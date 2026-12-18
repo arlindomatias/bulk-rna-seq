@@ -37,17 +37,18 @@ files go to a local SSD folder (`fastq_scratch` in `config.yaml`) and are delete
 | `salmon_quant` | Salmon (`-l A --gcBias --seqBias`) | Transcript quantification per sample |
 | `check_mapping_rate` | (Python) | Stops if a sample maps below `min_mapping_rate` |
 | `tx2gene`, `qc_summary` | `tx2gene.py`, `qc_summary.py` | `data/tx2gene.tsv`, `results/qc_summary.tsv` |
-| `tximport` | `tximport.R` | `data/txi_gene.rds`, `results/counts_gene.tsv`, `results/tpm_gene.tsv`, `results/length_gene.tsv` |
+| `tximport` | `tximport.R` | `data/txi_gene.rds`, `results/counts_gene.tsv`, `results/counts_gene_lengthScaledTPM.tsv`, `results/tpm_gene.tsv`, `results/length_gene.tsv` |
 | `qc_plots`, `session_info`, `report` | `qc_plots.py`, `report.py` | QC figures and tables, `reports/report.html` |
 
 ## Notes
 
-- Reads are not trimmed: Salmon uses selective alignment, and the mean base quality stays high along the reads.
+- Reads are not trimmed: Salmon uses selective alignment, and the mean base quality stays high along the reads,
+  except at the last cycle of read 2.
 - The index has no genome decoys, because a decoy-aware index does not fit in the 15 GB of RAM of the machine used.
 - For DESeq2 use `data/txi_gene.rds` (`DESeqDataSetFromTximport`), not a rounded copy of `results/counts_gene.tsv`
   (its values are estimated, non-integer counts).
-- SRR33247678 (saline) has almost no *Xist* and no Y-chromosome expression. It is processed here, but
-  excluded from the downstream differential expression.
+- SRR33247678 (saline) has almost no *Xist* and no *Ddx3y* or *Eif2s3y* counts (probable XO female). It is processed
+  here, but excluded from the downstream differential expression.
 
 ## Running
 

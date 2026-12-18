@@ -251,8 +251,13 @@ if (length(pathways)) {
   on.exit(options(old_opt), add = TRUE)
   for (pw in pathways) {
     message("Pathview: ", pw)
+    # A KEGG node can hold a gene family. The default node.sum = "sum" adds up the log2FC of its members, so
+    # the color grows with the family size; "max.abs" shows the member with the largest |log2FC|.
     tryCatch(pathview(gene.data = fc_entrez, pathway.id = pw, species = ecfg$organism_kegg,
-                      gene.idtype = "ENTREZ", kegg.dir = kegg_dir),
+                      gene.idtype = "ENTREZ", kegg.dir = kegg_dir, node.sum = "max.abs",
+                      limit = list(gene = 1, cpd = 1),
+                      low = list(gene = "#3399FF", cpd = "blue"), mid = list(gene = "gray", cpd = "gray"),
+                      high = list(gene = "#CC0000", cpd = "yellow")),
              error = function(e) message("pathview ", pw, " failed: ", conditionMessage(e)))
   }
   setwd(old_wd)

@@ -80,6 +80,12 @@ sens_cam = read_input("sensitivity_camera")
 string_sig = sig(string, "fdr")
 groups = coldata["group"].value_counts() if "group" in coldata else pd.Series(dtype=int)
 
+# Contrast and group sizes, added to the caption of every DE and enrichment figure.
+contrast_n = f"{trt} (n = {groups.get(trt, 0)}) vs {ref} (n = {groups.get(ref, 0)})"
+covariates = cfg.get("covariates") or []
+shape_text = f" Point shape: {covariates[0]} (covariate of the model)." if covariates else ""
+annot_text = f" Annotated with the group and {', '.join(covariates)}." if covariates else ""
+
 r = Report(prm.title, subtitle=prm.subtitle, code_files=list(inp.code))
 r.kpis([
     (len(coldata), "samples"),
@@ -158,21 +164,22 @@ r.figure(f"{P}/density_counts.png", "Density of normalized log counts per sample
 r.figure(f"{P}/boxplot.png", "Normalized log counts per sample, colored by group.", optional=True)
 r.h3("Sample similarity")
 if limma:
-    r.figure(f"{P}/pca.png", f"PCA of log2({value_name} + 1), 500 most variable genes.",
+    r.figure(f"{P}/pca.png", f"PCA of log2({value_name} + 1), 500 most variable genes.{shape_text}",
              width="80%", optional=True)
-    r.figure(f"{P}/sample_distances.png", f"Euclidean distances between samples (log2 {value_name}).",
+    r.figure(f"{P}/sample_distances.png", f"Euclidean distances between samples (log2 {value_name}).{annot_text}",
              width="75%", optional=True)
 else:
-    r.figure(f"{P}/pca_vst.png", "PCA of variance-stabilized counts (VST).", width="80%", optional=True)
-    r.figure(f"{P}/sample_distances.png", "Euclidean distances between samples (VST).", width="75%", optional=True)
+    r.figure(f"{P}/pca_vst.png", f"PCA of variance-stabilized counts (VST).{shape_text}", width="80%", optional=True)
+    r.figure(f"{P}/sample_distances.png", f"Euclidean distances between samples (VST).{annot_text}", width="75%", optional=True)
 if snakemake.config.get("plots", {}).get("marker_genes"):  # noqa: F821
     r.h3("Marker genes")
     r.figure(f"{P}/marker_genes.png",
              "Normalized counts of sex and cell-type marker genes per sample.", optional=True)
 r.h3("Model fit")
 if limma:
-    r.figure(f"{P}/sample_weights.png", "Sample weights used in the limma fit (arrayWeights; "
-             "1 = average quality, lower = less consistent with its group).", width="75%", optional=True)
+    if cfg.get("de", {}).get("array_weights"):   # all weights are 1 when it is off: nothing to show
+        r.figure(f"{P}/sample_weights.png", "Sample weights used in the limma fit (arrayWeights; "
+                 "1 = average quality, lower = less consistent with its group).", width="75%", optional=True)
     r.figure(f"{P}/mean_variance.png", "limma-trend: residual standard deviation (sqrt sigma) vs average "
              "log2 expression, with the fitted prior trend.", width="70%", optional=True)
 else:
@@ -220,6 +227,13 @@ if len(marker_tests):
             "and Welch t test with BH over the sets (`results/marker_tests.tsv`).", digits=3)
 
 # ---------------------------------------------------------------- DE
+
+
+def de_figure(path, caption, **kw):
+    """Figure of the treated-vs-control comparison: the caption names the contrast and the group sizes."""
+    r.figure(path, f"{caption} {contrast_n}.", **kw)
+
+
 r.h2("Differential expression")
 if not len(deg):
     n_p01 = int((tt["pvalue"] < 0.01).sum())
@@ -238,22 +252,22 @@ else:
 **{len(up):,} up** and **{len(down):,} down** in {trt}. Without the fold-change cutoff,
 {padj_only:,} genes have `padj < {padj_cut}`.
 """)
-r.figure(f"{P}/volcano.png", f"Volcano plot: {lfc_text} vs adjusted p-value; colors = DEGs.", optional=True)
+de_figure(f"{P}/volcano.png", f"Volcano plot: {lfc_text} vs adjusted p-value; colors = DEGs.", optional=True)
 if limma:
-    r.figure(f"{P}/MAplot.png", "MA plot: average log2 expression vs log2 fold change.", optional=True)
-    r.figure(f"{P}/heatmap.png", ("DEGs" if len(deg) >= 2 else "Top-ranked genes by p-value (fewer than 2 DEGs)")
+    de_figure(f"{P}/MAplot.png", "MA plot: average log2 expression vs log2 fold change.", optional=True)
+    de_figure(f"{P}/heatmap.png", ("DEGs" if len(deg) >= 2 else "Top-ranked genes by p-value (fewer than 2 DEGs)")
              + f", row z-scores of log2 {value_name}.", optional=True)
 else:
-    r.figure(f"{P}/MAplot.png", "MA plot: mean expression vs shrunken log2 fold change.", optional=True)
-    r.figure(f"{P}/heatmap.png", ("DEGs" if len(deg) >= 2 else "Top-ranked genes by p-value (fewer than 2 DEGs)")
+    de_figure(f"{P}/MAplot.png", "MA plot: mean expression vs shrunken log2 fold change.", optional=True)
+    de_figure(f"{P}/heatmap.png", ("DEGs" if len(deg) >= 2 else "Top-ranked genes by p-value (fewer than 2 DEGs)")
              + ", row z-scores of VST counts.", optional=True)
 r.h3("P-value diagnostics")
 r.md("Under the null hypothesis unadjusted p-values are uniform: the histogram is flat at the dashed line, "
      "and true effects add a peak near zero. A QQ plot that follows the diagonal for most genes and lifts "
      "off at the end shows the same thing.")
-r.figure(f"{P}/pvalue_histogram.png", "Histogram of unadjusted p-values (dashed line: expected count per bin "
+de_figure(f"{P}/pvalue_histogram.png", "Histogram of unadjusted p-values (dashed line: expected count per bin "
          "under the null).", width="70%", optional=True)
-r.figure(f"{P}/QQPlot.png", "QQ plot of p-values.", width="60%", optional=True)
+de_figure(f"{P}/QQPlot.png", "QQ plot of p-values.", width="60%", optional=True)
 
 r.h3("Top genes")
 gene_col = "SYMBOL"
@@ -276,13 +290,13 @@ GSEA uses all tested genes, so it also catches pathways where many genes change 
 **{len(go_sig):,} GO terms** have `padj < 0.05` ({n_go_up} enriched in {trt}, {len(go_sig) - n_go_up} in {ref}).
 """)
 r.h3("GO")
-r.figure(f"{P}/dotplot_GO.png", "Top 10 GO terms per ontology and direction (activated: NES > 0, higher in the treated group; suppressed: NES < 0).", optional=True)
-r.figure(f"{P}/ridge.png", f"Distribution of the ranking statistic ({rank_stat}) of the core genes of each term.",
+de_figure(f"{P}/dotplot_GO.png", "Top 10 GO terms per ontology and direction (activated: NES > 0, higher in the treated group; suppressed: NES < 0).", optional=True)
+de_figure(f"{P}/ridge.png", f"Distribution of the ranking statistic ({rank_stat}) of the core genes of each term.",
          optional=True)
-r.figure(f"{P}/emaplot.png", "Enrichment map: terms that share genes are linked.", optional=True)
-r.figure(f"{P}/cnet.png", f"Gene-concept network of the top terms; genes colored by log2 fold change "
+de_figure(f"{P}/emaplot.png", "Enrichment map: terms that share genes are linked.", optional=True)
+de_figure(f"{P}/cnet.png", f"Gene-concept network of the top terms; genes colored by log2 fold change "
          f"(red = higher in {trt}, blue = lower).", optional=True)
-r.figure(f"{P}/gsea.png", f"Running enrichment score of the {n_gsea_plot} most significant GO terms.", optional=True)
+de_figure(f"{P}/gsea.png", f"Running enrichment score of the {n_gsea_plot} most significant GO terms.", optional=True)
 gsea_cols = [c for c in ["ONTOLOGY", "ID", "Description", "setSize", "NES", "p.adjust"] if c in go]
 
 
@@ -303,13 +317,13 @@ if len(kegg):
     n_k_up = int((kegg_sig["NES"] > 0).sum())
     r.md(f"**{len(kegg_sig):,} KEGG pathways** have `padj < 0.05` ({n_k_up} enriched in {trt}, "
          f"{len(kegg_sig) - n_k_up} in {ref}).")
-r.figure(f"{P}/dotplot_kegg.png", "Top KEGG pathways, split by direction.", optional=True)
-r.figure(f"{P}/ridge_kegg.png", f"Distribution of the ranking statistic ({rank_stat}) of the core genes per pathway.",
+de_figure(f"{P}/dotplot_kegg.png", "Top KEGG pathways, split by direction.", optional=True)
+de_figure(f"{P}/ridge_kegg.png", f"Distribution of the ranking statistic ({rank_stat}) of the core genes per pathway.",
          optional=True)
-r.figure(f"{P}/ema_kegg.png", "Enrichment map of KEGG pathways.", optional=True)
-r.figure(f"{P}/cnet_kegg.png", f"Gene-concept network of the top KEGG pathways; genes colored by log2 fold "
+de_figure(f"{P}/ema_kegg.png", "Enrichment map of KEGG pathways.", optional=True)
+de_figure(f"{P}/cnet_kegg.png", f"Gene-concept network of the top KEGG pathways; genes colored by log2 fold "
          f"change (red = higher in {trt}, blue = lower).", optional=True)
-r.figure(f"{P}/gsea_kegg.png", f"Running enrichment score of the {n_gsea_plot} most significant KEGG pathways.", optional=True)
+de_figure(f"{P}/gsea_kegg.png", f"Running enrichment score of the {n_gsea_plot} most significant KEGG pathways.", optional=True)
 if len(kegg_sig):
     r.table(top_by_direction(kegg_sig, [c for c in ["ID", "Description", "setSize", "NES", "p.adjust"] if c in kegg]),
             f"Top 10 KEGG pathways per direction (NES > 0: enriched in {trt}).")
@@ -317,11 +331,13 @@ if len(kegg_sig):
 pv = sorted(glob.glob(f"{P}/pathview/*.pathview.png") + glob.glob(f"{P}/*.pathview.png"))
 if pv:
     r.h3("Pathway maps (pathview)")
-    r.md("Genes are colored by log2 fold change (red = higher in the treated group, green = lower).")
+    r.md(f"Nodes are colored by {lfc_text} (red = higher in {trt}, blue = lower; the scale saturates at ±1). All "
+         "tested genes are colored, not only the DEGs. A node that stands for a gene family shows the member with "
+         "the largest absolute fold change.")
     names = dict(zip(kegg["ID"], kegg["Description"])) if len(kegg) else {}
     for f in pv:
         pid = os.path.basename(f).split(".")[0]
-        r.figure(f, f"KEGG {pid}: {names.get(pid, '')}.")
+        de_figure(f, f"KEGG {pid}: {names.get(pid, '')}.")
 
 # ---------------------------------------------------------------- cell types (single-cell pseudobulk projects)
 ct_sum = read_input("celltype_summary", sep="\t")
@@ -410,12 +426,12 @@ The {len(deg):,} DEGs were mapped to STRING: **{len(nodes):,}** proteins were fo
 least one interaction (**{len(edges):,}** edges, score ≥ {ecfg.get("string_score")}). Edge and node tables for Cytoscape are
 `results/edges_PPI.csv` and `results/nodes_PPI.csv`.
 """)
-    r.figure(f"{P}/rede_PPI.png", "STRING network of the DEGs (image from the STRING server).", width="85%", optional=True)
+    de_figure(f"{P}/rede_PPI.png", "STRING network of the DEGs (image from the STRING server).", width="85%", optional=True)
     r.h3("STRING functional enrichment")
     r.md("Over-representation of the DEGs against all tested genes (FDR < 0.05).")
-    r.figure(f"{P}/enrichment_combined.png", "Top terms per category (−log10 FDR).", optional=True)
-    r.figure(f"{P}/reactome.png", "Reactome pathways.", optional=True, code=["plot_enrichment", "reactome"])
-    r.figure(f"{P}/wikipathways.png", "WikiPathways.", optional=True, code=["plot_enrichment", "reactome"])
+    de_figure(f"{P}/enrichment_combined.png", "Top terms per category (−log10 FDR).", optional=True)
+    de_figure(f"{P}/reactome.png", "Reactome pathways.", optional=True, code=["plot_enrichment", "reactome"])
+    de_figure(f"{P}/wikipathways.png", "WikiPathways.", optional=True, code=["plot_enrichment", "reactome"])
     if len(string_sig):
         cnt = string_sig["category"].value_counts().rename_axis("category").reset_index(name="terms (FDR < 0.05)")
         r.table(cnt, "Significant STRING terms per category.")

@@ -65,7 +65,8 @@ rule differential:
         norm_counts="results/normalized_counts.csv",
         pca="plots/pca_vst.png",
         sample_dist="plots/sample_distances.png",
-        markers="plots/marker_genes.png",
+        # Only when plots.marker_genes lists genes.
+        **({"markers": "plots/marker_genes.png"} if config["plots"].get("marker_genes") else {}),
         volcano="plots/volcano.png",
         heatmap="plots/heatmap.png",
         pvalue_hist="plots/pvalue_histogram.png",

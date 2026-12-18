@@ -234,7 +234,9 @@ projects, plus report sections for composition QC, camera, sensitivity, limitati
 original study. camera with the estimated correlation finds no KEGG or GO BP set in any dataset; with the fixed
 correlation a few datasets keep some sets (GSE216146 the most). The covariate-adjusted models remove most DEGs
 of GSE295281 (thalamic score) and GSE216146 (endothelial fraction).
-Stage 5 done (2026-12-16; DE reports rerun with wrapped volcano titles, all DE tables identical)
+Stage 5 done (2026-12-16; DE reports rerun with wrapped volcano titles, all DE tables identical): inclusion criteria,
+GSE216146 in the meta-analysis, concordance step, Knapp-Hartung primary rule with replication, permutation null and
+leave-one-dataset-out.
 Stage 6 done in part (2026-12-16): per-project summary panel (P1) at the top of every DE report; the other panels
 of section 8 are deferred.
 Stage 7 done in part (2026-12-16): env pins for every env file, annotation snapshot table in every report appendix,
@@ -242,9 +244,16 @@ no personal paths in the reports, raw logs untracked. The download rules with ch
 patches in `proposals/download_rules/` but not applied, because they would rerun every project.
 Stage 8 in part (2026-12-17): cell-type-resolved pseudobulk of GSE216146 (the vascular signal is partly composition,
 partly a change inside endothelial cells), pre-specified signatures across the six datasets (none replicates), and
-the minimum detectable effect of each dataset. Deconvolution of the bulk datasets is still open.: inclusion criteria, GSE216146 in the
-meta-analysis, concordance step, Knapp-Hartung primary rule with replication, permutation null and
-leave-one-dataset-out.
+the minimum detectable effect of each dataset. Deconvolution of the bulk datasets with GSE216146 as
+reference was added on the same day (no treated-vs-control difference survives BH).
+Small fixes (2026-12-18): pathview nodes show the family member with the largest |log2FC| instead of the sum, in the
+red/blue scale of the other figures (AUD-36); batch shown in the GSE216146 PCA, distance and expression heatmaps
+(AUD-37); PolyG and PolyA separated from the adapters (AUD-38); z-score label on the heatmaps (AUD-34); contrast
+and group sizes in the DE and enrichment captions (AUD-41); sample-weights figure shown only when the weights are
+used (AUD-40); placeholder `marker_genes.png` no longer written; README for
+`raw_reads_processing`. Still open: panels F1-F7 and P2-P4 (with the figure
+items of AUD-33, 35, 39 and 45 not covered by earlier stages), disease maps among the top pathview pathways (AUD-36), report size, download rules (AUD-22), the
+DAM/homeostatic/neurogenesis signature lists, and the optional analyses of section 7.
 
 ## 7. Missing analyses worth doing
 
