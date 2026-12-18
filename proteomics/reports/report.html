@@ -91,7 +91,7 @@ The raw mass spectrometry files are in PRIDE
 (<a href="https://www.ebi.ac.uk/pride/archive/projects/PXD017271">PXD017271</a>); their intensities are not used here.
 Each sample was run on a gel (SDS-PAGE) and cut into 12 slices before the mass spectrometry.</p>
 <p>The hippocampal transcriptome in the same chemotherapy model (AC-T, GSE295281) is analysed in the companion
-<a href="https://arlindomatias.github.io/bulk-rna-seq/bulk_rna_seq_tximport/reports/report.html">bulk RNA-seq report</a>.</p>
+<a href="https://arlindomatias.github.io/omics-analyses/bulk-rna-seq/bulk_rna_seq_tximport/reports/report.html">bulk RNA-seq report</a>.</p>
 <ul>
 <li><strong>Sham</strong>: 4 samples.</li>
 <li><strong>ACT</strong>: 4 samples.</li>
@@ -106,12 +106,12 @@ a blocking factor in the model.</p>
 </blockquote>
 <h2 id="pipeline">Pipeline</h2>
 <ol>
-<li><strong>prepare</strong> (<code>scripts/prepare.sh</code>): extracts annotation + raw iBAQ of the Sham and ACT samples from Table S1
+<li><strong>prepare</strong> (<code>../scripts/proteomics/prepare.sh</code>): extracts annotation + raw iBAQ of the Sham and ACT samples from Table S1
    into <code>data/processed.csv</code>.</li>
-<li><strong>kegg_annotation</strong> (<code>scripts/kegg_annotation.sh</code>): downloads the KEGG gene-pathway tables once into <code>cache/kegg/</code>.</li>
-<li><strong>limma_analysis</strong> (<code>scripts/ACT_mcelroy_limma_ijms730741.R</code>): filtering, normalization, limma on the observed
+<li><strong>kegg_annotation</strong> (<code>../scripts/proteomics/kegg_annotation.sh</code>): downloads the KEGG gene-pathway tables once into <code>cache/kegg/</code>.</li>
+<li><strong>limma_analysis</strong> (<code>../scripts/proteomics/ACT_mcelroy_limma_ijms730741.R</code>): filtering, normalization, limma on the observed
    values, sensitivity models, check of protein mass, gene set test (camera), and the same analysis with permuted labels.</li>
-<li><strong>report</strong> (<code>scripts/report.py</code>): this page.</li>
+<li><strong>report</strong> (<code>../scripts/proteomics/report.py</code>): this page.</li>
 </ol>
 <p>Shared settings:</p>
 <ul>
@@ -344,7 +344,7 @@ save_plot(p_follow, <span class="hl-s">&quot;follow_up_sets.pdf&quot;</span>, wi
 </tbody>
 </table>
 <h3 id="software">Software</h3>
-<div class="tbl"><table><caption><b>Table 6.</b> Conda environments (<code>env/</code>). Snakemake builds one per rule with <code>--use-conda</code>.</caption><thead><tr><th class="">environment</th><th class="">packages</th><th class="">exact versions</th></tr></thead><tbody><tr><td class="">limma</td><td class="">r-base=4.5.3, r-yaml=2.3.12, r-dplyr=1.2.1, r-tidyr=1.3.2, r-ggplot2=4.0.4, r-ggrepel=0.9.8, r-pheatmap=1.0.13, bioconductor-limma=3.68.5, bioconductor-enhancedvolcano=1.28.2, bioconductor-fgsea=1.36.2, bioconductor-annotationdbi=1.72.0, bioconductor-go.db=3.22.0, bioconductor-org.mm.eg.db=3.22.0</td><td class="">env/limma.linux-64.pin.txt</td></tr><tr><td class="">prepare</td><td class="">python=3.15.2, xlsx2csv=0.8.6</td><td class="">env/prepare.linux-64.pin.txt</td></tr><tr><td class="">report</td><td class="">python=3.12.16, pandas=2.3.3, numpy=2.3.5, markdown=3.9</td><td class="">env/report.linux-64.pin.txt</td></tr></tbody></table></div>
+<div class="tbl"><table><caption><b>Table 6.</b> Conda environments (<code>envs/</code>). Snakemake builds one per rule with <code>--use-conda</code>.</caption><thead><tr><th class="">environment</th><th class="">packages</th><th class="">exact versions</th></tr></thead><tbody><tr><td class="">limma</td><td class="">r-base=4.5.3, r-yaml=2.3.12, r-dplyr=1.2.1, r-tidyr=1.3.2, r-ggplot2=4.0.4, r-ggrepel=0.9.8, r-pheatmap=1.0.13, bioconductor-limma=3.68.5, bioconductor-enhancedvolcano=1.28.2, bioconductor-fgsea=1.36.2, bioconductor-annotationdbi=1.72.0, bioconductor-go.db=3.22.0, bioconductor-org.mm.eg.db=3.22.0</td><td class="">envs/limma.linux-64.pin.txt</td></tr><tr><td class="">prepare</td><td class="">python=3.15.2, xlsx2csv=0.8.6</td><td class="">envs/prepare.linux-64.pin.txt</td></tr><tr><td class="">report</td><td class="">python=3.12.16, pandas=2.3.3, numpy=2.3.5, markdown=3.9</td><td class="">envs/report.linux-64.pin.txt</td></tr></tbody></table></div>
 <h3 id="annotation-snapshots">Annotation snapshots</h3>
 <div class="tbl"><table><caption><b>Table 7.</b> Annotation resources and the date they were downloaded. Web services such as KEGG and STRING are live resources: a new download on another day can give slightly different enrichment results.</caption><thead><tr><th class="">resource</th><th class="">version / date</th><th class="">notes</th></tr></thead><tbody><tr><td class="">org.Mm.eg.db</td><td class="">version 3.22.0</td><td class="">GO terms and ID mapping (conda pin)</td></tr><tr><td class="">KEGG gene-pathway tables</td><td class="">last KEGG update 2026/12/18; downloaded 2026-12-18</td><td class="">KEGG REST; checksums in `data/kegg_release.tsv`</td></tr></tbody></table></div>
 <h3 id="configuration">Configuration</h3>
@@ -362,7 +362,7 @@ groups:
 
 data:
   raw_xlsx: data/ijms-730741-SI.xlsx     # supplementary file (Table S1, raw iBAQ)
-  processed: data/processed.csv          # output of scripts/prepare.sh, input of the R script
+  processed: data/processed.csv          # output of scripts/proteomics/prepare.sh, input of the R script
 
 results_dir: results                     # CSV tables
 plots_dir: plots                         # PDF + PNG figures

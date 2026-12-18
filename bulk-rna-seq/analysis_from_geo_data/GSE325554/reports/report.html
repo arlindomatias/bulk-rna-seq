@@ -261,8 +261,8 @@ neighbouring-tissue genes among the top results should be read with that in mind
 <p><strong>Bulk view vs spatial view.</strong> This report is the <strong>pseudobulk</strong> (bulk RNA-seq style) analysis of the
 hippocampus. The <strong>spatial</strong> analysis of the same sections (spot level, every brain region: anatomical
 domains, spatially variable genes, niches, senescence hotspots and DE inside each domain) is in the
-<a href="https://github.com/arlindomatias/spatial-transcriptomics">spatial-transcriptomics</a> repository:
-<a href="https://arlindomatias.github.io/spatial-transcriptomics/GSE325554/reports/report.html">GSE325554 spatial report</a>.</p>
+<a href="https://github.com/arlindomatias/omics-analyses/tree/main/spatial-transcriptomics">spatial-transcriptomics</a> folder:
+<a href="https://arlindomatias.github.io/omics-analyses/spatial-transcriptomics/GSE325554/reports/report.html">GSE325554 spatial report</a>.</p>
 </blockquote>
 <h2 id="pipeline">Pipeline</h2>
 <ol>
@@ -276,7 +276,7 @@ domains, spatially variable genes, niches, senescence hotspots and DE inside eac
 <li><strong>summary_panel</strong>: the one-page summary figure at the top of this page.</li>
 <li><strong>report</strong>: this page.</li>
 </ol>
-<p>The scripts are shared with the other DE projects (<code>../../scripts/de/</code>); dataset-specific values are in
+<p>The scripts are shared with the other DE projects (<code>../../../scripts/de/</code>); dataset-specific values are in
 <code>config.yaml</code>.</p>
 <p>Shared settings:</p>
 <ul>
@@ -723,11 +723,11 @@ save_plot(<span class="hl-s">&quot;plots/enrichment_combined.png&quot;</span>, c
 <h3 id="software">Software</h3>
 <div class="tbl"><table><caption><b>Table 12.</b> Conda environments (<code>envs/</code>). Snakemake builds one per rule with <code>--use-conda</code>.</caption><thead><tr><th class="">environment</th><th class="">packages</th><th class="">exact versions</th></tr></thead><tbody><tr><td class="">report</td><td class="">python=3.12, pandas=2.3, numpy=2.3, matplotlib-base=3.10, markdown=3.9</td><td class="">envs/report.linux-64.pin.txt</td></tr><tr><td class="">rna-seq</td><td class="">r-base=4.5.3, r-ggplot2, r-readr, r-dplyr, r-tidyr, r-pheatmap, r-readxl, r-gridextra, r-shadowtext, r-qqman, r-ggridges, r-ggrepel, r-tibble, r-ggforce, r-stringr, r-patchwork, r-igraph, r-ggtangle=0.1.4, bioconductor-deseq2, bioconductor-enhancedvolcano, bioconductor-geoquery, bioconductor-stringdb, bioconductor-enrichplot, bioconductor-clusterprofiler, bioconductor-dose, bioconductor-apeglm, bioconductor-org.mm.eg.db, bioconductor-pathview, bioconductor-reactomepa, bioconductor-summarizedexperiment, r-ggtangle</td><td class="">envs/rna-seq.linux-64.pin.txt</td></tr></tbody></table></div>
 <h3 id="annotation-snapshots">Annotation snapshots</h3>
-<div class="tbl"><table><caption><b>Table 13.</b> Annotation resources and the date they were downloaded. KEGG and the STRING web service are live resources: a rerun on another day can give slightly different enrichment results.</caption><thead><tr><th class="">resource</th><th class="">version / date</th><th class="">notes</th></tr></thead><tbody><tr><td class="">KEGG gene-pathway tables</td><td class="">downloaded 2026-11-12</td><td class="">`cache/kegg/mmu_*_pathway.tsv` (KEGG REST, live release of that date)</td></tr><tr><td class="">org.Mm.eg.db</td><td class="">version 3.22.0</td><td class="">GO terms, ID mapping, aliases (conda pin)</td></tr><tr><td class="">STRING</td><td class="">v12.0, taxon 10090, score &gt;= 700</td><td class="">flat files cached 2026-11-06; enrichment and network image requested live (2026-12-18)</td></tr></tbody></table></div>
+<div class="tbl"><table><caption><b>Table 13.</b> Annotation resources and the date they were downloaded. Web services such as KEGG and STRING are live resources: a new download on another day can give slightly different enrichment results.</caption><thead><tr><th class="">resource</th><th class="">version / date</th><th class="">notes</th></tr></thead><tbody><tr><td class="">KEGG gene-pathway tables</td><td class="">downloaded 2026-11-12</td><td class="">`cache/kegg/mmu_*_pathway.tsv` (KEGG REST, live release of that date)</td></tr><tr><td class="">org.Mm.eg.db</td><td class="">version 3.22.0</td><td class="">GO terms, ID mapping, aliases (conda pin)</td></tr><tr><td class="">STRING</td><td class="">v12.0, taxon 10090, score &gt;= 700</td><td class="">flat files cached 2026-11-06; enrichment and network image requested live (2026-12-18)</td></tr></tbody></table></div>
 <h3 id="configuration">Configuration</h3>
 <details><summary>Show config.yaml</summary><pre><code class="yaml"># ============================================================
 # Dataset configuration. Same structure as ../GSE178812/config.yaml, so the shared scripts in
-# ../../scripts/de/ can run it. The input is Visium spatial transcriptomics: the counts of the hippocampal
+# ../../../scripts/de/ can run it. The input is Visium spatial transcriptomics: the counts of the hippocampal
 # spots of each section are summed (pseudobulk, 01_prepare_visium.R) and analysed with DESeq2.
 # ============================================================
 
