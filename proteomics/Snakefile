@@ -10,10 +10,15 @@ RESULTS = config["results_dir"]
 PLOTS = config["plots_dir"]
 REPORTS = config["reports_dir"]
 NAME = "ACT_mcelroy_limma_ijms730741"
+CONTRAST = f"{config['groups']['treatment']}_vs_{config['groups']['reference']}"
+RUN_KEGG = config["enrichment"]["run_kegg"]
+KEGG = config["enrichment"]["kegg_cache"]
+KEGG_RELEASE = "data/kegg_release.tsv"
 
 # Outputs always written by the analysis script. Enrichment plots, KEGG and ORA tables are
-# conditional (depend on results / network access) and are therefore not declared.
-TABLES = ["ACT_vs_Sham_limma_all", "ACT_vs_Sham_limma_DE", "gsea_GO", "run_summary"]
+# conditional (depend on results / config) and are therefore not declared; the script deletes
+# those of an earlier run when it starts.
+TABLES = [f"{CONTRAST}_limma_all", f"{CONTRAST}_limma_DE", "gsea_GO", "run_summary"]
 FIGURES = ["density_preprocessing", "boxplot_normalized", "pca", "sensitivity_imputation_logFC",
            "volcano", "heatmap_DE", "pvalue_histogram", "qq_t", "md_plot", "sa_plot"]
 
@@ -38,12 +43,27 @@ rule prepare:
         "bash {input.script} {input.xlsx} {output} > {log} 2>&1"
 
 
+rule kegg_annotation:
+    """KEGG gene-pathway tables, downloaded once; date and checksums go to data/kegg_release.tsv."""
+    output:
+        link=f"{KEGG}/mmu_link_pathway.tsv",
+        names=f"{KEGG}/mmu_list_pathway.tsv",
+        release=KEGG_RELEASE,
+    params:
+        cache=KEGG,
+    log:
+        "logs/kegg_annotation.log",
+    shell:
+        "bash scripts/kegg_annotation.sh mmu {params.cache} {output.release} > {log} 2>&1"
+
+
 rule limma_analysis:
     """Pre-processing, limma ACT vs Sham, sensitivity without imputation, plots, GSEA/ORA."""
     input:
         csv=config["data"]["processed"],
         script=f"scripts/{NAME}.R",
         config="config/config.yaml",
+        kegg=[rules.kegg_annotation.output.link, rules.kegg_annotation.output.names] if RUN_KEGG else [],
     output:
         expand(f"{RESULTS}/{{t}}.csv", t=TABLES),
         f"{REPORTS}/sessionInfo.txt",
@@ -59,10 +79,11 @@ rule limma_analysis:
 rule report:
     """Self-contained HTML report (Python, shared html_report.py) from results/ and plots/."""
     input:
-        top_table=f"{RESULTS}/ACT_vs_Sham_limma_all.csv",
+        top_table=f"{RESULTS}/{CONTRAST}_limma_all.csv",
         go=f"{RESULTS}/gsea_GO.csv",
         summary=f"{RESULTS}/run_summary.csv",
         session=f"{REPORTS}/sessionInfo.txt",
+        kegg_release=[KEGG_RELEASE] if RUN_KEGG else [],
         plots=expand(f"{PLOTS}/{{f}}.png", f=FIGURES),
         config=["config/config.yaml"],
         envs=["env/prepare.yaml", "env/limma.yaml", "env/report.yaml"],
@@ -78,6 +99,11 @@ Hippocampus of 4-month-old female C57BL/6 mice, about four weeks after ACT chemo
 cyclophosphamide, then paclitaxel) or sham treatment. Label-free LC-MS/MS quantified with MaxQuant (iBAQ).
 Data from Table S1 of the supplementary file (`ijms-730741`) of McElroy et al. (2020),
 [*Int. J. Mol. Sci.* 21(5):1867](https://doi.org/10.3390/ijms21051867), PMID 32182883.
+The raw mass spectrometry files are in PRIDE
+([PXD017271](https://www.ebi.ac.uk/pride/archive/projects/PXD017271)); they are not used here.
+
+The hippocampal transcriptome in the same chemotherapy model (AC-T, GSE295281) is analysed in the companion
+[bulk RNA-seq report](https://arlindomatias.github.io/bulk-rna-seq/bulk_rna_seq_tximport/reports/report.html).
 """,
         notes="""
 > **Independent re-analysis.** Only the raw iBAQ values are used. The authors' normalized values, statistics
@@ -91,9 +117,10 @@ Data from Table S1 of the supplementary file (`ijms-730741`) of McElroy et al. (
         pipeline="""
 1. **prepare** (`scripts/prepare.sh`): extracts annotation + raw iBAQ of the Sham and ACT samples from Table S1
    into `data/processed.csv`.
-2. **limma_analysis** (`scripts/ACT_mcelroy_limma_ijms730741.R`): filtering, normalization, imputation, limma,
+2. **kegg_annotation** (`scripts/kegg_annotation.sh`): downloads the KEGG gene-pathway tables once into `cache/kegg/`.
+3. **limma_analysis** (`scripts/ACT_mcelroy_limma_ijms730741.R`): filtering, normalization, imputation, limma,
    sensitivity analysis without imputation, QC/DE plots, GSEA (GO, KEGG) and ORA.
-3. **report** (`scripts/report.py`): this page.
+4. **report** (`scripts/report.py`): this page.
 """,
         input_text="""
 Input is Table S1 of the supplementary file: one row per MaxQuant protein group, with raw iBAQ intensities

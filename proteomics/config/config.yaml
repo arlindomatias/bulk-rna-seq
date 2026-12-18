@@ -5,7 +5,7 @@ dataset: ijms-730741
 title: "Hippocampus proteome (McElroy et al. 2020)"
 
 groups:
-  reference: Sham
+  reference: Sham                        # names as in the columns of data.processed ("<group>_<replicate>")
   treatment: ACT
   colors:
     Sham: "#3399FF"
@@ -35,4 +35,5 @@ enrichment:
   min_gs_size: 10
   max_gs_size: 500
   pvalue_cutoff: 0.05                    # BH-adjusted, GSEA and ORA
-  run_kegg: true                         # needs internet access to rest.kegg.jp
+  run_kegg: true                         # the first run downloads the tables from rest.kegg.jp
+  kegg_cache: cache/kegg                 # gene-pathway tables (git-ignored); delete to update

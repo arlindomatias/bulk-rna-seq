@@ -5,11 +5,12 @@ Run through Snakemake (`script:` directive, rule `report`). Project-specific tex
 every number in the text is computed from those tables.
 """
 import os
+import re
 import sys
 
 import pandas as pd
 
-# Shared report module: scripts/html_report.py (identical copy of bulk-rna-seq/scripts/html_report.py).
+# Shared report module: scripts/html_report.py (same builder as bulk-rna-seq/scripts/html_report.py).
 sys.path.insert(0, snakemake.scriptdir)  # noqa: F821
 from html_report import Report  # noqa: E402
 
@@ -28,9 +29,26 @@ def read_csv(path):
 
 tt = read_csv(inp.top_table)
 go = read_csv(inp.go)
-kegg = read_csv(os.path.join(cfg["results_dir"], "gsea_KEGG.csv"))      # optional (needs KEGG access)
-ora = read_csv(os.path.join(cfg["results_dir"], "ora_GO_BP_up_down.csv"))  # optional (may be empty)
 summ = read_csv(inp.summary).set_index("key")["value"]
+
+
+def n_terms(key):
+    """Number of terms of an enrichment step in the current run (0 if it was not run)."""
+    value = pd.to_numeric(summ.get(key), errors="coerce")
+    return 0 if pd.isna(value) else int(value)
+
+
+def optional_table(key, name):
+    """Conditional table, read only when run_summary.csv says that this run produced it."""
+    table = read_csv(os.path.join(cfg["results_dir"], name)) if n_terms(key) else pd.DataFrame()
+    if len(table) != n_terms(key):
+        sys.exit(f"{name} has {len(table)} rows but run_summary.csv reports {n_terms(key)}: rerun limma_analysis")
+    return table
+
+
+kegg = optional_table("n_gsea_kegg", "gsea_KEGG.csv")
+kegg_run = not pd.isna(summ["n_gsea_kegg"])
+ora = optional_table("n_ora", "ora_GO_BP_up_down.csv")
 
 sig_col = summ["sig_col"]
 sig_cut = float(summ["sig_cutoff"])
@@ -120,7 +138,8 @@ r.h3("Sample similarity")
 pcs = summ["pca_var_explained"].replace("; ", ", ")
 r.md(f"""
 Replicates 1–2 and 3–4 form two batches (replicate pairs) with very different depth, each with 2 {ref} and
-2 {trt} samples. Without correction the batch is the largest source of variation in the PCA. The limma model
+2 {trt} samples. Without correction, PC1 holds {summ['pc1_uncorrected_var']}% of the variance, and the batch explains
+{summ['pc1_uncorrected_r2_batch']}% of PC1 (the group, {summ['pc1_uncorrected_r2_group']}%). The limma model
 estimates it as a term (`~ 0 + group + batch`); for the plots below the batch is removed with
 `limma::removeBatchEffect` (group effect protected), so they show the variation left after the batch.
 
@@ -161,14 +180,14 @@ r.figure(f"{P}/sa_plot.png", "Residual standard deviation vs mean intensity, wit
 
 r.h3("Differentially abundant proteins")
 cols = ["SYMBOL", "protein_name", "logFC", "AveExpr", "P.Value", "adj.P.Val",
-        "n_missing_Sham", "n_missing_ACT", "robust_noimp"]
+        f"n_missing_{ref}", f"n_missing_{trt}", "robust_noimp"]
 fmt = lambda df: df.sort_values("P.Value")[cols].assign(  # noqa: E731
     protein_name=lambda d: d["protein_name"].astype(str).str.slice(0, 50),
     robust_noimp=lambda d: d["robust_noimp"].map({True: "yes", False: "no"}))
 r.table(fmt(up), f"Proteins up in {trt} (by P). `n_missing_*` = replicates without a value (imputed); "
         "`robust_noimp` = the call holds without imputation.")
 r.table(fmt(down), f"Proteins down in {trt} (by P).")
-r.md("The full table is `results/ACT_vs_Sham_limma_all.csv`.")
+r.md(f"The full table is `results/{trt}_vs_{ref}_limma_all.csv`.")
 
 # ---------------------------------------------------------------- sensitivity
 r.h2("Sensitivity to imputation")
@@ -188,7 +207,7 @@ r.figure(f"{P}/sensitivity_imputation_logFC.png",
          "log2FC with vs without imputation. Red = DE call robust without imputation.", width="80%", optional=True)
 if len(dep):
     r.table(dep.sort_values("P.Value")[["SYMBOL", "status", "logFC", "P.Value", "noimp_logFC", "noimp_P.Value",
-                                        "n_missing_Sham", "n_missing_ACT"]],
+                                        f"n_missing_{ref}", f"n_missing_{trt}"]],
             "DE calls that do not hold without imputation.")
 
 # ---------------------------------------------------------------- GSEA
@@ -196,6 +215,9 @@ r.h2("Gene set enrichment (GSEA)")
 r.md("""
 GSEA uses all tested proteins, so it also catches pathways where many proteins change a little. This is
 where the clearest signal of this dataset is, since few single proteins pass the cutoffs.
+
+The list of terms near the cutoff depends on the version of the software and of the annotation: another version
+can add or drop terms without any change in the protein results. The versions used are in the appendix.
 """)
 
 
@@ -212,12 +234,13 @@ if len(go):
     n_up = int((go_sig["NES"] > 0).sum())
     r.md(f"**{len(go_sig):,} GO terms** have `padj < {enr['pvalue_cutoff']}` ({n_up} enriched in {trt}, "
          f"{len(go_sig) - n_up} in {ref}).")
-r.figure(f"{P}/gsea_GO_dotplot.png", "Top GO terms, split by direction (activated: NES > 0, higher in ACT; "
-         "suppressed: NES < 0).", optional=True)
-r.figure(f"{P}/gsea_GO_ridgeplot.png", "Distribution of the ranking statistic of the core proteins of each term.",
-         optional=True)
-r.figure(f"{P}/gsea_GO_emapplot.png", "Enrichment map: terms that share proteins are linked.", optional=True)
-r.figure(f"{P}/gsea_GO_top1.png", "Running enrichment score of the most significant GO term.", optional=True)
+if len(go):
+    r.figure(f"{P}/gsea_GO_dotplot.png", "Top GO terms, split by direction (activated: NES > 0, higher in ACT; "
+             "suppressed: NES < 0).", optional=True)
+    r.figure(f"{P}/gsea_GO_ridgeplot.png", "Distribution of the ranking statistic of the core proteins of each term.",
+             optional=True)
+    r.figure(f"{P}/gsea_GO_emapplot.png", "Enrichment map: terms that share proteins are linked.", optional=True)
+    r.figure(f"{P}/gsea_GO_top1.png", "Running enrichment score of the most significant GO term.", optional=True)
 if len(go_sig):
     r.table(top_by_direction(go_sig, [c for c in ["ONTOLOGY", "ID", "Description", "setSize", "NES", "p.adjust"]
                                       if c in go_sig]),
@@ -228,9 +251,11 @@ if len(kegg):
     n_up = int((kegg_sig["NES"] > 0).sum())
     r.md(f"**{len(kegg_sig):,} KEGG pathways** have `padj < {enr['pvalue_cutoff']}` ({n_up} enriched in {trt}, "
          f"{len(kegg_sig) - n_up} in {ref}).")
+    r.figure(f"{P}/gsea_KEGG_dotplot.png", "Top KEGG pathways, split by direction.", optional=True)
+elif kegg_run:
+    r.md(f"No KEGG pathway has `padj < {enr['pvalue_cutoff']}`.")
 else:
-    r.md("KEGG GSEA was not run (disabled in the config or KEGG not reachable).")
-r.figure(f"{P}/gsea_KEGG_dotplot.png", "Top KEGG pathways, split by direction.", optional=True)
+    r.md("KEGG GSEA was not run (disabled in the config).")
 if len(kegg_sig):
     r.table(top_by_direction(kegg_sig, [c for c in ["ID", "Description", "setSize", "NES", "p.adjust"] if c in kegg_sig]),
             f"Top 10 KEGG pathways per direction (NES > 0: enriched in {trt}).")
@@ -247,11 +272,24 @@ else:
          f"`padj < {enr['pvalue_cutoff']}`: the sets are small compared with the ~{len(tt):,}-protein background.")
 
 # ---------------------------------------------------------------- appendix
+def annotation_snapshots():
+    """Version and date of the annotation used by the enrichment."""
+    with open(inp.session, encoding="utf-8") as fh:
+        version = re.search(r"org\.Mm\.eg\.db_([0-9.]+)", fh.read())
+    rows = [("org.Mm.eg.db", f"version {version.group(1)}" if version else "not recorded",
+             "GO terms and ID mapping (conda pin)")]
+    if inp.kegg_release and kegg_run:
+        rel = pd.read_csv(inp.kegg_release[0], sep="\t").iloc[0]
+        rows.append(("KEGG gene-pathway tables", f"last KEGG update {rel['kegg_last_update']}; downloaded {rel['downloaded']}",
+                     "KEGG REST; checksums in `data/kegg_release.tsv`"))
+    return pd.DataFrame(rows, columns=["resource", "version / date", "notes"])
+
+
 r.appendix(
     outputs=[
         ("data/processed.csv", "Annotation + raw iBAQ of the Sham and ACT samples (from Table S1)"),
-        ("results/ACT_vs_Sham_limma_all.csv", "limma results for every tested protein (with and without imputation)"),
-        ("results/ACT_vs_Sham_limma_DE.csv", "Differentially abundant proteins"),
+        (f"results/{trt}_vs_{ref}_limma_all.csv", "limma results for every tested protein (with and without imputation)"),
+        (f"results/{trt}_vs_{ref}_limma_DE.csv", "Differentially abundant proteins"),
         ("results/gsea_GO.csv", "GSEA, GO (BP, CC, MF)"),
         ("results/gsea_KEGG.csv", "GSEA, KEGG"),
         ("results/run_summary.csv", "Key numbers of the run (read by this report)"),
@@ -259,6 +297,7 @@ r.appendix(
     env_files=sorted(inp.envs),
     config_files=list(inp.config),
     session_file=inp.session,
+    snapshots=annotation_snapshots(),
 )
 
 r.write(out.html)

@@ -3,8 +3,7 @@ name: report
 channels:
   - conda-forge
 dependencies:
-  - python=3.12
-  - pandas=2.3
-  - numpy=2.3
-  - matplotlib-base=3.10
+  - python=3.12.16
+  - pandas=2.3.3
+  - numpy=2.3.5
   - markdown=3.9

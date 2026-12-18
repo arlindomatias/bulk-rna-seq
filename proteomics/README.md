@@ -21,18 +21,24 @@ layout.
   (doxorubicin + cyclophosphamide, then paclitaxel) or sham treatment. n = 4 per group.
 - **Input:** Table S1 of the supplementary file (`data/ijms-730741-SI.xlsx`): MaxQuant protein groups with raw
   iBAQ intensities per sample.
+  The file is inside <https://www.mdpi.com/1422-0067/21/5/1867/s1> (zip); SHA-256
+  `920fda61dda149de6cd05481bc9fa4605dc62e3bac6524246baa79de448aad2e`.
+- **Raw data:** the mass spectrometry files are in PRIDE
+  ([PXD017271](https://www.ebi.ac.uk/pride/archive/projects/PXD017271)); they are not used here.
 - **Scope:** only **ACT vs Sham** (effect of chemotherapy). The study's MnBuOE groups are excluded on purpose, and
   the authors' normalized values and statistics are not used.
 
 ## Workflow
 
 ```
-data/ijms-730741-SI.xlsx ──► prepare ──► data/processed.csv ──► limma_analysis ──► results/ + plots/ ──► report ──► reports/report.html
+data/ijms-730741-SI.xlsx ──► prepare ──► data/processed.csv ──┬─► limma_analysis ──► results/ + plots/ ──► report ──► reports/report.html
+KEGG REST ──► kegg_annotation ──► cache/kegg/ ────────────────┘
 ```
 
 | Rule | Script | What it does |
 |---|---|---|
 | `prepare` | `scripts/prepare.sh` | Extracts annotation + raw iBAQ of the Sham and ACT samples from Table S1 |
+| `kegg_annotation` | `scripts/kegg_annotation.sh` | Downloads the KEGG gene-pathway tables once into `cache/kegg/`; date and checksums in `data/kegg_release.tsv` |
 | `limma_analysis` | `scripts/ACT_mcelroy_limma_ijms730741.R` | Filtering, normalization, imputation, limma, sensitivity analysis, QC/DE plots, GSEA and ORA |
 | `report` | `scripts/report.py` | Self-contained HTML report (built with `scripts/html_report.py`, the same builder as bulk-rna-seq) |
 
@@ -63,6 +69,9 @@ All parameters (paths, seed, filter, imputation, cutoffs, enrichment settings, g
   oxidative phosphorylation, ribosome / synaptic translation, G-protein activity, and neurodegeneration pathways.
   Lower in ACT: chromatin organization and binding.
 
+The terms near the cutoff depend on the version of the software and of the annotation: another version can add or drop
+terms without any change in the protein results.
+
 See the [report](https://arlindomatias.github.io/proteomics/reports/report.html) for figures, tables and caveats.
 
 ## Repository layout
@@ -79,18 +88,28 @@ See the [report](https://arlindomatias.github.io/proteomics/reports/report.html)
 
 ## Running
 
-Requirements: Linux (x86-64), Conda and Snakemake. Each rule creates its own environment with `--use-conda`
+Requirements: Linux (x86-64), Conda and Snakemake 9 (tested with 9.24.0). Each rule creates its own environment with `--use-conda`
 (`prepare`, `limma`, `report`); exact versions are in `env/*.linux-64.pin.txt` (R 4.5.3, limma 3.68.5,
-clusterProfiler 4.18.4). KEGG GSEA needs internet access to `rest.kegg.jp` (it can be disabled in the config).
+clusterProfiler 4.18.4). The first run downloads the KEGG tables from `rest.kegg.jp`
+(`enrichment.run_kegg: false` in the config skips this and the KEGG GSEA).
 
 ```bash
-git clone git@github.com:arlindomatias/proteomics.git
+git clone https://github.com/arlindomatias/proteomics.git
 cd proteomics
 snakemake -n                                             # dry run
 snakemake --cores 1 --use-conda --conda-frontend conda   # full run (drop --conda-frontend if mamba is installed)
 ```
 
-The R script also runs on its own: `Rscript scripts/ACT_mcelroy_limma_ijms730741.R [config/config.yaml]`.
+Git does not keep file times, so on a fresh clone Snakemake schedules every step. To rebuild only the report from the
+committed tables and figures:
+
+```bash
+snakemake --cores 1 --use-conda --conda-frontend conda kegg_annotation
+snakemake --touch --cores 1
+snakemake --cores 1 --use-conda --conda-frontend conda --rerun-triggers mtime --force reports/report.html
+```
+
+After the KEGG tables are in `cache/kegg/`, the R script also runs on its own: `Rscript scripts/ACT_mcelroy_limma_ijms730741.R [config/config.yaml]`.
 
 ## Data and citation
 
@@ -102,4 +121,4 @@ these data.
 
 [MIT](LICENSE) © 2026 Arlindo César Matias Pereira. The license covers the code and the analysis outputs of this
 repository; the input data (`data/ijms-730741-SI.xlsx`) belong to the original authors and keep the license of
-the source article.
+the source article ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).

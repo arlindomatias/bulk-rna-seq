@@ -42,6 +42,12 @@ group_colors <- unlist(cfg$groups$colors)    # Sham blue, ACT red (as in bulk-rn
 dir.create(results_dir, showWarnings = FALSE)   # tables
 dir.create(plots_dir, showWarnings = FALSE)     # figures
 
+# Outputs written only when there is something to show. Remove those of an earlier run first, so the
+# report can never present old results as new.
+conditional <- c(file.path(results_dir, c("gsea_KEGG.csv", "ora_GO_BP_up_down.csv")),
+                 Sys.glob(file.path(plots_dir, c("gsea_*.p??", "ora_*.p??"))))
+unlink(conditional)
+
 # Save a table as CSV, adding the extension if missing
 save <- function(table, file_name) {
   if (!grepl("\\.csv$", file_name, ignore.case = TRUE)) file_name <- paste0(file_name, ".csv")
@@ -71,10 +77,15 @@ fdr_cutoff     <- cfg$de$fdr_cutoff
 nominal_cutoff <- cfg$de$nominal_cutoff
 fc_cutoff      <- cfg$de$logfc_cutoff    # |log2FC|
 
+# Groups of the contrast (treatment - reference); sample names are "<group>_<replicate>"
+ref <- cfg$groups$reference
+trt <- cfg$groups$treatment
+
 ######################## Import Data ########################
 raw <- read.csv(cfg$data$processed, check.names = FALSE)
 
-sample_cols <- grep("^(Sham|ACT)_", colnames(raw), value = TRUE)
+sample_cols <- grep(paste0("^(", ref, "|", trt, ")_[0-9]+$"), colnames(raw), value = TRUE)
+stopifnot(all(c(ref, trt) %in% sub("_.*", "", sample_cols)))
 annotation <- raw %>%
   transmute(Protein,
             protein_name = `Protein names`,
@@ -87,7 +98,7 @@ rownames(intensity) <- raw$Protein
 # so the replicate pair is kept as a candidate batch factor (checked in the PCA below).
 metadata <- data.frame(
   sample = sample_cols,
-  group  = factor(sub("_.*", "", sample_cols), levels = c("Sham", "ACT")),
+  group  = factor(sub("_.*", "", sample_cols), levels = c(ref, trt)),
   batch  = factor(ifelse(as.integer(sub(".*_", "", sample_cols)) <= 2, "B1", "B2")),
   row.names = sample_cols
 )
@@ -169,19 +180,25 @@ save_plot(p_pca, "pca.pdf")
 # </figure>
 print(var_expl[1:4])
 
+## Weight of the batch before correction (numbers only, quoted in the report)
+pca_raw <- prcomp(t(log_imp), scale. = FALSE)
+pc1_raw_var <- round(100 * pca_raw$sdev[1]^2 / sum(pca_raw$sdev^2), 1)
+pc1_raw_r2 <- sapply(c("batch", "group"), function(v)
+  round(100 * summary(lm(pca_raw$x[, 1] ~ metadata[[v]]))$r.squared, 1))
+
 ######################## Differential expression ########################
 # Batch (replicate pair) is included as a blocking factor; see PCA for justification.
 design <- model.matrix(~ 0 + group + batch, data = metadata)
 colnames(design) <- sub("^group", "", colnames(design))
-contrast <- makeContrasts(ACT_vs_Sham = ACT - Sham, levels = design)
+contrast <- makeContrasts(contrasts = paste(trt, "-", ref), levels = design)
 
 fit <- lmFit(log_imp, design)
 fit2 <- eBayes(contrasts.fit(fit, contrast), trend = TRUE)
-tt <- topTable(fit2, coef = "ACT_vs_Sham", number = Inf, sort.by = "P")
+tt <- topTable(fit2, coef = 1, number = Inf, sort.by = "P")
 tt$Protein <- rownames(tt)
 tt <- left_join(tt, annotation, by = "Protein") %>%
-  mutate(n_missing_Sham = sum(metadata$group == "Sham") - valid_by_group[Protein, "Sham"],
-         n_missing_ACT  = sum(metadata$group == "ACT")  - valid_by_group[Protein, "ACT"]) %>%
+  mutate("n_missing_{ref}" := sum(metadata$group == ref) - valid_by_group[Protein, ref],
+         "n_missing_{trt}" := sum(metadata$group == trt) - valid_by_group[Protein, trt]) %>%
   relocate(Protein, SYMBOL, protein_name)
 
 # Significance column: FDR if anything passes it, otherwise unadjusted P
@@ -196,13 +213,13 @@ tt$status <- with(tt, ifelse(tt[[sig_col]] < sig_cutoff & logFC >  fc_cutoff, "U
                       ifelse(tt[[sig_col]] < sig_cutoff & logFC < -fc_cutoff, "Down", "NS")))
 tt_up   <- subset(tt, status == "Up")
 tt_down <- subset(tt, status == "Down")
-cat("Up in ACT:", nrow(tt_up), " Down in ACT:", nrow(tt_down), "\n")
+cat("Up in ", trt, ": ", nrow(tt_up), "  Down in ", trt, ": ", nrow(tt_down), "\n", sep = "")
 
 ## Sensitivity analysis: same model on the normalized matrix WITHOUT imputation.
 # limma drops NAs per protein; proteins absent from a whole group get no estimate (NA).
 fit_noimp <- lmFit(log_norm, design)
 fit2_noimp <- eBayes(contrasts.fit(fit_noimp, contrast), trend = TRUE)
-tt_noimp <- topTable(fit2_noimp, coef = "ACT_vs_Sham", number = Inf, sort.by = "none")
+tt_noimp <- topTable(fit2_noimp, coef = 1, number = Inf, sort.by = "none")
 tt_noimp$Protein <- rownames(tt_noimp)
 
 tt <- tt %>%
@@ -233,8 +250,8 @@ p_sens <- ggplot(tt, aes(logFC, noimp_logFC, colour = robust_noimp)) +
 save_plot(p_sens, "sensitivity_imputation_logFC.pdf", width = 8, height = 7)
 # </figure>
 
-save(tt, "ACT_vs_Sham_limma_all")
-save(rbind(tt_up, tt_down), "ACT_vs_Sham_limma_DE")
+save(tt, paste0(trt, "_vs_", ref, "_limma_all"))
+save(rbind(tt_up, tt_down), paste0(trt, "_vs_", ref, "_limma_DE"))
 
 ######################## Visualization ########################
 # <figure name="volcano">
@@ -250,7 +267,7 @@ p_volc <- EnhancedVolcano(tt,
                           xlab = bquote(~Log[2] ~ "fold change"),
                           ylab = bquote(~-Log[10] ~ .(sig_label)),
                           title = cfg$title,
-                          subtitle = "ACT vs Sham",
+                          subtitle = paste(trt, "vs", ref),
                           caption = paste("Total proteins:", nrow(tt)),
                           pCutoff = sig_cutoff,
                           FCcutoff = fc_cutoff,
@@ -300,7 +317,7 @@ save_base("qq_t.pdf", width = 5, height = 5, {
 ## MD plot (logFC vs mean log intensity)
 save_base("md_plot.pdf", width = 6, height = 5, {
   plotMD(fit2, coef = 1, status = tt$status[match(rownames(fit2), tt$Protein)],
-         main = "ACT vs Sham", values = c("Up", "Down"), col = c("#CC0000", "#3399FF"))
+         main = paste(trt, "vs", ref), values = c("Up", "Down"), col = c("#CC0000", "#3399FF"))
   abline(h = 0, col = "grey")
 })
 # </figure>
@@ -353,12 +370,22 @@ if (nrow(gse_go) > 0) {
   # </figure>
 }
 
-## GSEA on KEGG (requires internet access to KEGG; can be disabled in the config)
-gse_kegg <- if (!isTRUE(enr$run_kegg)) NULL else tryCatch(
-  gseKEGG(geneList = gene_list, organism = "mmu", keyType = "ncbi-geneid",
-          minGSSize = enr$min_gs_size, maxGSSize = enr$max_gs_size,
-          pvalueCutoff = enr$pvalue_cutoff, eps = 0, verbose = FALSE),
-  error = function(e) { message("KEGG skipped: ", conditionMessage(e)); NULL })
+## GSEA on KEGG (can be disabled in the config). The gene-pathway tables come from the kegg_annotation rule
+## (scripts/kegg_annotation.sh), which records their date: KEGG itself is a live resource.
+# Formats: "path:mmu00010<TAB>mmu:100042025" and "mmu00010<TAB>Glycolysis ... - Mus musculus (house mouse)".
+gse_kegg <- NULL
+if (isTRUE(enr$run_kegg)) {
+  read_kegg <- function(file, cols) read.delim(file.path(enr$kegg_cache, file), header = FALSE,
+                                               col.names = cols, colClasses = "character", quote = "")
+  kegg_link <- read_kegg("mmu_link_pathway.tsv", c("term", "gene")) %>%
+    mutate(term = sub("^path:", "", term), gene = sub("^mmu:", "", gene))
+  kegg_names <- read_kegg("mmu_list_pathway.tsv", c("term", "name")) %>%
+    mutate(term = sub("^path:", "", term), name = sub(" - Mus musculus.*$", "", name))
+  # The random state follows the GO step (seeded above), as when the tables were read live
+  gse_kegg <- GSEA(geneList = gene_list, TERM2GENE = kegg_link, TERM2NAME = kegg_names,
+                   minGSSize = enr$min_gs_size, maxGSSize = enr$max_gs_size,
+                   pvalueCutoff = enr$pvalue_cutoff, pAdjustMethod = "BH", eps = 0, verbose = FALSE)
+}
 if (!is.null(gse_kegg)) {
   gse_kegg <- setReadable(gse_kegg, OrgDb = org.Mm.eg.db, keyType = "ENTREZID")
   save(as.data.frame(gse_kegg), "gsea_KEGG")
@@ -388,17 +415,20 @@ if (!is.null(ora) && nrow(as.data.frame(ora)) > 0) {
 # Key numbers of this run, read by the HTML report (scripts/report.py)
 run_summary <- data.frame(
   key = c("proteins_input", "proteins_filtered", "missing_per_sample", "pca_var_explained",
+          "pc1_uncorrected_var", "pc1_uncorrected_r2_batch", "pc1_uncorrected_r2_group",
           "sig_col", "sig_cutoff", "logfc_cutoff", "n_up", "n_down", "n_robust_noimp",
           "cor_logfc_imp_noimp", "n_gsea_go", "n_gsea_kegg", "n_ora"),
   value = c(nrow(log_int), nrow(log_filt),
             paste(names(missing_per_sample), missing_per_sample, sep = "=", collapse = "; "),
             paste0("PC", 1:4, "=", var_expl[1:4], "%", collapse = "; "),
+            pc1_raw_var, pc1_raw_r2[["batch"]], pc1_raw_r2[["group"]],
             sig_col, sig_cutoff, fc_cutoff, nrow(tt_up), nrow(tt_down), sum(tt$robust_noimp),
             round(cor(tt$logFC, tt$noimp_logFC, use = "complete.obs"), 3),
             nrow(gse_go), if (is.null(gse_kegg)) NA else nrow(gse_kegg),
             if (is.null(ora)) 0 else nrow(as.data.frame(ora))))
 save(run_summary, "run_summary")
 dir.create(cfg$reports_dir, showWarnings = FALSE)
-writeLines(capture.output(sessionInfo()), file.path(cfg$reports_dir, "sessionInfo.txt"))
+session <- gsub(path.expand("~"), "~", capture.output(sessionInfo()), fixed = TRUE)   # no personal paths
+writeLines(session, file.path(cfg$reports_dir, "sessionInfo.txt"))
 
 sessionInfo()
