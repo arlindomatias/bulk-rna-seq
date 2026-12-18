@@ -1,0 +1,161 @@
+signature,domain,sample,group,spots,hotspot_spots,fraction
+SAUL_SEN_MAYO,Whole section,Ctrl1,Ctrl,2353,41,0.01742
+SAUL_SEN_MAYO,Whole section,Ctrl2,Ctrl,2594,47,0.01812
+SAUL_SEN_MAYO,Whole section,PTX1,PTX,2589,84,0.03244
+SAUL_SEN_MAYO,Whole section,PTX2,PTX,2737,67,0.02448
+SAUL_SEN_MAYO,Cortex,Ctrl1,Ctrl,667,0,0.0
+SAUL_SEN_MAYO,Hippocampus,Ctrl1,Ctrl,100,0,0.0
+SAUL_SEN_MAYO,Striatum,Ctrl1,Ctrl,153,0,0.0
+SAUL_SEN_MAYO,Thalamus,Ctrl1,Ctrl,372,1,0.00269
+SAUL_SEN_MAYO,Hypothalamus,Ctrl1,Ctrl,299,0,0.0
+SAUL_SEN_MAYO,Fiber tracts,Ctrl1,Ctrl,529,25,0.04726
+SAUL_SEN_MAYO,Ventricle/choroid plexus,Ctrl1,Ctrl,29,7,0.24138
+SAUL_SEN_MAYO,Meninges,Ctrl1,Ctrl,48,7,0.14583
+SAUL_SEN_MAYO,Low quality,Ctrl1,Ctrl,156,1,0.00641
+SAUL_SEN_MAYO,Cortex,Ctrl2,Ctrl,731,1,0.00137
+SAUL_SEN_MAYO,Hippocampus,Ctrl2,Ctrl,111,0,0.0
+SAUL_SEN_MAYO,Striatum,Ctrl2,Ctrl,174,2,0.01149
+SAUL_SEN_MAYO,Thalamus,Ctrl2,Ctrl,492,0,0.0
+SAUL_SEN_MAYO,Hypothalamus,Ctrl2,Ctrl,396,3,0.00758
+SAUL_SEN_MAYO,Fiber tracts,Ctrl2,Ctrl,412,12,0.02913
+SAUL_SEN_MAYO,Ventricle/choroid plexus,Ctrl2,Ctrl,49,16,0.32653
+SAUL_SEN_MAYO,Meninges,Ctrl2,Ctrl,44,9,0.20455
+SAUL_SEN_MAYO,Low quality,Ctrl2,Ctrl,185,4,0.02162
+SAUL_SEN_MAYO,Cortex,PTX1,PTX,740,0,0.0
+SAUL_SEN_MAYO,Hippocampus,PTX1,PTX,193,5,0.02591
+SAUL_SEN_MAYO,Striatum,PTX1,PTX,193,0,0.0
+SAUL_SEN_MAYO,Thalamus,PTX1,PTX,463,3,0.00648
+SAUL_SEN_MAYO,Hypothalamus,PTX1,PTX,368,1,0.00272
+SAUL_SEN_MAYO,Fiber tracts,PTX1,PTX,391,34,0.08696
+SAUL_SEN_MAYO,Ventricle/choroid plexus,PTX1,PTX,44,16,0.36364
+SAUL_SEN_MAYO,Meninges,PTX1,PTX,57,18,0.31579
+SAUL_SEN_MAYO,Low quality,PTX1,PTX,140,7,0.05
+SAUL_SEN_MAYO,Cortex,PTX2,PTX,829,0,0.0
+SAUL_SEN_MAYO,Hippocampus,PTX2,PTX,138,3,0.02174
+SAUL_SEN_MAYO,Striatum,PTX2,PTX,268,0,0.0
+SAUL_SEN_MAYO,Thalamus,PTX2,PTX,405,1,0.00247
+SAUL_SEN_MAYO,Hypothalamus,PTX2,PTX,393,0,0.0
+SAUL_SEN_MAYO,Fiber tracts,PTX2,PTX,444,22,0.04955
+SAUL_SEN_MAYO,Ventricle/choroid plexus,PTX2,PTX,55,13,0.23636
+SAUL_SEN_MAYO,Meninges,PTX2,PTX,50,18,0.36
+SAUL_SEN_MAYO,Low quality,PTX2,PTX,155,10,0.06452
+Reactive astrocytes,Whole section,Ctrl1,Ctrl,2353,110,0.04675
+Reactive astrocytes,Whole section,Ctrl2,Ctrl,2594,192,0.07402
+Reactive astrocytes,Whole section,PTX1,PTX,2589,204,0.07879
+Reactive astrocytes,Whole section,PTX2,PTX,2737,223,0.08148
+Reactive astrocytes,Cortex,Ctrl1,Ctrl,667,2,0.003
+Reactive astrocytes,Hippocampus,Ctrl1,Ctrl,100,0,0.0
+Reactive astrocytes,Striatum,Ctrl1,Ctrl,153,0,0.0
+Reactive astrocytes,Thalamus,Ctrl1,Ctrl,372,1,0.00269
+Reactive astrocytes,Hypothalamus,Ctrl1,Ctrl,299,0,0.0
+Reactive astrocytes,Fiber tracts,Ctrl1,Ctrl,529,84,0.15879
+Reactive astrocytes,Ventricle/choroid plexus,Ctrl1,Ctrl,29,11,0.37931
+Reactive astrocytes,Meninges,Ctrl1,Ctrl,48,10,0.20833
+Reactive astrocytes,Low quality,Ctrl1,Ctrl,156,2,0.01282
+Reactive astrocytes,Cortex,Ctrl2,Ctrl,731,2,0.00274
+Reactive astrocytes,Hippocampus,Ctrl2,Ctrl,111,2,0.01802
+Reactive astrocytes,Striatum,Ctrl2,Ctrl,174,1,0.00575
+Reactive astrocytes,Thalamus,Ctrl2,Ctrl,492,1,0.00203
+Reactive astrocytes,Hypothalamus,Ctrl2,Ctrl,396,0,0.0
+Reactive astrocytes,Fiber tracts,Ctrl2,Ctrl,412,156,0.37864
+Reactive astrocytes,Ventricle/choroid plexus,Ctrl2,Ctrl,49,20,0.40816
+Reactive astrocytes,Meninges,Ctrl2,Ctrl,44,7,0.15909
+Reactive astrocytes,Low quality,Ctrl2,Ctrl,185,3,0.01622
+Reactive astrocytes,Cortex,PTX1,PTX,740,0,0.0
+Reactive astrocytes,Hippocampus,PTX1,PTX,193,7,0.03627
+Reactive astrocytes,Striatum,PTX1,PTX,193,3,0.01554
+Reactive astrocytes,Thalamus,PTX1,PTX,463,2,0.00432
+Reactive astrocytes,Hypothalamus,PTX1,PTX,368,6,0.0163
+Reactive astrocytes,Fiber tracts,PTX1,PTX,391,159,0.40665
+Reactive astrocytes,Ventricle/choroid plexus,PTX1,PTX,44,14,0.31818
+Reactive astrocytes,Meninges,PTX1,PTX,57,13,0.22807
+Reactive astrocytes,Low quality,PTX1,PTX,140,0,0.0
+Reactive astrocytes,Cortex,PTX2,PTX,829,0,0.0
+Reactive astrocytes,Hippocampus,PTX2,PTX,138,6,0.04348
+Reactive astrocytes,Striatum,PTX2,PTX,268,6,0.02239
+Reactive astrocytes,Thalamus,PTX2,PTX,405,3,0.00741
+Reactive astrocytes,Hypothalamus,PTX2,PTX,393,3,0.00763
+Reactive astrocytes,Fiber tracts,PTX2,PTX,444,168,0.37838
+Reactive astrocytes,Ventricle/choroid plexus,PTX2,PTX,55,19,0.34545
+Reactive astrocytes,Meninges,PTX2,PTX,50,15,0.3
+Reactive astrocytes,Low quality,PTX2,PTX,155,3,0.01935
+Disease-associated microglia,Whole section,Ctrl1,Ctrl,2353,110,0.04675
+Disease-associated microglia,Whole section,Ctrl2,Ctrl,2594,188,0.07247
+Disease-associated microglia,Whole section,PTX1,PTX,2589,187,0.07223
+Disease-associated microglia,Whole section,PTX2,PTX,2737,219,0.08001
+Disease-associated microglia,Cortex,Ctrl1,Ctrl,667,0,0.0
+Disease-associated microglia,Hippocampus,Ctrl1,Ctrl,100,0,0.0
+Disease-associated microglia,Striatum,Ctrl1,Ctrl,153,0,0.0
+Disease-associated microglia,Thalamus,Ctrl1,Ctrl,372,0,0.0
+Disease-associated microglia,Hypothalamus,Ctrl1,Ctrl,299,5,0.01672
+Disease-associated microglia,Fiber tracts,Ctrl1,Ctrl,529,90,0.17013
+Disease-associated microglia,Ventricle/choroid plexus,Ctrl1,Ctrl,29,9,0.31034
+Disease-associated microglia,Meninges,Ctrl1,Ctrl,48,6,0.125
+Disease-associated microglia,Low quality,Ctrl1,Ctrl,156,0,0.0
+Disease-associated microglia,Cortex,Ctrl2,Ctrl,731,0,0.0
+Disease-associated microglia,Hippocampus,Ctrl2,Ctrl,111,0,0.0
+Disease-associated microglia,Striatum,Ctrl2,Ctrl,174,5,0.02874
+Disease-associated microglia,Thalamus,Ctrl2,Ctrl,492,0,0.0
+Disease-associated microglia,Hypothalamus,Ctrl2,Ctrl,396,3,0.00758
+Disease-associated microglia,Fiber tracts,Ctrl2,Ctrl,412,155,0.37621
+Disease-associated microglia,Ventricle/choroid plexus,Ctrl2,Ctrl,49,8,0.16327
+Disease-associated microglia,Meninges,Ctrl2,Ctrl,44,14,0.31818
+Disease-associated microglia,Low quality,Ctrl2,Ctrl,185,3,0.01622
+Disease-associated microglia,Cortex,PTX1,PTX,740,0,0.0
+Disease-associated microglia,Hippocampus,PTX1,PTX,193,0,0.0
+Disease-associated microglia,Striatum,PTX1,PTX,193,2,0.01036
+Disease-associated microglia,Thalamus,PTX1,PTX,463,8,0.01728
+Disease-associated microglia,Hypothalamus,PTX1,PTX,368,11,0.02989
+Disease-associated microglia,Fiber tracts,PTX1,PTX,391,148,0.37852
+Disease-associated microglia,Ventricle/choroid plexus,PTX1,PTX,44,7,0.15909
+Disease-associated microglia,Meninges,PTX1,PTX,57,11,0.19298
+Disease-associated microglia,Low quality,PTX1,PTX,140,0,0.0
+Disease-associated microglia,Cortex,PTX2,PTX,829,0,0.0
+Disease-associated microglia,Hippocampus,PTX2,PTX,138,3,0.02174
+Disease-associated microglia,Striatum,PTX2,PTX,268,2,0.00746
+Disease-associated microglia,Thalamus,PTX2,PTX,405,8,0.01975
+Disease-associated microglia,Hypothalamus,PTX2,PTX,393,10,0.02545
+Disease-associated microglia,Fiber tracts,PTX2,PTX,444,171,0.38514
+Disease-associated microglia,Ventricle/choroid plexus,PTX2,PTX,55,5,0.09091
+Disease-associated microglia,Meninges,PTX2,PTX,50,15,0.3
+Disease-associated microglia,Low quality,PTX2,PTX,155,5,0.03226
+HALLMARK_INFLAMMATORY_RESPONSE,Whole section,Ctrl1,Ctrl,2353,19,0.00807
+HALLMARK_INFLAMMATORY_RESPONSE,Whole section,Ctrl2,Ctrl,2594,118,0.04549
+HALLMARK_INFLAMMATORY_RESPONSE,Whole section,PTX1,PTX,2589,48,0.01854
+HALLMARK_INFLAMMATORY_RESPONSE,Whole section,PTX2,PTX,2737,57,0.02083
+HALLMARK_INFLAMMATORY_RESPONSE,Cortex,Ctrl1,Ctrl,667,0,0.0
+HALLMARK_INFLAMMATORY_RESPONSE,Hippocampus,Ctrl1,Ctrl,100,0,0.0
+HALLMARK_INFLAMMATORY_RESPONSE,Striatum,Ctrl1,Ctrl,153,0,0.0
+HALLMARK_INFLAMMATORY_RESPONSE,Thalamus,Ctrl1,Ctrl,372,6,0.01613
+HALLMARK_INFLAMMATORY_RESPONSE,Hypothalamus,Ctrl1,Ctrl,299,0,0.0
+HALLMARK_INFLAMMATORY_RESPONSE,Fiber tracts,Ctrl1,Ctrl,529,12,0.02268
+HALLMARK_INFLAMMATORY_RESPONSE,Ventricle/choroid plexus,Ctrl1,Ctrl,29,0,0.0
+HALLMARK_INFLAMMATORY_RESPONSE,Meninges,Ctrl1,Ctrl,48,0,0.0
+HALLMARK_INFLAMMATORY_RESPONSE,Low quality,Ctrl1,Ctrl,156,1,0.00641
+HALLMARK_INFLAMMATORY_RESPONSE,Cortex,Ctrl2,Ctrl,731,1,0.00137
+HALLMARK_INFLAMMATORY_RESPONSE,Hippocampus,Ctrl2,Ctrl,111,0,0.0
+HALLMARK_INFLAMMATORY_RESPONSE,Striatum,Ctrl2,Ctrl,174,25,0.14368
+HALLMARK_INFLAMMATORY_RESPONSE,Thalamus,Ctrl2,Ctrl,492,69,0.14024
+HALLMARK_INFLAMMATORY_RESPONSE,Hypothalamus,Ctrl2,Ctrl,396,0,0.0
+HALLMARK_INFLAMMATORY_RESPONSE,Fiber tracts,Ctrl2,Ctrl,412,18,0.04369
+HALLMARK_INFLAMMATORY_RESPONSE,Ventricle/choroid plexus,Ctrl2,Ctrl,49,1,0.02041
+HALLMARK_INFLAMMATORY_RESPONSE,Meninges,Ctrl2,Ctrl,44,3,0.06818
+HALLMARK_INFLAMMATORY_RESPONSE,Low quality,Ctrl2,Ctrl,185,1,0.00541
+HALLMARK_INFLAMMATORY_RESPONSE,Cortex,PTX1,PTX,740,1,0.00135
+HALLMARK_INFLAMMATORY_RESPONSE,Hippocampus,PTX1,PTX,193,4,0.02073
+HALLMARK_INFLAMMATORY_RESPONSE,Striatum,PTX1,PTX,193,1,0.00518
+HALLMARK_INFLAMMATORY_RESPONSE,Thalamus,PTX1,PTX,463,16,0.03456
+HALLMARK_INFLAMMATORY_RESPONSE,Hypothalamus,PTX1,PTX,368,0,0.0
+HALLMARK_INFLAMMATORY_RESPONSE,Fiber tracts,PTX1,PTX,391,21,0.05371
+HALLMARK_INFLAMMATORY_RESPONSE,Ventricle/choroid plexus,PTX1,PTX,44,0,0.0
+HALLMARK_INFLAMMATORY_RESPONSE,Meninges,PTX1,PTX,57,3,0.05263
+HALLMARK_INFLAMMATORY_RESPONSE,Low quality,PTX1,PTX,140,2,0.01429
+HALLMARK_INFLAMMATORY_RESPONSE,Cortex,PTX2,PTX,829,1,0.00121
+HALLMARK_INFLAMMATORY_RESPONSE,Hippocampus,PTX2,PTX,138,0,0.0
+HALLMARK_INFLAMMATORY_RESPONSE,Striatum,PTX2,PTX,268,3,0.01119
+HALLMARK_INFLAMMATORY_RESPONSE,Thalamus,PTX2,PTX,405,10,0.02469
+HALLMARK_INFLAMMATORY_RESPONSE,Hypothalamus,PTX2,PTX,393,0,0.0
+HALLMARK_INFLAMMATORY_RESPONSE,Fiber tracts,PTX2,PTX,444,38,0.08559
+HALLMARK_INFLAMMATORY_RESPONSE,Ventricle/choroid plexus,PTX2,PTX,55,1,0.01818
+HALLMARK_INFLAMMATORY_RESPONSE,Meninges,PTX2,PTX,50,2,0.04
+HALLMARK_INFLAMMATORY_RESPONSE,Low quality,PTX2,PTX,155,2,0.0129

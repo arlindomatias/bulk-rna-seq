@@ -1,0 +1,12 @@
+signature,genes_in_set,genes_used,kind
+Neurons,4,4,cell type
+Astrocytes,5,5,cell type
+Microglia,5,5,cell type
+Oligodendrocytes,4,4,cell type
+OPC,3,3,cell type
+Endothelial,4,4,cell type
+Reactive astrocytes,5,5,cell type
+Disease-associated microglia,6,5,cell type
+SAUL_SEN_MAYO,117,97,gene set
+REACTOME_CELLULAR_SENESCENCE,151,93,gene set
+HALLMARK_INFLAMMATORY_RESPONSE,197,167,gene set

@@ -1,0 +1,5 @@
+sample,GEO_ID,group,group_label,spots_in_tissue,total_umis
+Ctrl1,GSM9608398,Ctrl,Vehicle,2453,20223372
+Ctrl2,GSM9608399,Ctrl,Vehicle,2700,33650344
+PTX1,GSM9608400,PTX,Paclitaxel,2636,42973576
+PTX2,GSM9608401,PTX,Paclitaxel,2770,38308016

@@ -1,0 +1,9 @@
+domain,spots_Ctrl1,spots_Ctrl2,spots_PTX1,spots_PTX2,tested,genes_tested,padj_lfc_only,up,down
+Cortex,667,731,740,829,True,9427,607,349,202
+Hippocampus,100,111,193,138,True,9411,82,18,48
+Striatum,153,174,193,268,True,7659,96,57,32
+Thalamus,372,492,463,405,True,8237,848,368,454
+Hypothalamus,299,396,368,393,True,9414,250,124,95
+Fiber tracts,529,412,391,444,True,3620,122,22,17
+Ventricle/choroid plexus,29,49,44,55,True,9352,1,0,1
+Meninges,48,44,57,50,True,6652,5,4,0

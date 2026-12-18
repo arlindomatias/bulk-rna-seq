@@ -1,0 +1,89 @@
+signature,domain,diff
+Astrocytes,Cortex,-0.07623
+Astrocytes,Hippocampus,0.12965
+Astrocytes,Striatum,-0.08118
+Astrocytes,Thalamus,-0.00872
+Astrocytes,Hypothalamus,-0.02828
+Astrocytes,Fiber tracts,-0.04102
+Astrocytes,Ventricle/choroid plexus,-0.07624
+Astrocytes,Meninges,-0.11964
+Disease-associated microglia,Cortex,-0.03099
+Disease-associated microglia,Hippocampus,0.0565
+Disease-associated microglia,Striatum,-0.02609
+Disease-associated microglia,Thalamus,-0.0269
+Disease-associated microglia,Hypothalamus,0.01884
+Disease-associated microglia,Fiber tracts,0.02545
+Disease-associated microglia,Ventricle/choroid plexus,-0.05649
+Disease-associated microglia,Meninges,-0.0155
+Endothelial,Cortex,0.03638
+Endothelial,Hippocampus,0.09389
+Endothelial,Striatum,0.02328
+Endothelial,Thalamus,0.01061
+Endothelial,Hypothalamus,0.01826
+Endothelial,Fiber tracts,0.03092
+Endothelial,Ventricle/choroid plexus,0.02828
+Endothelial,Meninges,-0.05447
+HALLMARK_INFLAMMATORY_RESPONSE,Cortex,-0.00373
+HALLMARK_INFLAMMATORY_RESPONSE,Hippocampus,0.00477
+HALLMARK_INFLAMMATORY_RESPONSE,Striatum,-0.0083
+HALLMARK_INFLAMMATORY_RESPONSE,Thalamus,-0.01834
+HALLMARK_INFLAMMATORY_RESPONSE,Hypothalamus,-0.00591
+HALLMARK_INFLAMMATORY_RESPONSE,Fiber tracts,-0.00448
+HALLMARK_INFLAMMATORY_RESPONSE,Ventricle/choroid plexus,-0.00623
+HALLMARK_INFLAMMATORY_RESPONSE,Meninges,-0.01285
+Microglia,Cortex,0.00197
+Microglia,Hippocampus,0.08462
+Microglia,Striatum,-0.02432
+Microglia,Thalamus,-0.0031
+Microglia,Hypothalamus,0.03651
+Microglia,Fiber tracts,0.05924
+Microglia,Ventricle/choroid plexus,-0.03897
+Microglia,Meninges,-0.00712
+Neurons,Cortex,-0.01707
+Neurons,Hippocampus,-0.08917
+Neurons,Striatum,-0.02692
+Neurons,Thalamus,-0.00357
+Neurons,Hypothalamus,0.05198
+Neurons,Fiber tracts,-0.04786
+Neurons,Ventricle/choroid plexus,0.00827
+Neurons,Meninges,0.10523
+OPC,Cortex,-0.0194
+OPC,Hippocampus,0.07983
+OPC,Striatum,-0.04629
+OPC,Thalamus,-0.02677
+OPC,Hypothalamus,0.02237
+OPC,Fiber tracts,0.02457
+OPC,Ventricle/choroid plexus,-0.05952
+OPC,Meninges,0.02166
+Oligodendrocytes,Cortex,0.13286
+Oligodendrocytes,Hippocampus,0.20457
+Oligodendrocytes,Striatum,-0.18021
+Oligodendrocytes,Thalamus,-0.16073
+Oligodendrocytes,Hypothalamus,0.18325
+Oligodendrocytes,Fiber tracts,0.28971
+Oligodendrocytes,Ventricle/choroid plexus,-0.26932
+Oligodendrocytes,Meninges,0.30751
+REACTOME_CELLULAR_SENESCENCE,Cortex,0.0046
+REACTOME_CELLULAR_SENESCENCE,Hippocampus,-0.00194
+REACTOME_CELLULAR_SENESCENCE,Striatum,0.00696
+REACTOME_CELLULAR_SENESCENCE,Thalamus,0.01521
+REACTOME_CELLULAR_SENESCENCE,Hypothalamus,0.00382
+REACTOME_CELLULAR_SENESCENCE,Fiber tracts,0.01038
+REACTOME_CELLULAR_SENESCENCE,Ventricle/choroid plexus,0.01323
+REACTOME_CELLULAR_SENESCENCE,Meninges,0.00947
+Reactive astrocytes,Cortex,0.00309
+Reactive astrocytes,Hippocampus,0.06673
+Reactive astrocytes,Striatum,0.00463
+Reactive astrocytes,Thalamus,0.00411
+Reactive astrocytes,Hypothalamus,0.01312
+Reactive astrocytes,Fiber tracts,0.05988
+Reactive astrocytes,Ventricle/choroid plexus,-0.0297
+Reactive astrocytes,Meninges,-0.00214
+SAUL_SEN_MAYO,Cortex,-0.00564
+SAUL_SEN_MAYO,Hippocampus,0.00431
+SAUL_SEN_MAYO,Striatum,-0.0058
+SAUL_SEN_MAYO,Thalamus,-0.00459
+SAUL_SEN_MAYO,Hypothalamus,-0.00791
+SAUL_SEN_MAYO,Fiber tracts,-0.00169
+SAUL_SEN_MAYO,Ventricle/choroid plexus,-0.0061
+SAUL_SEN_MAYO,Meninges,-0.00386

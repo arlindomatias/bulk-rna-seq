@@ -1,0 +1,353 @@
+signature,domain,sample,group,spots,score
+Neurons,Cortex,Ctrl1,Ctrl,667,0.84366
+Neurons,Hippocampus,Ctrl1,Ctrl,100,0.64953
+Neurons,Striatum,Ctrl1,Ctrl,153,0.48916
+Neurons,Thalamus,Ctrl1,Ctrl,372,0.64775
+Neurons,Hypothalamus,Ctrl1,Ctrl,299,0.56752
+Neurons,Fiber tracts,Ctrl1,Ctrl,529,0.11748
+Neurons,Ventricle/choroid plexus,Ctrl1,Ctrl,29,-0.12621
+Neurons,Meninges,Ctrl1,Ctrl,48,0.02384
+Neurons,Cortex,Ctrl2,Ctrl,731,0.82779
+Neurons,Hippocampus,Ctrl2,Ctrl,111,0.52538
+Neurons,Striatum,Ctrl2,Ctrl,174,0.46045
+Neurons,Thalamus,Ctrl2,Ctrl,492,0.60842
+Neurons,Hypothalamus,Ctrl2,Ctrl,396,0.49847
+Neurons,Fiber tracts,Ctrl2,Ctrl,412,0.15253
+Neurons,Ventricle/choroid plexus,Ctrl2,Ctrl,49,0.06936
+Neurons,Meninges,Ctrl2,Ctrl,44,0.22658
+Neurons,Cortex,PTX1,PTX,740,0.83866
+Neurons,Hippocampus,PTX1,PTX,193,0.4888
+Neurons,Striatum,PTX1,PTX,193,0.48835
+Neurons,Thalamus,PTX1,PTX,463,0.6392
+Neurons,Hypothalamus,PTX1,PTX,368,0.59879
+Neurons,Fiber tracts,PTX1,PTX,391,0.10114
+Neurons,Ventricle/choroid plexus,PTX1,PTX,44,-0.08003
+Neurons,Meninges,PTX1,PTX,57,0.34956
+Neurons,Cortex,PTX2,PTX,829,0.79865
+Neurons,Hippocampus,PTX2,PTX,138,0.50776
+Neurons,Striatum,PTX2,PTX,268,0.40742
+Neurons,Thalamus,PTX2,PTX,405,0.60984
+Neurons,Hypothalamus,PTX2,PTX,393,0.57116
+Neurons,Fiber tracts,PTX2,PTX,444,0.07315
+Neurons,Ventricle/choroid plexus,PTX2,PTX,55,0.03972
+Neurons,Meninges,PTX2,PTX,50,0.11133
+Astrocytes,Cortex,Ctrl1,Ctrl,667,-0.23757
+Astrocytes,Hippocampus,Ctrl1,Ctrl,100,-0.31261
+Astrocytes,Striatum,Ctrl1,Ctrl,153,-0.04958
+Astrocytes,Thalamus,Ctrl1,Ctrl,372,-0.13203
+Astrocytes,Hypothalamus,Ctrl1,Ctrl,299,-0.09362
+Astrocytes,Fiber tracts,Ctrl1,Ctrl,529,0.33919
+Astrocytes,Ventricle/choroid plexus,Ctrl1,Ctrl,29,0.20045
+Astrocytes,Meninges,Ctrl1,Ctrl,48,0.74133
+Astrocytes,Cortex,Ctrl2,Ctrl,731,-0.26873
+Astrocytes,Hippocampus,Ctrl2,Ctrl,111,-0.11324
+Astrocytes,Striatum,Ctrl2,Ctrl,174,-0.05002
+Astrocytes,Thalamus,Ctrl2,Ctrl,492,-0.16492
+Astrocytes,Hypothalamus,Ctrl2,Ctrl,396,-0.12382
+Astrocytes,Fiber tracts,Ctrl2,Ctrl,412,0.17487
+Astrocytes,Ventricle/choroid plexus,Ctrl2,Ctrl,49,0.0608
+Astrocytes,Meninges,Ctrl2,Ctrl,44,0.5671
+Astrocytes,Cortex,PTX1,PTX,740,-0.33552
+Astrocytes,Hippocampus,PTX1,PTX,193,-0.09537
+Astrocytes,Striatum,PTX1,PTX,193,-0.14651
+Astrocytes,Thalamus,PTX1,PTX,463,-0.18091
+Astrocytes,Hypothalamus,PTX1,PTX,368,-0.14282
+Astrocytes,Fiber tracts,PTX1,PTX,391,0.17612
+Astrocytes,Ventricle/choroid plexus,PTX1,PTX,44,-0.00621
+Astrocytes,Meninges,PTX1,PTX,57,0.44103
+Astrocytes,Cortex,PTX2,PTX,829,-0.32324
+Astrocytes,Hippocampus,PTX2,PTX,138,-0.07118
+Astrocytes,Striatum,PTX2,PTX,268,-0.11545
+Astrocytes,Thalamus,PTX2,PTX,405,-0.13349
+Astrocytes,Hypothalamus,PTX2,PTX,393,-0.13119
+Astrocytes,Fiber tracts,PTX2,PTX,444,0.25591
+Astrocytes,Ventricle/choroid plexus,PTX2,PTX,55,0.11498
+Astrocytes,Meninges,PTX2,PTX,50,0.62812
+Microglia,Cortex,Ctrl1,Ctrl,667,-0.19295
+Microglia,Hippocampus,Ctrl1,Ctrl,100,-0.21252
+Microglia,Striatum,Ctrl1,Ctrl,153,0.01661
+Microglia,Thalamus,Ctrl1,Ctrl,372,-0.10914
+Microglia,Hypothalamus,Ctrl1,Ctrl,299,-0.09288
+Microglia,Fiber tracts,Ctrl1,Ctrl,529,0.14709
+Microglia,Ventricle/choroid plexus,Ctrl1,Ctrl,29,-0.0351
+Microglia,Meninges,Ctrl1,Ctrl,48,0.17889
+Microglia,Cortex,Ctrl2,Ctrl,731,-0.14779
+Microglia,Hippocampus,Ctrl2,Ctrl,111,-0.09495
+Microglia,Striatum,Ctrl2,Ctrl,174,0.01962
+Microglia,Thalamus,Ctrl2,Ctrl,492,-0.0615
+Microglia,Hypothalamus,Ctrl2,Ctrl,396,-0.14116
+Microglia,Fiber tracts,Ctrl2,Ctrl,412,0.08604
+Microglia,Ventricle/choroid plexus,Ctrl2,Ctrl,49,-0.00544
+Microglia,Meninges,Ctrl2,Ctrl,44,0.09151
+Microglia,Cortex,PTX1,PTX,740,-0.17056
+Microglia,Hippocampus,PTX1,PTX,193,-0.06565
+Microglia,Striatum,PTX1,PTX,193,-0.00185
+Microglia,Thalamus,PTX1,PTX,463,-0.07756
+Microglia,Hypothalamus,PTX1,PTX,368,-0.0839
+Microglia,Fiber tracts,PTX1,PTX,391,0.17236
+Microglia,Ventricle/choroid plexus,PTX1,PTX,44,-0.02236
+Microglia,Meninges,PTX1,PTX,57,0.16917
+Microglia,Cortex,PTX2,PTX,829,-0.16623
+Microglia,Hippocampus,PTX2,PTX,138,-0.07257
+Microglia,Striatum,PTX2,PTX,268,-0.01055
+Microglia,Thalamus,PTX2,PTX,405,-0.09929
+Microglia,Hypothalamus,PTX2,PTX,393,-0.07712
+Microglia,Fiber tracts,PTX2,PTX,444,0.17924
+Microglia,Ventricle/choroid plexus,PTX2,PTX,55,-0.09612
+Microglia,Meninges,PTX2,PTX,50,0.08699
+Oligodendrocytes,Cortex,Ctrl1,Ctrl,667,0.26666
+Oligodendrocytes,Hippocampus,Ctrl1,Ctrl,100,0.10069
+Oligodendrocytes,Striatum,Ctrl1,Ctrl,153,1.17184
+Oligodendrocytes,Thalamus,Ctrl1,Ctrl,372,1.33798
+Oligodendrocytes,Hypothalamus,Ctrl1,Ctrl,299,0.74225
+Oligodendrocytes,Fiber tracts,Ctrl1,Ctrl,529,2.19075
+Oligodendrocytes,Ventricle/choroid plexus,Ctrl1,Ctrl,29,1.31686
+Oligodendrocytes,Meninges,Ctrl1,Ctrl,48,0.41403
+Oligodendrocytes,Cortex,Ctrl2,Ctrl,731,0.22031
+Oligodendrocytes,Hippocampus,Ctrl2,Ctrl,111,0.59665
+Oligodendrocytes,Striatum,Ctrl2,Ctrl,174,1.44587
+Oligodendrocytes,Thalamus,Ctrl2,Ctrl,492,1.2469
+Oligodendrocytes,Hypothalamus,Ctrl2,Ctrl,396,0.70955
+Oligodendrocytes,Fiber tracts,Ctrl2,Ctrl,412,2.62665
+Oligodendrocytes,Ventricle/choroid plexus,Ctrl2,Ctrl,49,1.44624
+Oligodendrocytes,Meninges,Ctrl2,Ctrl,44,0.51613
+Oligodendrocytes,Cortex,PTX1,PTX,740,0.36219
+Oligodendrocytes,Hippocampus,PTX1,PTX,193,0.55623
+Oligodendrocytes,Striatum,PTX1,PTX,193,1.0902
+Oligodendrocytes,Thalamus,PTX1,PTX,463,1.17642
+Oligodendrocytes,Hypothalamus,PTX1,PTX,368,0.90492
+Oligodendrocytes,Fiber tracts,PTX1,PTX,391,2.66224
+Oligodendrocytes,Ventricle/choroid plexus,PTX1,PTX,44,1.16628
+Oligodendrocytes,Meninges,PTX1,PTX,57,0.74417
+Oligodendrocytes,Cortex,PTX2,PTX,829,0.39051
+Oligodendrocytes,Hippocampus,PTX2,PTX,138,0.55025
+Oligodendrocytes,Striatum,PTX2,PTX,268,1.16708
+Oligodendrocytes,Thalamus,PTX2,PTX,405,1.08699
+Oligodendrocytes,Hypothalamus,PTX2,PTX,393,0.91337
+Oligodendrocytes,Fiber tracts,PTX2,PTX,444,2.73459
+Oligodendrocytes,Ventricle/choroid plexus,PTX2,PTX,55,1.05819
+Oligodendrocytes,Meninges,PTX2,PTX,50,0.80102
+OPC,Cortex,Ctrl1,Ctrl,667,-0.09539
+OPC,Hippocampus,Ctrl1,Ctrl,100,-0.20207
+OPC,Striatum,Ctrl1,Ctrl,153,-0.00553
+OPC,Thalamus,Ctrl1,Ctrl,372,0.09625
+OPC,Hypothalamus,Ctrl1,Ctrl,299,0.04779
+OPC,Fiber tracts,Ctrl1,Ctrl,529,0.25029
+OPC,Ventricle/choroid plexus,Ctrl1,Ctrl,29,0.0246
+OPC,Meninges,Ctrl1,Ctrl,48,0.17591
+OPC,Cortex,Ctrl2,Ctrl,731,-0.091
+OPC,Hippocampus,Ctrl2,Ctrl,111,-0.05405
+OPC,Striatum,Ctrl2,Ctrl,174,0.11429
+OPC,Thalamus,Ctrl2,Ctrl,492,0.12698
+OPC,Hypothalamus,Ctrl2,Ctrl,396,0.07919
+OPC,Fiber tracts,Ctrl2,Ctrl,412,0.32553
+OPC,Ventricle/choroid plexus,Ctrl2,Ctrl,49,0.1618
+OPC,Meninges,Ctrl2,Ctrl,44,0.05834
+OPC,Cortex,PTX1,PTX,740,-0.12305
+OPC,Hippocampus,PTX1,PTX,193,-0.05131
+OPC,Striatum,PTX1,PTX,193,-0.00108
+OPC,Thalamus,PTX1,PTX,463,0.10067
+OPC,Hypothalamus,PTX1,PTX,368,0.07569
+OPC,Fiber tracts,PTX1,PTX,391,0.24672
+OPC,Ventricle/choroid plexus,PTX1,PTX,44,0.03358
+OPC,Meninges,PTX1,PTX,57,0.11068
+OPC,Cortex,PTX2,PTX,829,-0.10213
+OPC,Hippocampus,PTX2,PTX,138,-0.04516
+OPC,Striatum,PTX2,PTX,268,0.01726
+OPC,Thalamus,PTX2,PTX,405,0.06902
+OPC,Hypothalamus,PTX2,PTX,393,0.09601
+OPC,Fiber tracts,PTX2,PTX,444,0.37823
+OPC,Ventricle/choroid plexus,PTX2,PTX,55,0.03377
+OPC,Meninges,PTX2,PTX,50,0.16688
+Endothelial,Cortex,Ctrl1,Ctrl,667,-0.07468
+Endothelial,Hippocampus,Ctrl1,Ctrl,100,-0.14516
+Endothelial,Striatum,Ctrl1,Ctrl,153,-0.00815
+Endothelial,Thalamus,Ctrl1,Ctrl,372,0.0271
+Endothelial,Hypothalamus,Ctrl1,Ctrl,299,-0.03613
+Endothelial,Fiber tracts,Ctrl1,Ctrl,529,0.03067
+Endothelial,Ventricle/choroid plexus,Ctrl1,Ctrl,29,-0.0885
+Endothelial,Meninges,Ctrl1,Ctrl,48,0.42444
+Endothelial,Cortex,Ctrl2,Ctrl,731,-0.07517
+Endothelial,Hippocampus,Ctrl2,Ctrl,111,-0.05578
+Endothelial,Striatum,Ctrl2,Ctrl,174,-0.02878
+Endothelial,Thalamus,Ctrl2,Ctrl,492,0.02797
+Endothelial,Hypothalamus,Ctrl2,Ctrl,396,-0.05156
+Endothelial,Fiber tracts,Ctrl2,Ctrl,412,0.00034
+Endothelial,Ventricle/choroid plexus,Ctrl2,Ctrl,49,-0.09078
+Endothelial,Meninges,Ctrl2,Ctrl,44,0.29153
+Endothelial,Cortex,PTX1,PTX,740,-0.0469
+Endothelial,Hippocampus,PTX1,PTX,193,0.00264
+Endothelial,Striatum,PTX1,PTX,193,-0.01338
+Endothelial,Thalamus,PTX1,PTX,463,0.03188
+Endothelial,Hypothalamus,PTX1,PTX,368,-0.02318
+Endothelial,Fiber tracts,PTX1,PTX,391,0.03044
+Endothelial,Ventricle/choroid plexus,PTX1,PTX,44,-0.06055
+Endothelial,Meninges,PTX1,PTX,57,0.26562
+Endothelial,Cortex,PTX2,PTX,829,-0.03019
+Endothelial,Hippocampus,PTX2,PTX,138,-0.0158
+Endothelial,Striatum,PTX2,PTX,268,0.02301
+Endothelial,Thalamus,PTX2,PTX,405,0.04441
+Endothelial,Hypothalamus,PTX2,PTX,393,-0.02799
+Endothelial,Fiber tracts,PTX2,PTX,444,0.0624
+Endothelial,Ventricle/choroid plexus,PTX2,PTX,55,-0.06218
+Endothelial,Meninges,PTX2,PTX,50,0.34142
+Reactive astrocytes,Cortex,Ctrl1,Ctrl,667,-0.09481
+Reactive astrocytes,Hippocampus,Ctrl1,Ctrl,100,-0.06262
+Reactive astrocytes,Striatum,Ctrl1,Ctrl,153,-0.0397
+Reactive astrocytes,Thalamus,Ctrl1,Ctrl,372,-0.07582
+Reactive astrocytes,Hypothalamus,Ctrl1,Ctrl,299,-0.02365
+Reactive astrocytes,Fiber tracts,Ctrl1,Ctrl,529,0.09763
+Reactive astrocytes,Ventricle/choroid plexus,Ctrl1,Ctrl,29,0.26925
+Reactive astrocytes,Meninges,Ctrl1,Ctrl,48,0.35265
+Reactive astrocytes,Cortex,Ctrl2,Ctrl,731,-0.08424
+Reactive astrocytes,Hippocampus,Ctrl2,Ctrl,111,0.02948
+Reactive astrocytes,Striatum,Ctrl2,Ctrl,174,0.00464
+Reactive astrocytes,Thalamus,Ctrl2,Ctrl,492,-0.05436
+Reactive astrocytes,Hypothalamus,Ctrl2,Ctrl,396,-0.04054
+Reactive astrocytes,Fiber tracts,Ctrl2,Ctrl,412,0.16484
+Reactive astrocytes,Ventricle/choroid plexus,Ctrl2,Ctrl,49,0.22538
+Reactive astrocytes,Meninges,Ctrl2,Ctrl,44,0.20695
+Reactive astrocytes,Cortex,PTX1,PTX,740,-0.08705
+Reactive astrocytes,Hippocampus,PTX1,PTX,193,0.05366
+Reactive astrocytes,Striatum,PTX1,PTX,193,-0.01164
+Reactive astrocytes,Thalamus,PTX1,PTX,463,-0.05209
+Reactive astrocytes,Hypothalamus,PTX1,PTX,368,-0.01519
+Reactive astrocytes,Fiber tracts,PTX1,PTX,391,0.19087
+Reactive astrocytes,Ventricle/choroid plexus,PTX1,PTX,44,0.21355
+Reactive astrocytes,Meninges,PTX1,PTX,57,0.27908
+Reactive astrocytes,Cortex,PTX2,PTX,829,-0.08582
+Reactive astrocytes,Hippocampus,PTX2,PTX,138,0.04666
+Reactive astrocytes,Striatum,PTX2,PTX,268,-0.01416
+Reactive astrocytes,Thalamus,PTX2,PTX,405,-0.06988
+Reactive astrocytes,Hypothalamus,PTX2,PTX,393,-0.02277
+Reactive astrocytes,Fiber tracts,PTX2,PTX,444,0.19136
+Reactive astrocytes,Ventricle/choroid plexus,PTX2,PTX,55,0.22168
+Reactive astrocytes,Meninges,PTX2,PTX,50,0.27625
+Disease-associated microglia,Cortex,Ctrl1,Ctrl,667,0.20556
+Disease-associated microglia,Hippocampus,Ctrl1,Ctrl,100,0.12362
+Disease-associated microglia,Striatum,Ctrl1,Ctrl,153,0.37481
+Disease-associated microglia,Thalamus,Ctrl1,Ctrl,372,0.32426
+Disease-associated microglia,Hypothalamus,Ctrl1,Ctrl,299,0.33486
+Disease-associated microglia,Fiber tracts,Ctrl1,Ctrl,529,0.53875
+Disease-associated microglia,Ventricle/choroid plexus,Ctrl1,Ctrl,29,0.55861
+Disease-associated microglia,Meninges,Ctrl1,Ctrl,48,0.71631
+Disease-associated microglia,Cortex,Ctrl2,Ctrl,731,0.19608
+Disease-associated microglia,Hippocampus,Ctrl2,Ctrl,111,0.25784
+Disease-associated microglia,Striatum,Ctrl2,Ctrl,174,0.37641
+Disease-associated microglia,Thalamus,Ctrl2,Ctrl,492,0.31046
+Disease-associated microglia,Hypothalamus,Ctrl2,Ctrl,396,0.29619
+Disease-associated microglia,Fiber tracts,Ctrl2,Ctrl,412,0.5318
+Disease-associated microglia,Ventricle/choroid plexus,Ctrl2,Ctrl,49,0.44225
+Disease-associated microglia,Meninges,Ctrl2,Ctrl,44,0.75243
+Disease-associated microglia,Cortex,PTX1,PTX,740,0.14843
+Disease-associated microglia,Hippocampus,PTX1,PTX,193,0.23953
+Disease-associated microglia,Striatum,PTX1,PTX,193,0.32236
+Disease-associated microglia,Thalamus,PTX1,PTX,463,0.29377
+Disease-associated microglia,Hypothalamus,PTX1,PTX,368,0.31212
+Disease-associated microglia,Fiber tracts,PTX1,PTX,391,0.55231
+Disease-associated microglia,Ventricle/choroid plexus,PTX1,PTX,44,0.4503
+Disease-associated microglia,Meninges,PTX1,PTX,57,0.7112
+Disease-associated microglia,Cortex,PTX2,PTX,829,0.19124
+Disease-associated microglia,Hippocampus,PTX2,PTX,138,0.25493
+Disease-associated microglia,Striatum,PTX2,PTX,268,0.37668
+Disease-associated microglia,Thalamus,PTX2,PTX,405,0.28714
+Disease-associated microglia,Hypothalamus,PTX2,PTX,393,0.3566
+Disease-associated microglia,Fiber tracts,PTX2,PTX,444,0.56914
+Disease-associated microglia,Ventricle/choroid plexus,PTX2,PTX,55,0.43758
+Disease-associated microglia,Meninges,PTX2,PTX,50,0.72654
+SAUL_SEN_MAYO,Cortex,Ctrl1,Ctrl,667,-0.0242
+SAUL_SEN_MAYO,Hippocampus,Ctrl1,Ctrl,100,-0.03355
+SAUL_SEN_MAYO,Striatum,Ctrl1,Ctrl,153,-0.00998
+SAUL_SEN_MAYO,Thalamus,Ctrl1,Ctrl,372,-0.01817
+SAUL_SEN_MAYO,Hypothalamus,Ctrl1,Ctrl,299,-0.01048
+SAUL_SEN_MAYO,Fiber tracts,Ctrl1,Ctrl,529,-3e-05
+SAUL_SEN_MAYO,Ventricle/choroid plexus,Ctrl1,Ctrl,29,0.02184
+SAUL_SEN_MAYO,Meninges,Ctrl1,Ctrl,48,0.06978
+SAUL_SEN_MAYO,Cortex,Ctrl2,Ctrl,731,-0.01779
+SAUL_SEN_MAYO,Hippocampus,Ctrl2,Ctrl,111,-0.03108
+SAUL_SEN_MAYO,Striatum,Ctrl2,Ctrl,174,-0.00629
+SAUL_SEN_MAYO,Thalamus,Ctrl2,Ctrl,492,-0.02308
+SAUL_SEN_MAYO,Hypothalamus,Ctrl2,Ctrl,396,-0.01559
+SAUL_SEN_MAYO,Fiber tracts,Ctrl2,Ctrl,412,-0.00384
+SAUL_SEN_MAYO,Ventricle/choroid plexus,Ctrl2,Ctrl,49,0.01214
+SAUL_SEN_MAYO,Meninges,Ctrl2,Ctrl,44,0.05786
+SAUL_SEN_MAYO,Cortex,PTX1,PTX,740,-0.02831
+SAUL_SEN_MAYO,Hippocampus,PTX1,PTX,193,-0.0235
+SAUL_SEN_MAYO,Striatum,PTX1,PTX,193,-0.01561
+SAUL_SEN_MAYO,Thalamus,PTX1,PTX,463,-0.02603
+SAUL_SEN_MAYO,Hypothalamus,PTX1,PTX,368,-0.0225
+SAUL_SEN_MAYO,Fiber tracts,PTX1,PTX,391,8e-05
+SAUL_SEN_MAYO,Ventricle/choroid plexus,PTX1,PTX,44,0.01427
+SAUL_SEN_MAYO,Meninges,PTX1,PTX,57,0.05697
+SAUL_SEN_MAYO,Cortex,PTX2,PTX,829,-0.02497
+SAUL_SEN_MAYO,Hippocampus,PTX2,PTX,138,-0.0325
+SAUL_SEN_MAYO,Striatum,PTX2,PTX,268,-0.01225
+SAUL_SEN_MAYO,Thalamus,PTX2,PTX,405,-0.02439
+SAUL_SEN_MAYO,Hypothalamus,PTX2,PTX,393,-0.01939
+SAUL_SEN_MAYO,Fiber tracts,PTX2,PTX,444,-0.00733
+SAUL_SEN_MAYO,Ventricle/choroid plexus,PTX2,PTX,55,0.00753
+SAUL_SEN_MAYO,Meninges,PTX2,PTX,50,0.06294
+REACTOME_CELLULAR_SENESCENCE,Cortex,Ctrl1,Ctrl,667,0.12458
+REACTOME_CELLULAR_SENESCENCE,Hippocampus,Ctrl1,Ctrl,100,0.12628
+REACTOME_CELLULAR_SENESCENCE,Striatum,Ctrl1,Ctrl,153,0.10562
+REACTOME_CELLULAR_SENESCENCE,Thalamus,Ctrl1,Ctrl,372,0.10099
+REACTOME_CELLULAR_SENESCENCE,Hypothalamus,Ctrl1,Ctrl,299,0.12109
+REACTOME_CELLULAR_SENESCENCE,Fiber tracts,Ctrl1,Ctrl,529,0.0818
+REACTOME_CELLULAR_SENESCENCE,Ventricle/choroid plexus,Ctrl1,Ctrl,29,0.09197
+REACTOME_CELLULAR_SENESCENCE,Meninges,Ctrl1,Ctrl,48,0.0877
+REACTOME_CELLULAR_SENESCENCE,Cortex,Ctrl2,Ctrl,731,0.12784
+REACTOME_CELLULAR_SENESCENCE,Hippocampus,Ctrl2,Ctrl,111,0.1295
+REACTOME_CELLULAR_SENESCENCE,Striatum,Ctrl2,Ctrl,174,0.10342
+REACTOME_CELLULAR_SENESCENCE,Thalamus,Ctrl2,Ctrl,492,0.10321
+REACTOME_CELLULAR_SENESCENCE,Hypothalamus,Ctrl2,Ctrl,396,0.12322
+REACTOME_CELLULAR_SENESCENCE,Fiber tracts,Ctrl2,Ctrl,412,0.07444
+REACTOME_CELLULAR_SENESCENCE,Ventricle/choroid plexus,Ctrl2,Ctrl,49,0.10337
+REACTOME_CELLULAR_SENESCENCE,Meninges,Ctrl2,Ctrl,44,0.09014
+REACTOME_CELLULAR_SENESCENCE,Cortex,PTX1,PTX,740,0.13113
+REACTOME_CELLULAR_SENESCENCE,Hippocampus,PTX1,PTX,193,0.12734
+REACTOME_CELLULAR_SENESCENCE,Striatum,PTX1,PTX,193,0.11262
+REACTOME_CELLULAR_SENESCENCE,Thalamus,PTX1,PTX,463,0.11563
+REACTOME_CELLULAR_SENESCENCE,Hypothalamus,PTX1,PTX,368,0.12661
+REACTOME_CELLULAR_SENESCENCE,Fiber tracts,PTX1,PTX,391,0.07829
+REACTOME_CELLULAR_SENESCENCE,Ventricle/choroid plexus,PTX1,PTX,44,0.1098
+REACTOME_CELLULAR_SENESCENCE,Meninges,PTX1,PTX,57,0.09971
+REACTOME_CELLULAR_SENESCENCE,Cortex,PTX2,PTX,829,0.13048
+REACTOME_CELLULAR_SENESCENCE,Hippocampus,PTX2,PTX,138,0.12456
+REACTOME_CELLULAR_SENESCENCE,Striatum,PTX2,PTX,268,0.11033
+REACTOME_CELLULAR_SENESCENCE,Thalamus,PTX2,PTX,405,0.11899
+REACTOME_CELLULAR_SENESCENCE,Hypothalamus,PTX2,PTX,393,0.12533
+REACTOME_CELLULAR_SENESCENCE,Fiber tracts,PTX2,PTX,444,0.09871
+REACTOME_CELLULAR_SENESCENCE,Ventricle/choroid plexus,PTX2,PTX,55,0.112
+REACTOME_CELLULAR_SENESCENCE,Meninges,PTX2,PTX,50,0.09707
+HALLMARK_INFLAMMATORY_RESPONSE,Cortex,Ctrl1,Ctrl,667,-0.01061
+HALLMARK_INFLAMMATORY_RESPONSE,Hippocampus,Ctrl1,Ctrl,100,-0.02155
+HALLMARK_INFLAMMATORY_RESPONSE,Striatum,Ctrl1,Ctrl,153,-0.00183
+HALLMARK_INFLAMMATORY_RESPONSE,Thalamus,Ctrl1,Ctrl,372,0.01175
+HALLMARK_INFLAMMATORY_RESPONSE,Hypothalamus,Ctrl1,Ctrl,299,-0.03292
+HALLMARK_INFLAMMATORY_RESPONSE,Fiber tracts,Ctrl1,Ctrl,529,0.00611
+HALLMARK_INFLAMMATORY_RESPONSE,Ventricle/choroid plexus,Ctrl1,Ctrl,29,-0.02314
+HALLMARK_INFLAMMATORY_RESPONSE,Meninges,Ctrl1,Ctrl,48,0.02577
+HALLMARK_INFLAMMATORY_RESPONSE,Cortex,Ctrl2,Ctrl,731,-0.0151
+HALLMARK_INFLAMMATORY_RESPONSE,Hippocampus,Ctrl2,Ctrl,111,-0.01328
+HALLMARK_INFLAMMATORY_RESPONSE,Striatum,Ctrl2,Ctrl,174,0.00208
+HALLMARK_INFLAMMATORY_RESPONSE,Thalamus,Ctrl2,Ctrl,492,0.00474
+HALLMARK_INFLAMMATORY_RESPONSE,Hypothalamus,Ctrl2,Ctrl,396,-0.03351
+HALLMARK_INFLAMMATORY_RESPONSE,Fiber tracts,Ctrl2,Ctrl,412,-0.00098
+HALLMARK_INFLAMMATORY_RESPONSE,Ventricle/choroid plexus,Ctrl2,Ctrl,49,-0.025
+HALLMARK_INFLAMMATORY_RESPONSE,Meninges,Ctrl2,Ctrl,44,0.01056
+HALLMARK_INFLAMMATORY_RESPONSE,Cortex,PTX1,PTX,740,-0.01677
+HALLMARK_INFLAMMATORY_RESPONSE,Hippocampus,PTX1,PTX,193,-0.01461
+HALLMARK_INFLAMMATORY_RESPONSE,Striatum,PTX1,PTX,193,-0.00944
+HALLMARK_INFLAMMATORY_RESPONSE,Thalamus,PTX1,PTX,463,-0.00824
+HALLMARK_INFLAMMATORY_RESPONSE,Hypothalamus,PTX1,PTX,368,-0.04017
+HALLMARK_INFLAMMATORY_RESPONSE,Fiber tracts,PTX1,PTX,391,-0.00386
+HALLMARK_INFLAMMATORY_RESPONSE,Ventricle/choroid plexus,PTX1,PTX,44,-0.02815
+HALLMARK_INFLAMMATORY_RESPONSE,Meninges,PTX1,PTX,57,0.00468
+HALLMARK_INFLAMMATORY_RESPONSE,Cortex,PTX2,PTX,829,-0.0164
+HALLMARK_INFLAMMATORY_RESPONSE,Hippocampus,PTX2,PTX,138,-0.01069
+HALLMARK_INFLAMMATORY_RESPONSE,Striatum,PTX2,PTX,268,-0.00689
+HALLMARK_INFLAMMATORY_RESPONSE,Thalamus,PTX2,PTX,405,-0.01195
+HALLMARK_INFLAMMATORY_RESPONSE,Hypothalamus,PTX2,PTX,393,-0.03807
+HALLMARK_INFLAMMATORY_RESPONSE,Fiber tracts,PTX2,PTX,444,1e-05
+HALLMARK_INFLAMMATORY_RESPONSE,Ventricle/choroid plexus,PTX2,PTX,55,-0.03244
+HALLMARK_INFLAMMATORY_RESPONSE,Meninges,PTX2,PTX,50,0.00596

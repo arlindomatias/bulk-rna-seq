@@ -1,0 +1,25 @@
+# Spatial transcriptomics analysis (Python): Visium loading, QC, clustering, spatial statistics,
+# spot-level DE and gene-set enrichment.
+name: spatial
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - scanpy=1.12
+  - squidpy
+  - anndata
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn=1.7
+  - umap-learn=0.5
+  - matplotlib-base
+  - seaborn
+  - pillow
+  - python-igraph
+  - leidenalg
+  - harmonypy
+  - scikit-misc
+  - gseapy=1.1
+  - pyyaml

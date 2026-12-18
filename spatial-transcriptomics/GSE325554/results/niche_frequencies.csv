@@ -1,0 +1,33 @@
+sample,niche,spots,group,fraction
+Ctrl1,N1: Neurons,515,Ctrl,0.21887
+Ctrl1,N2: Neurons,471,Ctrl,0.20017
+Ctrl1,N3: Endothelial + OPC,266,Ctrl,0.11305
+Ctrl1,N4: Endothelial + Neurons,273,Ctrl,0.11602
+Ctrl1,N5: Oligodendrocytes + OPC,408,Ctrl,0.1734
+Ctrl1,N6: Endothelial + Astrocytes,103,Ctrl,0.04377
+Ctrl1,N7: Oligodendrocytes + OPC,252,Ctrl,0.1071
+Ctrl1,N8: Reactive astrocytes + Disease-associated microglia,65,Ctrl,0.02762
+Ctrl2,N1: Neurons,629,Ctrl,0.24248
+Ctrl2,N2: Neurons,570,Ctrl,0.21974
+Ctrl2,N3: Endothelial + OPC,386,Ctrl,0.1488
+Ctrl2,N4: Endothelial + Neurons,168,Ctrl,0.06476
+Ctrl2,N5: Oligodendrocytes + OPC,478,Ctrl,0.18427
+Ctrl2,N6: Endothelial + Astrocytes,27,Ctrl,0.01041
+Ctrl2,N7: Oligodendrocytes + OPC,219,Ctrl,0.08443
+Ctrl2,N8: Reactive astrocytes + Disease-associated microglia,117,Ctrl,0.0451
+PTX1,N1: Neurons,742,PTX,0.2866
+PTX1,N2: Neurons,415,PTX,0.16029
+PTX1,N3: Endothelial + OPC,325,PTX,0.12553
+PTX1,N4: Endothelial + Neurons,301,PTX,0.11626
+PTX1,N5: Oligodendrocytes + OPC,389,PTX,0.15025
+PTX1,N6: Endothelial + Astrocytes,88,PTX,0.03399
+PTX1,N7: Oligodendrocytes + OPC,187,PTX,0.07223
+PTX1,N8: Reactive astrocytes + Disease-associated microglia,142,PTX,0.05485
+PTX2,N1: Neurons,611,PTX,0.22324
+PTX2,N2: Neurons,428,PTX,0.15638
+PTX2,N3: Endothelial + OPC,345,PTX,0.12605
+PTX2,N4: Endothelial + Neurons,403,PTX,0.14724
+PTX2,N5: Oligodendrocytes + OPC,448,PTX,0.16368
+PTX2,N6: Endothelial + Astrocytes,104,PTX,0.038
+PTX2,N7: Oligodendrocytes + OPC,199,PTX,0.07271
+PTX2,N8: Reactive astrocytes + Disease-associated microglia,199,PTX,0.07271
