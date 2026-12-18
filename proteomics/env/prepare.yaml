@@ -1,0 +1,7 @@
+# Data preparation: xlsx -> CSV (scripts/prepare.sh)
+name: prepare
+channels:
+  - conda-forge
+dependencies:
+  - python=3.15.2
+  - xlsx2csv=0.8.6

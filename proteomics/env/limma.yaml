@@ -1,0 +1,19 @@
+# Differential abundance, diagnostics, gene set tests and plots (scripts/*.R)
+name: limma
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.5.3
+  - r-yaml=2.3.12
+  - r-dplyr=1.2.1
+  - r-tidyr=1.3.2
+  - r-ggplot2=4.0.4
+  - r-ggrepel=0.9.8
+  - r-pheatmap=1.0.13
+  - bioconductor-limma=3.68.5
+  - bioconductor-enhancedvolcano=1.28.2
+  - bioconductor-fgsea=1.36.2
+  - bioconductor-annotationdbi=1.72.0
+  - bioconductor-go.db=3.22.0
+  - bioconductor-org.mm.eg.db=3.22.0

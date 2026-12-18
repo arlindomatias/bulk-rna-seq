@@ -1,0 +1,9 @@
+# Figures and HTML report (Python only, no R).
+name: report
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.16
+  - pandas=2.3.3
+  - numpy=2.3.5
+  - markdown=3.9
